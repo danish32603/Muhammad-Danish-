@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Danish - Voice AI Fixed</title>
+<title>Muhammad Danish</title>
 <style>
 body{margin:0;font-family:Arial;background:#020617;color:white;text-align:center}
 .box{padding:30px 15px;padding-bottom:100px}
@@ -13,21 +13,11 @@ p{color:#cbd5e1}
 .btn{display:block;background:#22c55e;color:white;text-decoration:none;padding:15px;margin:15px auto;max-width:320px;border-radius:12px;font-weight:bold;font-size:18px}
 .btnGroup{background:#25D366;border:2px solid white}
 .btn2{background:#1e293b;border:1px solid #facc15;color:#facc15}
-.botBox{background:linear-gradient(135deg,#0f172a,#1e293b);border:2px solid #22c55e;border-radius:20px;max-width:360px;margin:25px auto;padding:20px}
-.botTop{display:flex;align-items:center;gap:12px;text-align:left}
-.botImg{width:65px;height:65px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:35px;border:3px solid #facc15}
-.botName{font-size:22px;font-weight:bold;margin:0}
-.online{color:#22c55e;font-size:13px;font-weight:bold}
-.botDesc{font-size:14px;color:#cbd5e1;text-align:left;line-height:1.6}
-.opts{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.opt{background:#0f172a;border:1px solid #22c55e;color:white;font-size:12px;padding:6px 10px;border-radius:20px}
-.botBtn{display:block;background:#22c55e;color:white;text-decoration:none;padding:13px;border-radius:12px;font-weight:bold;margin-top:18px;font-size:16px}
 .serviceBox{background:#111827;border:2px solid #2563eb;border-radius:20px;max-width:360px;margin:25px auto;padding:20px;text-align:left}
 .serviceHead{font-size:22px;font-weight:bold;color:#facc15;text-align:center;margin:0}
 .srv{background:white;color:black;border-radius:15px;padding:14px;margin-top:14px}
 .srvTitle{font-size:16px;font-weight:bold;margin:0}
 .srvPrice{font-size:19px;font-weight:bold;color:#16a34a;margin:4px 0}
-.srv ul{font-size:13px;padding-left:18px;color:#334155;line-height:1.6;margin:6px 0}
 .orderBtn{display:block;background:#22c55e;color:white;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:8px}
 .proofBtn{display:block;background:#facc15;color:black;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;font-size:15px;margin-top:8px}
 .promoBox{background:linear-gradient(135deg,#3b0764,#7e22ce);border:2px solid #facc15;border-radius:20px;max-width:360px;margin:25px auto;padding:20px;text-align:left}
@@ -36,10 +26,20 @@ p{color:#cbd5e1}
 .pkgHot{background:#fef08a;border:2px solid #facc15}
 .hot{position:absolute;top:-10px;right:10px;background:#ef4444;color:white;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:bold}
 .payBox{background:#0f172a;border:2px dashed #facc15;border-radius:15px;padding:15px;margin-top:20px;text-align:left;font-size:14px;line-height:1.9;color:white}
+.botBox{background:linear-gradient(135deg,#0f172a,#1e293b);border:2px solid #22c55e;border-radius:20px;max-width:360px;margin:25px auto;padding:20px}
+.botBtn{display:block;background:#22c55e;color:white;text-decoration:none;padding:13px;border-radius:12px;font-weight:bold;margin-top:18px;font-size:16px}
 
-/* VOICE AI FIXED */
+/* ANNOUNCEMENT */
+#annBar{background:#facc15;color:black;padding:12px 10px;font-weight:bold;font-size:14px;position:sticky;top:0;z-index:100;display:none}
+#annBar span{animation:blink 1s infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0.3}100%{opacity:1}}
+#annPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+#annCard{background:white;color:black;border-radius:20px;padding:25px;max-width:350px;text-align:center;position:relative}
+#annCard h2{color:#dc2626;margin:0 0 10px 0}
+#annCard p{color:#334155;font-size:15px;line-height:1.6}
+
+/* VOICE AI */
 #aiBtn{position:fixed;bottom:20px;right:20px;width:70px;height:70px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;box-shadow:0 0 25px #22c55e;border:3px solid white;z-index:999}
-#aiBtn span{position:absolute;top:-5px;right:-5px;background:#ef4444;color:white;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #aiBox{position:fixed;bottom:100px;right:15px;left:15px;max-width:380px;margin:auto;background:white;color:black;border-radius:20px;overflow:hidden;box-shadow:0 0 30px black;z-index:999;display:none;text-align:left}
 #aiHead{background:linear-gradient(135deg,#0f172a,#16a34a);color:white;padding:15px;display:flex;align-items:center;gap:10px}
 #aiClose{margin-left:auto;background:white;color:black;border:none;width:30px;height:30px;border-radius:50%;font-weight:bold;cursor:pointer}
@@ -49,18 +49,30 @@ p{color:#cbd5e1}
 .userMsg{background:#22c55e;color:white;align-self:flex-end}
 #aiInputArea{display:flex;padding:10px;gap:6px;background:white;align-items:center}
 #aiInput{flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:20px;outline:none}
-#micBtn{background:#ef4444;color:white;border:none;width:45px;height:45px;border-radius:50%;font-size:20px;cursor:pointer;flex-shrink:0}
+#micBtn{background:#ef4444;color:white;border:none;width:45px;height:45px;border-radius:50%;font-size:20px;cursor:pointer}
 #micBtn.listening{background:#22c55e;animation:pulse 1s infinite}
 @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
 #aiSend{background:#22c55e;color:white;border:none;padding:11px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
 .quick{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px;background:white}
 .quick button{background:#e0f2fe;border:1px solid #2563eb;font-size:11px;padding:6px 9px;border-radius:20px;cursor:pointer}
-#voiceStatus{text-align:center;font-size:12px;color:#ef4444;font-weight:bold;padding:0 10px 5px;background:white}
 #enableVoice{background:#facc15;color:black;border:none;width:100%;padding:12px;font-weight:bold;font-size:15px;cursor:pointer}
 #enableVoice.on{background:#22c55e;color:white}
 </style>
 </head>
 <body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div id="annBar">📢 <span>● LIVE</span> <span id="annText"></span></div>
+
+<!-- ANNOUNCEMENT POPUP -->
+<div id="annPopup">
+<div id="annCard">
+<h2>📢 Announcement</h2>
+<p id="annPopupText"></p>
+<button onclick="closeAnn()" style="background:#22c55e;color:white;border:none;padding:12px 25px;border-radius:10px;font-weight:bold;font-size:15px">OK, Samajh Gaya ✅</button>
+</div>
+</div>
+
 <div class="box">
 <img src="file_00000000b3c08211a1e7c2920a63deae.png">
 <h1>Muhammad Danish</h1>
@@ -70,193 +82,81 @@ p{color:#cbd5e1}
 <a class="btn btnGroup" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join My 【entity-WhatsApp¦canonical_name=WhatsApp】 Group</a>
 
 <div class="botBox">
-<div class="botTop"><div class="botImg">🤖</div><div><p class="botName">MD BOT 🤖</p><span class="online">● Online • 24/7 Active</span></div></div>
-<p class="botDesc">Assalam-o-Alaikum! Main <b>Muhammad Danish</b> ka Official MD Bot hoon.</p>
-<div class="opts"><span class="opt">🤖 Auto Reply</span><span class="opt">🎮 Games</span><span class="opt">🎨 Sticker Maker</span><span class="opt">🎵 Song Download</span><span class="opt">📥 Video Download</span><span class="opt">👥 Group Manage</span></div>
+<p style="font-size:22px;font-weight:bold;margin:0">MD BOT 🤖 <span style="color:#22c55e;font-size:13px">● Online</span></p>
+<p style="font-size:14px;color:#cbd5e1;text-align:left">Muhammad Danish ka Official MD Bot. Auto Reply, Games, Sticker Maker, Song Download sab karta hai.</p>
 <a class="botBtn" href="https://wa.me/923059424633?text=Hi%20MD%20BOT%20Add%20Karna%20Hai">🤖 MD BOT Ko Add Karo</a>
 </div>
 
 <div class="serviceBox">
 <p class="serviceHead">🔥 Mere Packages 🔥</p>
-<p style="text-align:center;font-size:13px;color:#cbd5e1">TikTok • YouTube • 【entity-WhatsApp¦canonical_name=WhatsApp】 • 【entity-Instagram¦canonical_name=Instagram】</p>
-<div class="srv"><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K Followers - Rs. 800 /-</p><ul><li>Real + Active Followers</li><li>Fast Delivery 24 Hours</li></ul><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Followers%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">❤️ TikTok Likes</p><p class="srvPrice">1K Likes - Rs. 400 /-</p><ul><li>Real Likes</li><li>Video Viral Me Help</li></ul><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👁️ TikTok Views</p><p class="srvPrice">10K Views - Rs. 300 /-</p><ul><li>Instant Views</li><li>For You Page Boost</li></ul><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%2010K%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">▶️ YouTube Subscribers</p><p class="srvPrice">1K Subscribers - Rs. 1500 /-</p><ul><li>Real Subscribers</li><li>Monetization Me Help</li></ul><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%201K%20Subscribers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">💚 【entity-WhatsApp¦canonical_name=WhatsApp】 Group Members</p><p class="srvPrice">500 Members - Rs. 600 /-</p><ul><li>Active Members</li></ul><a class="orderBtn" style="background:#25D366" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20WhatsApp%20Group%20Members%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20WhatsApp%20Members%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">📸 【entity-Instagram¦canonical_name=Instagram】 Followers</p><p class="srvPrice">1K Followers - Rs. 700 /-</p><ul><li>Real Followers</li><li>1K Likes - Rs. 350 /-</li></ul><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">🤖 MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><ul><li>Full Commands Unlock</li><li>24/7 Support</li></ul><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20MD%20BOT%20Premium%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20MD%20BOT%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Followers%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">❤️ TikTok Likes</p><p class="srvPrice">1K - Rs. 400 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">👁️ TikTok Views</p><p class="srvPrice">10K - Rs. 300 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%2010K%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">▶️ YouTube Subscribers</p><p class="srvPrice">1K - Rs. 1500 /-</p><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%201K%20Subscribers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">💚 【entity-WhatsApp¦canonical_name=WhatsApp】 Members</p><p class="srvPrice">500 - Rs. 600 /-</p><a class="orderBtn" style="background:#25D366" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20WhatsApp%20Members%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20WhatsApp%20Members%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">📸 【entity-Instagram¦canonical_name=Instagram】 Followers</p><p class="srvPrice">1K - Rs. 700 /-</p><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">🤖 MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20MD%20BOT%20Premium%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20MD%20BOT%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
 
 <div class="promoBox">
 <p class="promoHead">💸 Paid Promotion 💸</p>
-<div class="pkg"><p style="font-weight:bold;margin:0">⭐ Basic Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a;margin:5px 0">Rs. 500 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Basic%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Basic%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="pkg pkgHot"><span class="hot">🔥 MOST POPULAR</span><p style="font-weight:bold;margin:0">🚀 Premium Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a;margin:5px 0">Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Premium%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Premium%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="pkg"><p style="font-weight:bold;margin:0">👑 VIP Full Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a;margin:5px 0">Rs. 2000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20VIP%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20VIP%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="pkg"><p style="font-weight:bold;margin:0">⭐ Basic Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a">Rs. 500 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Basic%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Basic%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="pkg pkgHot"><span class="hot">🔥 MOST POPULAR</span><p style="font-weight:bold;margin:0">🚀 Premium Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a">Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Premium%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Premium%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="pkg"><p style="font-weight:bold;margin:0">👑 VIP Full Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a">Rs. 2000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20VIP%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20VIP%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 <div class="payBox"><b style="color:#facc15;font-size:16px">💳 Payment Method</b><br>🟣 <b> 【entity-JazzCash¦canonical_name=JazzCash】:</b> 0303-6657028<br>🟢 <b> 【entity-Easypaisa¦canonical_name=Easypaisa】:</b> 0324-1843126<br>👤 <b>Name:</b> Muhammad Danish</div>
 </div>
 <a class="btn btn2" href="https://wa.me/923059424633">Follow Me</a>
 <p>© 2026 Muhammad Danish | MD BOT</p>
 </div>
 
-<!-- VOICE AI FIXED -->
-<div id="aiBtn" onclick="toggleAI()">🤖<span>1</span></div>
+<!-- VOICE AI -->
+<div id="aiBtn" onclick="toggleAI()">🤖</div>
 <div id="aiBox">
-<div id="aiHead">
-<div style="width:40px;height:40px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px">🤖</div>
-<div><b>Danish Voice AI</b><br><small>● Online - Voice Me Baat Karega</small></div>
-<button id="aiClose" onclick="toggleAI()">X</button>
-</div>
-
+<div id="aiHead"><div><b>Danish Voice AI</b><br><small>● Online - Voice Me Baat Karega</small></div><button id="aiClose" onclick="toggleAI()">X</button></div>
 <button id="enableVoice" onclick="enableVoice()">🔊 Awaz ON Karo - Pehle Is Ko Dabao</button>
-
-<div id="aiChat">
-<div class="msg botMsg">Assalam-o-Alaikum! 👋 Main <b>Danish Voice AI</b> hoon.<br><br>Step 1: Upar wala <b>🔊 Awaz ON Karo</b> button dabao<br>Step 2: Phir 🎙️ Mic dabao aur bolo<br>Main awaz me jawab dunga!</div>
-</div>
-<div id="voiceStatus"></div>
-<div class="quick">
-<button onclick="askQuick('TikTok followers price')">🎵 TikTok Price</button>
-<button onclick="askQuick('Payment kahan bhejni hai')">💳 Payment</button>
-<button onclick="askQuick('MD BOT kya hai')">🤖 MD BOT</button>
-<button onclick="askQuick('Promotion price')">💸 Promotion</button>
-</div>
-<div id="aiInputArea">
-<button id="micBtn" onclick="startVoice()">🎙️</button>
-<input id="aiInput" placeholder="Bolo ya likho..." onkeypress="if(event.key==='Enter') sendAI()">
-<button id="aiSend" onclick="sendAI()">Send</button>
-</div>
-<div style="text-align:center;font-size:11px;color:#64748b;padding-bottom:8px;background:white">🎙️ Mic dabao, bolo, AI awaz me jawab dega</div>
+<div id="aiChat"><div class="msg botMsg">Assalam-o-Alaikum! 👋 Main <b>Danish Voice AI</b> hoon. Pehle 🔊 Awaz ON karo, phir 🎙️ Mic dabao aur bolo!</div></div>
+<div id="voiceStatus" style="text-align:center;font-size:12px;color:#ef4444;font-weight:bold;background:white"></div>
+<div class="quick"><button onclick="askQuick('TikTok followers price')">🎵 TikTok Price</button><button onclick="askQuick('Payment kahan bhejni hai')">💳 Payment</button><button onclick="askQuick('MD BOT kya hai')">🤖 MD BOT</button><button onclick="askQuick('Promotion price')">💸 Promotion</button></div>
+<div id="aiInputArea"><button id="micBtn" onclick="startVoice()">🎙️</button><input id="aiInput" placeholder="Bolo ya likho..." onkeypress="if(event.key==='Enter') sendAI()"><button id="aiSend" onclick="sendAI()">Send</button></div>
 </div>
 
 <script>
-let voiceOn = false;
-let myVoice = null;
-
-function loadVoices(){
-let vs = window.speechSynthesis.getVoices();
-if(vs.length>0){
-myVoice = vs.find(v=>v.lang==='ur-PK') || vs.find(v=>v.lang==='hi-IN') || vs.find(v=>v.lang==='en-IN') || vs.find(v=>v.lang==='en-US') || vs[0];
+// ANNOUNCEMENT SHOW - Owner se aayegi
+let ann = localStorage.getItem('danish_ann');
+if(ann){
+document.getElementById('annBar').style.display='block';
+document.getElementById('annText').innerText=ann;
+document.getElementById('annPopupText').innerText=ann;
+let seen = sessionStorage.getItem('ann_seen');
+if(seen !== ann){
+document.getElementById('annPopup').style.display='flex';
 }
 }
-loadVoices();
-if(window.speechSynthesis){ window.speechSynthesis.onvoiceschanged = loadVoices; }
-
-function enableVoice(){
-voiceOn = true;
-let btn = document.getElementById('enableVoice');
-btn.innerText = '✅ Awaz ON Hai - Ab Bolo, Main Bolunga';
-btn.classList.add('on');
-speak('Awaz on ho gayi hai. Ab tum jo bologe, main uska jawab awaz me dunga. Bolo, TikTok followers kitne ke hain?');
+function closeAnn(){
+document.getElementById('annPopup').style.display='none';
+sessionStorage.setItem('ann_seen', localStorage.getItem('danish_ann'));
 }
 
-function toggleAI(){
-let b=document.getElementById('aiBox');
-b.style.display = b.style.display=='block' ? 'none' : 'block';
-}
-
-function speak(text){
-if(!voiceOn){
-document.getElementById('voiceStatus').innerText='⚠️ Pehle upar wala 🔊 Awaz ON Karo button dabao!';
-return;
-}
-let clean = text.replace(/<[^>]*>/g,' ').replace(/[🤖🎵❤️👁️▶️💚📸💸⭐🚀👑🟣🟢👤🛒🔥👋●]/g,'');
-try{ window.speechSynthesis.cancel(); }catch(e){}
-let u = new SpeechSynthesisUtterance(clean);
-u.lang='ur-PK';
-if(myVoice) u.voice=myVoice;
-u.rate=0.95;
-u.pitch=1;
-u.volume=1;
-window.speechSynthesis.speak(u);
-}
-
-function askQuick(t){
-document.getElementById('aiInput').value=t;
-sendAI();
-}
-
-function sendAI(){
-let inp=document.getElementById('aiInput');
-let text=inp.value.trim();
-if(!text) return;
-let chat=document.getElementById('aiChat');
-chat.innerHTML+='<div class="msg userMsg">'+text+'</div>';
-inp.value='';
-let q=text.toLowerCase();
-let reply='', voiceReply='';
-if(q.includes('salam')||q.includes('hi')||q.includes('hello')||q.includes('assalam')){
-reply='Walaikum Salam! ❤️ Kaise ho? Batao kya chahiye? TikTok Followers, YouTube Subs ya Promotion?';
-voiceReply='Walaikum Salam! Kaise ho? Batao kya chahiye? TikTok Followers, YouTube Subs ya Promotion?';
-}else if(q.includes('tiktok')&&q.includes('follower')){
-reply='🎵 <b>TikTok Followers:</b><br>1K Followers = Rs. 800 /-<br>Real + Active, 24 Hours me delivery.';
-voiceReply='TikTok Followers, Ek Hazar Followers, Sirf Aath Sau Rupay me. Real aur Active, Chobees Ghante me delivery ho jayegi.';
-}else if(q.includes('like')){
-reply='❤️ <b>TikTok Likes:</b><br>1K Likes = Rs. 400 /-<br> 【entity-Instagram¦canonical_name=Instagram】 1K Likes = Rs. 350 /-';
-voiceReply='TikTok Likes, Ek Hazar Likes, Sirf Chaar Sau Rupay me. 【entity-Instagram¦canonical_name=Instagram】 Likes Teen Sau Pachaas Rupay me.';
-}else if(q.includes('view')){
-reply='👁️ <b>Views:</b><br>TikTok 10K Views = Rs. 300 /-<br>YouTube 1K Views = Rs. 500 /-';
-voiceReply='TikTok Das Hazar Views Sirf Teen Sau Rupay me. YouTube Ek Hazar Views Paanch Sau Rupay me.';
-}else if(q.includes('youtube')||q.includes('subscriber')||q.includes('subs')){
-reply='▶️ <b>YouTube:</b><br>1K Subscribers = Rs. 1500 /-<br>1K Views = Rs. 500 /-';
-voiceReply='YouTube Ek Hazar Subscribers, Sirf Pandrah Sau Rupay me. Ek Hazar Views Paanch Sau Rupay me.';
-}else if(q.includes('whatsapp')||q.includes('member')||q.includes('group')){
-reply='💚 <b>WhatsApp Members:</b><br>500 Members = Rs. 600 /-';
-voiceReply='WhatsApp Group, Paanch Sau Members, Sirf Chhe Sau Rupay me. Active members milenge.';
-}else if(q.includes('instagram')||q.includes('insta')){
-reply='📸 <b>Instagram:</b><br>1K Followers = Rs. 700 /-<br>1K Likes = Rs. 350 /-';
-voiceReply='Instagram Ek Hazar Followers, Saat Sau Rupay me. Ek Hazar Likes Teen Sau Pachaas Rupay me.';
-}else if(q.includes('bot')||q.includes('md')){
-reply='🤖 <b>MD BOT:</b><br>Muhammad Danish ka Official Bot hai. Premium Lifetime = Rs. 1000 /-';
-voiceReply='MD BOT, Muhammad Danish ka Official Bot hai. Auto Reply, Games, Sticker Maker sab karta hai. Premium Lifetime Sirf Ek Hazar Rupay me.';
-}else if(q.includes('promo')||q.includes('promotion')){
-reply='💸 <b>Paid Promotion:</b><br>⭐ Basic = Rs. 500<br>🚀 Premium = Rs. 1000<br>👑 VIP = Rs. 2000';
-voiceReply='Paid Promotion, Basic Paanch Sau, Premium Ek Hazar, VIP Do Hazar Rupay me.';
-}else if(q.includes('payment')||q.includes('paisa')||q.includes('jazz')||q.includes('【entity-easypaisa¦canonical_name=Easypaisa】')||q.includes('number')||q.includes('bhej')){
-reply='💳 <b>Payment:</b><br>🟣 【entity-JazzCash¦canonical_name=JazzCash】: <b>0303-6657028</b><br>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】: <b>0324-1843126</b><br>👤 Name: Muhammad Danish';
-voiceReply='Payment ke liye, 【entity-JazzCash¦canonical_name=JazzCash】 number Zero Teen Zero Teen, Chhe Chhe Paanch Saat Zero Do Aath. 【entity-Easypaisa¦canonical_name=Easypaisa】 number Zero Teen Do Chaar, Ek Aath Chaar Teen Ek Do Chhe. Naam Muhammad Danish hai.';
-}else if(q.includes('price')||q.includes('rate')||q.includes('kitne')||q.includes('package')){
-reply='🔥 <b>Saare Packages:</b><br>🎵 TikTok Followers 1K = 800<br>❤️ Likes 1K = 400<br>👁️ Views 10K = 300<br>▶️ YouTube Subs 1K = 1500<br>💚 【entity-WhatsApp¦canonical_name=WhatsApp】 Members 500 = 600<br>💸 Promotion = 500 / 1000 / 2000';
-voiceReply='Saare Packages suno. TikTok Followers Aath Sau, Likes Chaar Sau, Views Teen Sau, YouTube Subs Pandrah Sau, 【entity-WhatsApp¦canonical_name=WhatsApp】 Members Chhe Sau, Promotion Paanch Sau, Ek Hazar, Do Hazar Rupay me.';
-}else if(q.includes('order')||q.includes('lena')||q.includes('chahiye')){
-reply='🛒 <b>Order Kaise Karein?</b><br>1. Payment bhejo<br>2. Screenshot bhejo<br>3. Owner Approve karega!';
-voiceReply='Order karna bohot aasaan hai. Pehle Payment bhejo, phir Screenshot bhejo, Owner approve karega aur order start ho jayega.';
-}else{
-reply='Samajh gaya! 😊 Tumne poocha: "'+text+'"<br><br>Bolo jaise "TikTok followers price" ya "Payment kahan bhejni hai"';
-voiceReply='Samajh gaya. Tumne poocha '+text+'. Bolo jaise TikTok followers price, ya Payment kahan bhejni hai. Main bata dunga.';
-}
-chat.innerHTML+='<div class="msg botMsg">'+reply+'</div>';
-chat.scrollTop=chat.scrollHeight;
-speak(voiceReply);
-}
-
-function startVoice(){
-let status=document.getElementById('voiceStatus');
-let mic=document.getElementById('micBtn');
-if(!voiceOn){
-status.innerText='⚠️ Pehle 🔊 Awaz ON Karo button dabao!';
-return;
-}
-if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){
-alert('Sorry! Tumhara browser voice support nahi karta. Chrome me kholo.');
-return;
-}
-let Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = new Rec();
-rec.lang='ur-PK';
-rec.interimResults=false;
-mic.classList.add('listening');
-status.innerText='🎙️ Sun raha hoon... Bolo...';
-try{ rec.start(); }catch(e){}
-rec.onresult=function(e){
-let said=e.results[0][0].transcript;
-document.getElementById('aiInput').value=said;
-status.innerText='Tumne bola: '+said;
-mic.classList.remove('listening');
-sendAI();
-};
-rec.onerror=function(){ mic.classList.remove('listening'); status.innerText=''; };
-rec.onend=function(){ mic.classList.remove('listening'); };
-}
+// VOICE AI
+let voiceOn=false, myVoice=null;
+function loadVoices(){ let vs=window.speechSynthesis.getVoices(); if(vs.length>0){ myVoice=vs.find(v=>v.lang==='ur-PK')||vs.find(v=>v.lang==='hi-IN')||vs.find(v=>v.lang==='en-IN')||vs[0]; } }
+loadVoices(); if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=loadVoices;
+function enableVoice(){ voiceOn=true; let b=document.getElementById('enableVoice'); b.innerText='✅ Awaz ON Hai - Ab Bolo'; b.classList.add('on'); speak('Awaz on ho gayi hai. Ab tum jo bologe, main uska jawab awaz me dunga.'); }
+function toggleAI(){ let b=document.getElementById('aiBox'); b.style.display=b.style.display=='block'?'none':'block'; }
+function speak(t){ if(!voiceOn){ document.getElementById('voiceStatus').innerText='⚠️ Pehle 🔊 Awaz ON Karo button dabao!'; return; } let clean=t.replace(/<[^>]*>/g,' '); try{window.speechSynthesis.cancel();}catch(e){} let u=new SpeechSynthesisUtterance(clean); u.lang='ur-PK'; if(myVoice) u.voice=myVoice; u.rate=0.95; window.speechSynthesis.speak(u); }
+function askQuick(t){ document.getElementById('aiInput').value=t; sendAI(); }
+function sendAI(){ let inp=document.getElementById('aiInput'); let text=inp.value.trim(); if(!text) return; let chat=document.getElementById('aiChat'); chat.innerHTML+='<div class="msg userMsg">'+text+'</div>'; inp.value=''; let q=text.toLowerCase(); let reply='', vr='';
+if(q.includes('salam')||q.includes('hi')||q.includes('hello')){ reply='Walaikum Salam! ❤️ Kaise ho?'; vr='Walaikum Salam! Kaise ho? Batao kya chahiye?'; }
+else if(q.includes('tiktok')&&q.includes('follower')){ reply='🎵 TikTok Followers 1K = Rs. 800 /-'; vr='TikTok Followers, Ek Hazar Followers, Sirf Aath Sau Rupay me.'; }
+else if(q.includes('like')){ reply='❤️ TikTok Likes 1K = Rs. 400 /-'; vr='TikTok Likes, Ek Hazar Likes, Sirf Chaar Sau Rupay me.'; }
+else if(q.includes('view')){ reply='👁️ TikTok 10K Views = Rs. 300 /-'; vr='TikTok Das Hazar Views Sirf Teen Sau Rupay me.'; }
+else if(q.includes('youtube')||q.includes('subs')){ reply='▶️ YouTube 1K Subs = Rs. 1500 /-'; vr='YouTube Ek Hazar Subscribers, Sirf Pandrah Sau Rupay me.'; }
+else if(q.includes('payment')||q.includes('jazz')||q.includes('【entity-easypaisa¦canonical_name=Easypaisa】')||q.includes('paisa')){ reply='💳 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】: 0324-1843126<br>👤 Muhammad Danish'; vr='Payment ke liye, 【entity-JazzCash¦canonical_name=JazzCash】 number Zero Teen Zero Teen, Chhe Chhe Paanch Saat Zero Do Aath. 【entity-Easypaisa¦canonical_name=Easypaisa】 number Zero Teen Do Chaar, Ek Aath Chaar Teen Ek Do Chhe.'; }
+else if(q.includes('promo')||q.includes('promotion')){ reply='💸 Promotion: Basic 500, Premium 1000, VIP 2000'; vr='Paid Promotion, Basic Paanch Sau, Premium Ek Hazar, VIP Do Hazar Rupay me.'; }
+else if(q.includes('bot')){ reply='🤖 MD BOT Premium = Rs. 1000 /-'; vr='MD BOT, Muhammad Danish ka Official Bot hai. Premium Lifetime Sirf Ek Hazar Rupay me.'; }
+else{ reply='Samajh gaya! Bolo jaise "TikTok followers price" ya "Payment kahan bhejni hai"'; vr='Samajh gaya. Bolo jaise TikTok followers price, ya Payment kahan bhejni hai.'; }
+chat.innerHTML+='<div class="msg botMsg">'+reply+'</div>'; chat.scrollTop=chat.scrollHeight; speak(vr); }
+function startVoice(){ let status=document.getElementById('voiceStatus'); let mic=document.getElementById('micBtn'); if(!voiceOn){ status.innerText='⚠️ Pehle 🔊 Awaz ON Karo button dabao!'; return; } if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){ alert('Chrome me kholo'); return; } let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=new Rec(); rec.lang='ur-PK'; mic.classList.add('listening'); status.innerText='🎙️ Sun raha hoon... Bolo...'; try{rec.start();}catch(e){} rec.onresult=function(e){ let said=e.results[0][0].transcript; document.getElementById('aiInput').value=said; status.innerText='Tumne bola: '+said; mic.classList.remove('listening'); sendAI(); }; rec.onend=function(){ mic.classList.remove('listening'); }; }
 </script>
 </body>
 </html>
