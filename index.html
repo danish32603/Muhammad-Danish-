@@ -7,27 +7,19 @@
 <style>
 body{margin:0;font-family:Arial;background:#020617;color:white;text-align:center}
 .box{padding:30px 15px;padding-bottom:100px}
-img{width:300px;max-width:90%;border-radius:20px;border:4px solid #facc15;box-shadow:0 0 30px #2563eb}
-h1{font-size:34px;margin:15px 0 5px;color:#facc15}
-p{color:#cbd5e1;font-size:16px}
+img{width:300px;max-width:90%;border-radius:20px;border:4px solid #facc15}
+h1{font-size:34px;color:#facc15}
+p{color:#cbd5e1}
 .btn{display:block;background:#22c55e;color:white;text-decoration:none;padding:15px;margin:15px auto;max-width:320px;border-radius:12px;font-weight:bold;font-size:18px}
-.btn2{background:#1e293b;border:1px solid #facc15;color:#facc15}
-.btnGroup{background:#25D366;border:2px solid white}
+.btnGroup{background:#25D366}
 .btnLogin{background:#0a1fb5;border:2px solid white}
+.btn2{background:#1e293b;border:1px solid #facc15;color:#facc15}
 .card{background:#1e293b;padding:20px;border-radius:15px;max-width:350px;margin:20px auto;text-align:left;border:1px solid #2563eb}
-#chatBtn{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:30px;box-shadow:0 0 20px #25D366;cursor:pointer;z-index:999}
-#chatBox{display:none;position:fixed;bottom:90px;right:15px;width:300px;max-width:90%;background:white;color:black;border-radius:15px;overflow:hidden;z-index:999;text-align:left;box-shadow:0 0 30px black}
-#chatHead{background:#075E54;color:white;padding:12px;font-weight:bold}
-#chatMsgs{height:200px;padding:10px;overflow-y:auto;background:#ECE5DD;font-size:14px}
-.msg{background:white;padding:8px 10px;border-radius:10px;margin:5px 0;max-width:80%}
-#chatInput{display:flex;border-top:1px solid #ddd}
-#chatInput input{flex:1;border:none;padding:12px;outline:none}
-#chatInput button{background:#25D366;color:white;border:none;padding:0 15px;font-size:20px}
 </style>
 </head>
 <body>
 <div class="box">
-<img src="file_00000000b3c08211a1e7c2920a63deae.png" alt="Muhammad Danish">
+<img src="file_00000000b3c08211a1e7c2920a63deae.png">
 <h1>Muhammad Danish</h1>
 <p>From Multan, Pakistan</p>
 <p>Dream Big • Work Hard • Be Legend</p>
@@ -35,35 +27,8 @@ p{color:#cbd5e1;font-size:16px}
 <a class="btn" href="https://wa.me/923059424633">Chat on WhatsApp</a>
 <a class="btn btnGroup" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join My WhatsApp Group</a>
 <a class="btn btn2" href="https://wa.me/923059424633">Follow Me</a>
-<div class="card">
-<h3>About Me</h3>
-<p>Hello! I am Muhammad Danish from Multan. This is my new official website. Join my group to chat with me and all fans together.</p>
+<div class="card"><h3>About Me</h3><p>Hello! I am Muhammad Danish from Multan. Join my group to chat with me and all fans together.</p></div>
+<p>© 2026 Muhammad Danish</p>
 </div>
-<p style="font-size:13px;color:#64748b">© 2026 Muhammad Danish</p>
-</div>
-
-<button id="chatBtn" onclick="openChat()">💬</button>
-<div id="chatBox">
-<div id="chatHead">💬 Muhammad Danish <span style="float:right;cursor:pointer" onclick="closeChat()">X</span><br><small style="font-weight:normal">Online • Replies fast</small></div>
-<div id="chatMsgs"><div class="msg">Assalam-o-Alaikum! 👋<br>Main Muhammad Danish hoon. Group join karo, wahan sab baat karte hain!</div></div>
-<div id="chatInput"><input id="msgInput" placeholder="Message likho..."><button onclick="sendMsg()">➤</button></div>
-</div>
-<script>
-function openChat(){document.getElementById('chatBox').style.display='block'}
-function closeChat(){document.getElementById('chatBox').style.display='none'}
-function sendMsg(){
-var t=document.getElementById('msgInput').value;
-if(t=="") return;
-var d=document.getElementById('chatMsgs');
-d.innerHTML+='<div class="msg" style="background:#DCF8C6;margin-left:auto">'+t+'</div>';
-document.getElementById('msgInput').value='';
-d.scrollTop=d.scrollHeight;
-setTimeout(function(){
-d.innerHTML+='<div class="msg">Shukriya! Group join karo, main wahan reply karoon ga. 👥</div>';
-d.scrollTop=d.scrollHeight;
-},1000);
-window.open('https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2','_blank');
-}
-</script>
 </body>
 </html>
