@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Muhammad Danish</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f5f9}
+.top{background:linear-gradient(180deg,#0a1fb5,#1e40ff 60%,#0a1fb5);color:white;text-align:center;padding:25px 15px 60px;border-radius:0 0 50% 50% / 0 0 60px 60px;position:relative;overflow:hidden}
+.top h1{font-size:48px;margin:0;line-height:1;text-shadow:0 4px 0 #facc15}
+.top p{letter-spacing:5px;font-weight:bold;margin:5px 0;font-size:18px}
+.crown{font-size:55px}
+.car{font-size:70px;margin-top:-10px}
+.gift{position:absolute;right:15px;top:20px;font-size:45px}
+.coin{position:absolute;left:15px;top:90px;font-size:35px}
+.box{padding:20px;max-width:400px;margin:-30px auto 20px;background:white;border-radius:20px;box-shadow:0 10px 30px #cbd5e1}
+h2{text-align:center;color:#0a1fb5;font-size:32px;margin:10px 0 5px}
+.sub{text-align:center;color:#333;margin:0 0 20px}
+.input{display:flex;align-items:center;border:1.5px solid #60a5fa;border-radius:30px;padding:13px 15px;margin:12px 0;background:white}
+.input span{font-size:20px;margin-right:10px}
+.input input{border:none;outline:none;flex:1;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:10px 5px}
+.row a{color:#0a1fb5;text-decoration:none;font-weight:bold}
+.btn{background:linear-gradient(180deg,#2563eb,#0a1fb5);color:white;border:none;width:100%;padding:16px;border-radius:30px;font-size:20px;font-weight:bold;box-shadow:0 10px 20px #93c5fd}
+.or{display:flex;align-items:center;gap:10px;color:#64748b;margin:18px 0}
+.or:before,.or:after{content:"";flex:1;height:1px;background:#cbd5e1}
+.reg{text-align:center;font-size:15px}
+.reg a{color:#0a1fb5;font-weight:bold;text-decoration:none}
+.note{background:#eff6ff;border:1px solid #bfdbfe;padding:15px;border-radius:12px;text-align:center;font-size:20px;color:#0a1fb5;font-weight:bold;margin-top:18px;line-height:1.6}
+.bottom{height:70px;background:linear-gradient(90deg,#0a1fb5,#7c3aed,#0a1fb5);border-radius:50% 50% 0 0 / 30px 30px 0 0}
+.chat{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 0 20px #25D366}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="gift">🎁</div>
+<div class="coin">🪙</div>
+<div class="crown">👑</div>
+<h1>Welcome</h1>
+<p>— EARN & WIN —</p>
+<div class="car">🚗💨</div>
+</div>
+
+<div class="box">
+<h2>Welcome Back!</h2>
+<p class="sub">Login to your account</p>
+
+<div class="input"><span>📱</span><input id="mobile" type="tel" placeholder="Mobile Number"><span>📱</span></div>
+<div class="input"><span>🔒</span><input id="pass" type="password" placeholder="Password"><span onclick="showPass()" style="cursor:pointer">👁️</span></div>
+
+<div class="row">
+<label><input type="checkbox" checked> Remember Me</label>
+<a href="#" onclick="alert('Apna password bhool gaye? WhatsApp par message karein: 03059424633')">Forgot Password?</a>
+</div>
+
+<button class="btn" onclick="login()">➜ Login ➜</button>
+
+<div class="or">OR</div>
+<p class="reg">Don't Have an Account? <a href="#" onclick="register()">Register Now ></a></p>
+
+<div class="note" dir="rtl">نوٹ: اپنا موبائل نمبر یا یوزر نیم اور درست پاسورڈ درج کر کے لاگ ان کریں۔</div>
+
+<p style="text-align:center;font-size:13px;color:#64748b;margin-top:15px"><a href="index.html" style="color:#0a1fb5">← Back to Home</a> • Muhammad Danish - Multan</p>
+</div>
+<div class="bottom"></div>
+<a class="chat" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">💬</a>
+
+<script>
+function showPass(){var p=document.getElementById('pass');p.type=p.type=='password'?'text':'password'}
+function register(){
+var m=prompt('Apna Mobile Number likho:');
+var p=prompt('Naya Password banao:');
+if(m&&p){localStorage.setItem('user_'+m,p);alert('Ho gaya! Ab Login karo. Mobile: '+m)}
+}
+function login(){
+var m=document.getElementById('mobile').value;
+var p=document.getElementById('pass').value;
+if(!m||!p){alert('Pehle Mobile aur Password likho!');return}
+var saved=localStorage.getItem('user_'+m);
+if(saved==p){alert('Welcome Back Danish Fans! Login ho gaya ✅');window.location.href='index.html'}
+else if(!saved){alert('Account nahi mila! Pehle Register Now dabao.')}
+else{alert('Password galat hai! Dobara try karo.')}
+}
+</script>
+</body>
+</html>
