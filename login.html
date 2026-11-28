@@ -37,19 +37,37 @@ h2{text-align:center;color:#0a1fb5}.sub{text-align:center;color:#555}
 <button class="btn" onclick="doRegister()">Register Now ➜</button>
 </div>
 <div id="msgBox" style="display:none;padding:12px;border-radius:10px;text-align:center;color:white;margin:10px 0"></div>
-<div class="note" dir="rtl">نوٹ: اپنا Gmail اور درست پاسورڈ درج کر کے لاگ ان کریں۔ پہلے اپنے Gmail میں جا کر اکاؤنٹ Verify کریں۔</div>
+<div class="note" dir="rtl">نوٹ: اپنا Gmail اور درست پاسورڈ درج کر کے لاگ ان کریں۔</div>
 <p style="text-align:center"><a href="index.html">← Back to Home</a></p>
 </div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-const firebaseConfig = { apiKey: "APNI_API_KEY_YAHAN_DALO", authDomain: "APNA_PROJECT.firebaseapp.com", projectId: "APNA_PROJECT_ID", storageBucket: "APNA_PROJECT.appspot.com", messagingSenderId: "123456789", appId: "APNA_APP_ID" };
-const app = initializeApp(firebaseConfig); const auth = getAuth(app);
+<script>
 function showMsg(t,c){let b=document.getElementById('msgBox');b.style.display='block';b.style.background=c;b.innerText=t}
-window.showLogin=function(){document.getElementById('loginForm').style.display='block';document.getElementById('regForm').style.display='none';document.getElementById('tabLogin').classList.add('active');document.getElementById('tabReg').classList.remove('active')}
-window.showReg=function(){document.getElementById('loginForm').style.display='none';document.getElementById('regForm').style.display='block';document.getElementById('tabReg').classList.add('active');document.getElementById('tabLogin').classList.remove('active')}
-window.doRegister=async function(){let n=document.getElementById('regName').value,u=document.getElementById('regUser').value,e=document.getElementById('regEmail').value,p=document.getElementById('regPass').value;if(!n||!u||!e||!p){showMsg('Sab khane bharo!','#ef4444');return}try{let c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});localStorage.setItem('username_'+e,u);await sendEmailVerification(c.user);showMsg('Ho gaya! Gmail me Verify Link gaya hai.','#22c55e');alert('Gmail kholo aur Verify karo!')}catch(err){showMsg(err.message,'#ef4444')}}
-window.doLogin=async function(){let e=document.getElementById('loginEmail').value,p=document.getElementById('loginPass').value;try{let c=await signInWithEmailAndPassword(auth,e,p);if(!c.user.emailVerified){showMsg('Pehle Gmail Verify karo!','#f59e0b');return}showMsg('Welcome '+c.user.displayName+'!','#22c55e');setTimeout(()=>{window.location.href='index.html'},1000)}catch(err){showMsg('Gmail ya Password galat hai!','#ef4444')}}
+function showLogin(){document.getElementById('loginForm').style.display='block';document.getElementById('regForm').style.display='none';document.getElementById('tabLogin').classList.add('active');document.getElementById('tabReg').classList.remove('active')}
+function showReg(){document.getElementById('loginForm').style.display='none';document.getElementById('regForm').style.display='block';document.getElementById('tabReg').classList.add('active');document.getElementById('tabLogin').classList.remove('active')}
+function doRegister(){
+let n=document.getElementById('regName').value.trim();
+let u=document.getElementById('regUser').value.trim();
+let e=document.getElementById('regEmail').value.trim();
+let p=document.getElementById('regPass').value;
+if(!n||!u||!e||!p){showMsg('Sab khane bharo!','#ef4444');return}
+if(p.length<6){showMsg('Password 6 se bara hona chahiye!','#ef4444');return}
+let users=JSON.parse(localStorage.getItem('danish_users')||'{}');
+if(users[e]){showMsg('Ye Gmail pehle se registered hai! Login karo.','#f59e0b');return}
+users[e]={name:n,user:u,pass:p};
+localStorage.setItem('danish_users',JSON.stringify(users));
+showMsg('Ho gaya! Welcome '+n+' ✅ Ab Login karo.','#22c55e');
+setTimeout(showLogin,1000);
+}
+function doLogin(){
+let e=document.getElementById('loginEmail').value.trim();
+let p=document.getElementById('loginPass').value;
+let users=JSON.parse(localStorage.getItem('danish_users')||'{}');
+if(!users[e]){showMsg('Account nahi mila! Pehle Register karo.','#ef4444');return}
+if(users[e].pass!==p){showMsg('Password galat hai!','#ef4444');return}
+localStorage.setItem('danish_login',e);
+showMsg('Welcome Back '+users[e].name+'! Login ho gaya ✅','#22c55e');
+setTimeout(()=>{window.location.href='index.html'},1000);
+}
 </script>
 </body>
 </html>
