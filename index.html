@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD Danish - 3 Line Menu</title>
+<title>MD Danish - Final Clean</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;color:white;overflow-x:hidden;background:#020617;font-size:14px}
@@ -32,12 +32,9 @@ body{margin:0;font-family:Arial;color:white;overflow-x:hidden;background:#020617
 .logo{font-size:16px;font-weight:bold;color:#facc15;line-height:1.1}
 .logo small{display:block;font-size:10px;color:#94a3b8;font-weight:normal}
 .live{margin-left:auto;background:#7f1d1d;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold;white-space:nowrap}
-/* 3 LINE MENU - SAHI WALA */
-#menuBtn{background:#1e293b;color:white;border:2px solid #facc15;font-size:22px;font-weight:bold;width:42px;height:42px;border-radius:8px;cursor:pointer;line-height:1;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#menuBtn{background:#1e293b;color:white;border:2px solid #facc15;width:42px;height:42px;border-radius:8px;cursor:pointer;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 #menuBtn span{display:block;width:20px;height:3px;background:white;border-radius:2px}
-#menuBtn:active{background:#facc15}
-#menuBtn:active span{background:black}
-#dropMenu{position:fixed;top:58px;right:10px;width:260px;max-width:92%;background:white;color:black;border-radius:14px;z-index:1000;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.8);overflow:hidden;padding:4px 0;max-height:80vh;overflow-y:auto}
+#dropMenu{position:fixed;top:58px;right:10px;width:260px;max-width:92%;background:white;color:black;border-radius:14px;z-index:1000;display:none;box-shadow:0 10px 30px rgba(0,0,0,0.8);padding:4px 0;max-height:80vh;overflow-y:auto}
 #dropMenu.show{display:block}
 .dropHead{background:#0f172a;color:white;padding:12px;display:flex;align-items:center;gap:10px}
 .dropHead img{width:48px;height:48px;border-radius:50%;border:2px solid #facc15;object-fit:cover}
@@ -78,7 +75,6 @@ body{margin:0;font-family:Arial;color:white;overflow-x:hidden;background:#020617
 .orderBtn{display:block;background:#22c55e;color:white;text-decoration:none;text-align:center;padding:10px;border-radius:10px;font-weight:bold;margin-top:7px;border:none;width:100%;font-size:14px;cursor:pointer}
 .proofBtn{display:block;background:#facc15;color:black;text-decoration:none;text-align:center;padding:9px;border-radius:10px;font-weight:bold;margin-top:7px;font-size:13px;width:100%}
 .btn{display:block;background:#22c55e;color:white;text-decoration:none;padding:12px;margin:10px auto;max-width:360px;width:100%;border-radius:12px;font-weight:bold;font-size:14px}
-.btnGroup{background:#25D366;border:1px solid white}
 .promoBox{background:linear-gradient(135deg,#3b0764,#7e22ce);border:1px solid #facc15;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
 .pkg{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;width:100%}
 .cmdBox{background:rgba(15,23,42,0.92);border:1px solid #22c55e;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
@@ -86,6 +82,129 @@ body{margin:0;font-family:Arial;color:white;overflow-x:hidden;background:#020617
 .cmdBtn{background:#22c55e;color:white;border:none;padding:10px;width:100%;border-radius:9px;font-weight:bold;margin-top:9px;font-size:13px}
 .cmdOut{background:#020617;padding:10px;border-radius:9px;margin-top:9px;font-size:13px;line-height:1.6;min-height:35px;color:#bbf7d0;width:100%}
 .pageBanner{border-radius:12px;padding:13px;margin:10px 0;font-weight:bold;font-size:16px;width:100%}
+.paySelect{width:100%;padding:11px;border-radius:9px;border:2px solid #facc15;font-size:14px;font-weight:bold;margin-top:7px;background:#fefce8}
+#annBar{background:#facc15;color:black;padding:8px;font-weight:bold;font-size:12px;display:none;text-align:center}
+#annPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:18px}
+#annCard{background:white;color:black;border-radius:16px;padding:18px;max-width:320px;text-align:center;width:100%}
+#liveOrderPopup{position:fixed;bottom:12px;left:12px;right:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:13px;padding:10px;display:none;align-items:center;gap:9px;z-index:1500;animation:popIn 0.5s}
+#liveOrderPopup.show{display:flex}
+#liveOrderPopup img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+#orderSuccessPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2500;display:none;align-items:center;justify-content:center;padding:18px}
+#orderSuccessCard{background:white;color:black;border-radius:16px;padding:18px;max-width:320px;text-align:center;width:100%}
+#aiBtn{position:fixed;bottom:16px;right:16px;width:56px;height:56px;background:#22c55e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:2px solid white;z-index:900}
+#aiBox{position:fixed;bottom:80px;right:12px;left:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:16px;overflow:hidden;z-index:901;display:none;text-align:left}
+#aiHead{background:#0f172a;color:white;padding:12px;display:flex;align-items:center;gap:9px;font-size:14px}
+#aiClose{margin-left:auto;background:white;border:none;width:27px;height:27px;border-radius:50%;font-weight:bold}
+#aiChat{height:180px;overflow-y:auto;padding:10px;background:#f1f5f9;display:flex;flex-direction:column;gap:7px}
+.msg{max-width:88%;padding:8px;border-radius:13px;font-size:13px}
+.botMsg{background:white;align-self:flex-start}
+.userMsg{background:#22c55e;color:white;align-self:flex-end}
+#aiInputArea{display:flex;padding:9px;gap:6px;background:white}
+#aiInput{flex:1;padding:9px;border:1px solid #cbd5e1;border-radius:20px;font-size:13px}
+#micBtn{background:#ef4444;color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:18px}
+#aiSend{background:#22c55e;color:white;border:none;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+#enableVoice{background:#facc15;border:none;width:100%;padding:10px;font-weight:bold;font-size:13px}
+#enableVoice.on{background:#22c55e;color:white}
+.wallpaperPicker{display:flex;gap:6px;justify-content:center;margin-top:9px;flex-wrap:wrap}
+.wallpaperPicker button{border:1px solid white;border-radius:20px;padding:6px 10px;font-weight:bold;cursor:pointer;font-size:12px}
+.trendFilter{display:flex;gap:6px;justify-content:center;margin:9px 0;flex-wrap:wrap}
+.trendFilter button{border:none;padding:7px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px;background:#1e293b;color:white}
+.trendFilter button.active{background:#facc15;color:black}
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;width:100%}
+.catBtn{border-radius:12px;padding:11px 7px;color:white;font-weight:bold;cursor:pointer;border:none;font-size:13px;width:100%}
+.vipPic{width:68px;height:68px;border-radius:50%;border:3px solid #facc15;object-fit:cover}
+</style>
+</head>
+<body>
+
+<div id="wallpaper">
+<div id="wallPic"></div>
+<div class="cubeWrap"><div class="cube"><div class="face">MD</div><div class="face">🔥</div><div class="face">🎵</div><div class="face">▶️</div><div class="face">🤖</div><div class="face">💎</div></div></div>
+<div class="ball" style="width:45px;height:45px;top:10%;left:5%"></div>
+<div class="ball" style="width:30px;height:30px;top:65%;left:88%;background:radial-gradient(circle at 30% 30%,#fff,#22c55e,#0f172a);box-shadow:0 0 15px #22c55e"></div>
+<div class="ball" style="width:35px;height:35px;top:80%;left:8%;background:radial-gradient(circle at 30% 30%,#fff,#ec4899,#7e22ce);box-shadow:0 0 15px #ec4899"></div>
+<span class="floatEmoji" style="left:10%;animation-delay:0s">🎵</span>
+<span class="floatEmoji" style="left:30%;animation-delay:2s">▶️</span>
+<span class="floatEmoji" style="left:50%;animation-delay:1s">📸</span>
+<span class="floatEmoji" style="left:70%;animation-delay:3s">🤖</span>
+<span class="floatEmoji" style="left:85%;animation-delay:0.5s">🔥</span>
+<span class="floatEmoji" style="left:20%;animation-delay:4s">💎</span>
+<span class="floatEmoji" style="left:60%;animation-delay:5s">⭐</span>
+</div>
+<button class="wallBtn" onclick="changeWallpaper()">🎨 Wallpaper</button>
+
+<div class="topBar">
+<img class="topPic" src="file_00000000b3c08211a1e7c2920a63deae.png">
+<div class="logo">MD DANISH<small>Official • Multan</small></div>
+<div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
+<button id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</div>
+<div class="trendTop">🌈 TRENDING HOME 🌈 TRENDING #1 🌈</div>
+<div class="ticker"><span>🔥 #1 TikTok Followers &nbsp;&nbsp; 💜 #2 MD BOT &nbsp;&nbsp; 💚 #3 Premium Promo &nbsp;&nbsp;</span></div>
+<div id="annBar">📢 <span id="annText"></span></div>
+
+<div id="overlay" onclick="closeMenu()"></div>
+<div id="dropMenu">
+<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:14px">Muhammad Danish</b><br><small style="color:#94a3b8;font-size:12px">Multan • Owner</small></div></div>
+<div class="dropLabel">🏠 MAIN</div>
+<div class="dropItem" onclick="goPage('home')"><span>🏠</span> Home</div>
+<div class="dropItem" onclick="goPage('trending')"><span>🌈</span> Trending</div>
+<div class="dropLabel">📦 SERVICES</div>
+<div class="dropItem" onclick="goPage('tiktok')"><span>🎵</span> TikTok</div>
+<div class="dropItem" onclick="goPage('youtube')"><span>▶️</span> YouTube</div>
+<div class="dropItem" onclick="goPage('insta')"><span>📸</span> 【entity-Instagram¦canonical_name=Instagram】</div>
+<div class="dropItem" onclick="goPage(' 【entity-whatsapp¦canonical_name=WhatsApp】')"><span>💚</span> 【entity-WhatsApp¦canonical_name=WhatsApp】</div>
+<div class="dropItem" onclick="goPage('bot')"><span>🤖</span> MD BOT</div>
+<div class="dropItem" onclick="goPage('promo')"><span>💸</span> Promotion</div>
+<div class="dropLabel">⚙️ SYSTEM</div>
+<div class="dropItem" onclick="goPage('command')"><span>⌨️</span> Command</div>
+<div class="dropItem" onclick="goPage('payment')"><span>💳</span> Payment</div>
+<div class="dropItem" onclick="goPage('order')"><span>🛒</span> My Order</div>
+<div class="dropLabel">🎨 WALLPAPER</div>
+<div class="dropItem" onclick="changeWallpaper()"><span>🎨</span> Wallpaper Badlo</div>
+<div class="dropLabel">👑 OWNER</div>
+<div class="dropItem" onclick="window.location.href='owner.html'"><span>🔐</span> Owner Login</div>
+<div class="dropItem" onclick="closeMenu(); toggleAI();"><span>🤖</span> Voice AI</div>
+</div>
+
+<div id="annPopup"><div id="annCard"><h2 style="color:#dc2626;margin:0;font-size:18px">📢 Announcement</h2><p id="annPopupText" style="color:#334155;line-height:1.6;font-size:13px"></p><button onclick="closeAnn()" style="background:#22c55e;color:white;border:none;padding:10px 20px;border-radius:9px;font-weight:bold;font-size:13px">OK ✅</button></div></div>
+
+<div id="liveOrderPopup">
+<img src="file_00000000b3c08211a1e7c2920a63deae.png">
+<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small><br><small style="color:#22c55e;font-weight:bold;font-size:11px">● Abhi Abhi • Verified ✅</small></div>
+<span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
+</div>
+
+<div id="orderSuccessPopup"><div id="orderSuccessCard">
+<div style="font-size:40px">✅</div>
+<h2 style="color:#16a34a;margin:5px 0;font-size:18px">Order Mil Gaya!</h2>
+<div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:11px;padding:10px">
+<small style="color:#64748b;font-size:12px">Order ID:</small><br>
+<b id="newOrderId" style="font-size:21px;color:#0f172a">MD-00000</b><br>
+<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small><br>
+<small style="color:#f59e0b;font-weight:bold;font-size:12px">⏳ Status: Processing</small>
+</div>
+<button onclick="copyOrderId()" style="background:#facc15;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:9px;font-size:13px">📋 Order ID Copy Karo</button>
+<button onclick="goToPayment()" style="background:#22c55e;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">💳 Ab Payment Karo</button>
+<button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:9px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">Band Karo</button>
+</div></div>
+
+<div id="page-home" class="page active">
+<div class="homeHero">
+<div style="position:absolute;top:7px;left:9px;background:black;color:#facc15;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">🔥 TRENDING #1</div>
+<div style="position:absolute;top:7px;right:9px;background:white;color:#ef4444;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">● <span id="homeLive">1,247</span> Watching</div>
+<div class="heroPicWrap"><img src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
+<h1>Muhammad Danish 🔥</h1>
+</div>
+
+<div style="display:flex;gap:7px;margin:9px 0;width:100%">
+<a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px" href="https://wa.me/923059424633">💬 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
+<a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px;background:#25D366" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join Group</a>
+</div>
+
+<div class="homeTrendHead">🎯 Kya Chahiye? Select Karo 👇</div>
+<div class="catGrid">
+<button class="catBtn" style="background:lx;width:100%}
 .paySelect{width:100%;padding:11px;border-radius:9px;border:2px solid #facc15;font-size:14px;font-weight:bold;margin-top:7px;background:#fefce8}
 #annBar{background:#facc15;color:black;padding:8px;font-weight:bold;font-size:12px;display:none;text-align:center}
 #annPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:18px}
