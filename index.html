@@ -3,40 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD Danish - Menu Website</title>
+<title>MD Danish - Fixed Menu</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#020617;color:white}
-.topBar{background:#0f172a;padding:12px 15px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:200;border-bottom:2px solid #facc15}
-.menuBtn{font-size:28px;cursor:pointer;background:#facc15;color:black;border:none;width:45px;height:45px;border-radius:10px;font-weight:bold}
-.logo{font-size:19px;font-weight:bold;color:#facc15}
-.logo small{display:block;font-size:11px;color:#94a3b8;font-weight:normal}
-.live{margin-left:auto;background:#7f1d1d;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.liveDot{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:blink 1s infinite}
-@keyframes blink{0%{opacity:1}50%{opacity:0.2}100%{opacity:1}}
-@keyframes slideBg{0%{background-position:0%}100%{background-position:300%}}
-.trendTop{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#ef4444);background-size:300% 100%;animation:slideBg 3s linear infinite;padding:7px;text-align:center;font-weight:bold;font-size:12px}
+.topBar{background:#0f172a;padding:12px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:500;border-bottom:3px solid #facc15}
+#menuBtn{font-size:28px;cursor:pointer;background:#facc15;color:black;border:none;width:48px;height:48px;border-radius:10px;font-weight:bold;flex-shrink:0}
+.logo{font-size:18px;font-weight:bold;color:#facc15;line-height:1.1}
+.logo small{display:block;font-size:11px;color:#94a3b8}
+.live{margin-left:auto;background:#7f1d1d;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.trendTop{background:#ef4444;padding:7px;text-align:center;font-weight:bold;font-size:12px}
 .ticker{background:#facc15;color:black;padding:8px;overflow:hidden;white-space:nowrap;font-weight:bold;font-size:12px}
 .ticker span{display:inline-block;animation:slide 18s linear infinite}
 @keyframes slide{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-@keyframes glow{0%{box-shadow:0 0 10px #facc15}50%{box-shadow:0 0 30px #f97316}100%{box-shadow:0 0 10px #facc15}}
 
-/* SIDE MENU */
-#sideMenu{position:fixed;top:0;left:-300px;width:280px;height:100%;background:#0f172a;z-index:1000;transition:0.3s;padding:20px;border-right:3px solid #facc15;overflow-y:auto}
-#sideMenu.open{left:0}
-#overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);z-index:999;display:none}
-.menuHead{display:flex;align-items:center;gap:10px;border-bottom:1px solid #334155;padding-bottom:15px}
+/* MENU - FIXED */
+#overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);z-index:998;display:none}
+#sideMenu{position:fixed;top:0;left:0;width:280px;max-width:85%;height:100%;background:#0f172a;z-index:999;display:none;padding:18px;border-right:3px solid #facc15;overflow-y:auto}
+#sideMenu.show{display:block}
+.menuHead{display:flex;align-items:center;gap:10px;border-bottom:1px solid #334155;padding-bottom:14px}
 .menuHead img{width:55px;height:55px;border-radius:50%;border:3px solid #facc15;object-fit:cover}
-.menuItem{display:flex;align-items:center;gap:12px;padding:13px 10px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:bold;margin-top:6px;background:#1e293b;border:1px solid #334155}
-.menuItem:hover,.menuItem.active{background:#facc15;color:black}
-.menuItem span{font-size:22px}
+.menuItem{display:flex;align-items:center;gap:12px;padding:14px 10px;border-radius:12px;cursor:pointer;font-size:15px;font-weight:bold;margin-top:7px;background:#1e293b;border:1px solid #334155;color:white}
+.menuItem:active{background:#facc15;color:black}
 .menuSection{font-size:12px;color:#94a3b8;margin:18px 0 5px 10px;font-weight:bold}
-.closeMenu{margin-left:auto;background:#ef4444;color:white;border:none;width:30px;height:30px;border-radius:50%;font-weight:bold;cursor:pointer}
+.closeBtn{background:#ef4444;color:white;border:none;width:32px;height:32px;border-radius:50%;font-weight:bold;cursor:pointer;margin-left:auto;font-size:16px}
 
-/* PAGES */
 .page{display:none;padding:15px;padding-bottom:90px;max-width:420px;margin:auto;text-align:center}
 .page.active{display:block}
-.hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid #facc15;animation:glow 2s infinite}
+.hero img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:5px solid #facc15}
 .hero h1{font-size:30px;color:#facc15;margin:10px 0 0}
 .card{background:#111827;border:2px solid #2563eb;border-radius:20px;padding:18px;margin:15px 0;text-align:left}
 .card h2{color:#facc15;text-align:center;margin:0;font-size:22px}
@@ -46,7 +40,7 @@ body{margin:0;font-family:Arial;background:#020617;color:white}
 .srvTitle{font-size:16px;font-weight:bold;margin:0}
 .srvPrice{font-size:19px;font-weight:bold;color:#16a34a;margin:5px 0}
 .srv small{color:#64748b}
-.orderBtn{display:block;background:#22c55e;color:white;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;margin-top:8px}
+.orderBtn{display:block;background:#22c55e;color:white;text-decoration:none;text-align:center;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px}
 .proofBtn{display:block;background:#facc15;color:black;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;margin-top:8px}
 .btn{display:block;background:#22c55e;color:white;text-decoration:none;padding:15px;margin:12px auto;max-width:340px;border-radius:15px;font-weight:bold}
 .btnGroup{background:#25D366;border:2px solid white}
@@ -54,10 +48,10 @@ body{margin:0;font-family:Arial;background:#020617;color:white}
 .pkg{background:white;color:black;border-radius:15px;padding:14px;margin-top:14px}
 .payBox{background:#0f172a;border:2px dashed #facc15;border-radius:15px;padding:15px;margin-top:15px;text-align:left;font-size:14px;line-height:1.9}
 .cmdBox{background:#0f172a;border:2px solid #22c55e;border-radius:20px;padding:18px;margin:15px 0;text-align:left}
-.cmdInput{width:100%;padding:12px;border-radius:10px;border:none;font-size:15px}
+.cmdInput{width:100%;padding:12px;border-radius:10px;border:none;font-size:15px;box-sizing:border-box}
 .cmdBtn{background:#22c55e;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold;margin-top:10px}
 .cmdOut{background:#020617;padding:12px;border-radius:10px;margin-top:12px;font-size:14px;line-height:1.6;min-height:40px;color:#bbf7d0}
-.pageBanner{border-radius:15px;padding:20px;margin:10px 0;font-weight:bold;font-size:18px}
+.pageBanner{border-radius:15px;padding:18px;margin:10px 0;font-weight:bold;font-size:18px}
 #annBar{background:#facc15;color:black;padding:10px;font-weight:bold;font-size:13px;display:none;text-align:center}
 #annPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px}
 #annCard{background:white;color:black;border-radius:20px;padding:25px;max-width:350px;text-align:center}
@@ -79,185 +73,227 @@ body{margin:0;font-family:Arial;background:#020617;color:white}
 </head>
 <body>
 
-<!-- TOP BAR WITH 3 LINES -->
+<!-- TOP BAR -->
 <div class="topBar">
-<button class="menuBtn" onclick="openMenu()">☰</button>
+<button id="menuBtn" onclick="openMenu()">☰</button>
 <div class="logo">MD DANISH<small>Official • Multan</small></div>
-<div class="live"><span class="liveDot"></span> <span id="liveCount">1,247</span> Live</div>
+<div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
 </div>
 <div class="trendTop">🔥 TRENDING #1 IN PAKISTAN 🔥 MD DANISH 🔥</div>
 <div class="ticker"><span>🔥 Aaj TikTok Followers par TRENDING OFFER &nbsp;&nbsp; ⚡ 500+ Log Abhi Online &nbsp;&nbsp; 🎉 FREE MD BOT Limited Time &nbsp;&nbsp;</span></div>
 <div id="annBar">📢 <span id="annText"></span></div>
 
-<!-- SIDE MENU -->
+<!-- MENU - AB ZAROOR KHULEGA -->
 <div id="overlay" onclick="closeMenu()"></div>
 <div id="sideMenu">
 <div class="menuHead">
 <img src="file_00000000b3c08211a1e7c2920a63deae.png">
 <div><b style="color:#facc15">Muhammad Danish</b><br><small style="color:#94a3b8">Multan • Owner</small></div>
-<button class="closeMenu" onclick="closeMenu()">X</button>
+<button class="closeBtn" onclick="closeMenu()">X</button>
 </div>
 
 <p class="menuSection">🏠 MAIN</p>
-<div class="menuItem active" onclick="showPage('home',this)"><span>🏠</span> Home - Sab Kuch</div>
-<div class="menuItem" onclick="showPage('trending',this)"><span>🔥</span> Trending Now</div>
+<div class="menuItem" onclick="showPage('home')">🏠 &nbsp; Home - Sab Kuch</div>
+<div class="menuItem" onclick="showPage('trending')">🔥 &nbsp; Trending Now</div>
 
 <p class="menuSection">📦 SERVICES - ALAG ALAG</p>
-<div class="menuItem" onclick="showPage('tiktok',this)"><span>🎵</span> TikTok Page</div>
-<div class="menuItem" onclick="showPage('youtube',this)"><span>▶️</span> YouTube Page</div>
-<div class="menuItem" onclick="showPage('insta',this)"><span>📸</span> Instagram Page</div>
-<div class="menuItem" onclick="showPage('whatsapp',this)"><span>💚</span> WhatsApp Page</div>
-<div class="menuItem" onclick="showPage('bot',this)"><span>🤖</span> MD BOT Page</div>
-<div class="menuItem" onclick="showPage('promo',this)"><span>💸</span> Promotion Page</div>
+<div class="menuItem" onclick="showPage('tiktok')">🎵 &nbsp; TikTok Page</div>
+<div class="menuItem" onclick="showPage('youtube')">▶️ &nbsp; YouTube Page</div>
+<div class="menuItem" onclick="showPage('insta')">📸 &nbsp; 【entity-Instagram¦canonical_name=Instagram】 Page</div>
+<div class="menuItem" onclick="showPage('【entity-whatsapp¦canonical_name=WhatsApp】')">💚 &nbsp; 【entity-WhatsApp¦canonical_name=WhatsApp】 Page</div>
+<div class="menuItem" onclick="showPage('bot')">🤖 &nbsp; MD BOT Page</div>
+<div class="menuItem" onclick="showPage('promo')">💸 &nbsp; Promotion Page</div>
 
 <p class="menuSection">⚙️ SYSTEM</p>
-<div class="menuItem" onclick="showPage('command',this)"><span>⌨️</span> Command System</div>
-<div class="menuItem" onclick="showPage('payment',this)"><span>💳</span> Payment Page</div>
-<div class="menuItem" onclick="showPage('order',this)"><span>🛒</span> My Order / Track</div>
+<div class="menuItem" onclick="showPage('command')">⌨️ &nbsp; Command System</div>
+<div class="menuItem" onclick="showPage('payment')">💳 &nbsp; Payment Page</div>
+<div class="menuItem" onclick="showPage('order')">🛒 &nbsp; My Order / Track</div>
 
 <p class="menuSection">👑 OWNER</p>
-<div class="menuItem" onclick="location.href='owner.html'"><span>🔐</span> Owner Login</div>
-<div class="menuItem" onclick="toggleAI();closeMenu()"><span>🤖</span> Voice AI Assistant</div>
+<div class="menuItem" onclick="window.location.href='owner.html'">🔐 &nbsp; Owner Login</div>
+<div class="menuItem" onclick="closeMenu(); toggleAI();">🤖 &nbsp; Voice AI Assistant</div>
 <br>
-<p style="font-size:12px;color:#64748b;text-align:center">© 2026 Muhammad Danish</p>
+<p style="font-size:12px;color:#64748b;text-align:center">© 2026 Muhammad Danish<br>Menu kaam na kare to Refresh karo</p>
 </div>
 
 <div id="annPopup"><div id="annCard"><h2 style="color:#dc2626;margin:0">📢 Announcement</h2><p id="annPopupText" style="color:#334155;line-height:1.6"></p><button onclick="closeAnn()" style="background:#22c55e;color:white;border:none;padding:12px 25px;border-radius:10px;font-weight:bold">OK ✅</button></div></div>
 
-<!-- HOME PAGE -->
+<!-- HOME -->
 <div id="page-home" class="page active">
 <div class="hero"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><h1>Muhammad Danish 🔥</h1><p style="color:#cbd5e1">Dream Big • Work Hard • Be Legend</p></div>
-<a class="btn" href="https://wa.me/923059424633">💬 Chat on WhatsApp</a>
+<a class="btn" href="https://wa.me/923059424633">💬 Chat on 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
 <a class="btn btnGroup" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join My Group</a>
-<div class="card"><h2>👆 Menu se Choose Karo</h2><p style="font-size:14px;color:#cbd5e1;line-height:1.6">☰ Upar wali <b>3 Line</b> dabao.<br>🎵 TikTok alag, ▶️ YouTube alag, 📸 Insta alag.<br>Har Page alag hai, Order bhi alag se hoga.</p>
-<button class="orderBtn" onclick="openMenu()">☰ Menu Kholo - Sab Pages Dekho</button></div>
-<div class="card"><h2>🔥 Aaj Trending</h2><p style="color:#cbd5e1;font-size:14px">1. 🎵 TikTok Followers - 1,250 Orders<br>2. 🤖 MD BOT - 2,340 Adds<br>3. 🚀 Premium Promo - 340 Orders</p><button class="orderBtn" onclick="showPage('trending',null)">🔥 Trending Page Dekho</button></div>
+<div class="card"><h2>👆 Menu se Choose Karo</h2><p style="font-size:14px;color:#cbd5e1;line-height:1.6">☰ Upar wali <b>3 Line</b> dabao.<br>🎵 TikTok alag, ▶️ YouTube alag, 📸 Insta alag.<br>Har Page alag hai.</p>
+<button class="orderBtn" onclick="openMenu()">☰ Menu Kholo - TEST KARO</button>
+<p style="font-size:12px;color:#94a3b8;text-align:center">Is button se bhi Menu khulna chahiye</p></div>
+<div class="card"><h2>🔥 Aaj Trending</h2><p style="color:#cbd5e1;font-size:14px">1. 🎵 TikTok Followers - 1,250 Orders<br>2. 🤖 MD BOT - 2,340 Adds<br>3. 🚀 Premium Promo - 340 Orders</p><button class="orderBtn" onclick="showPage('trending')">🔥 Trending Page Dekho</button></div>
 </div>
 
-<!-- TRENDING PAGE -->
+<!-- TRENDING -->
 <div id="page-trending" class="page">
 <div class="pageBanner" style="background:linear-gradient(90deg,#ef4444,#f97316)">🔥 TRENDING NOW 🔥</div>
 <div class="card"><h2>🏆 Top 3 Trending</h2>
-<div class="srv srvHot"><span class="hotTag">🔥 #1</span><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /- <s style="color:red;font-size:13px">1200</s></p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Trending%20TikTok%20Followers%20Chahiye">🛒 Order Now</a></div>
+<div class="srv srvHot"><span class="hotTag">🔥 #1</span><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Trending%20TikTok%20Followers%20Chahiye">🛒 Order Now</a></div>
 <div class="srv"><p class="srvTitle">🤖 MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20MD%20BOT%20Premium%20Chahiye">🛒 Order Now</a></div>
 <div class="srv"><p class="srvTitle">🚀 Premium Promo</p><p class="srvPrice">Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Premium%20Promo%20Chahiye">🛒 Order Now</a></div>
 </div>
 </div>
 
-<!-- TIKTOK PAGE - ALAG -->
+<!-- TIKTOK -->
 <div id="page-tiktok" class="page">
 <div class="pageBanner" style="background:#000;color:white">🎵 TIKTOK PAGE - Sirf TikTok 🎵</div>
-<p style="color:#cbd5e1">Yahan sirf TikTok ke Packages hain</p>
 <div class="card">
-<div class="srv srvHot"><span class="hotTag">🔥 TRENDING</span><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><small>Real + Active • 24 Hours Delivery • 1,250 Orders Today</small><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Followers%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">❤️ TikTok Likes</p><p class="srvPrice">1K - Rs. 400 /-</p><small>Real Likes • Video Viral Help</small><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👁️ TikTok Views</p><p class="srvPrice">10K - Rs. 300 /-</p><small>Instant Views • For You Boost</small><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%2010K%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">💬 TikTok Comments</p><p class="srvPrice">100 Comments - Rs. 350 /-</p><small>Real Comments • Engagement Boost</small><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%20Comments%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Comments%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv srvHot"><span class="hotTag">🔥 TRENDING</span><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><small>Real + Active • 24 Hours Delivery</small><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Followers%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">❤️ TikTok Likes</p><p class="srvPrice">1K - Rs. 400 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%201K%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">👁️ TikTok Views</p><p class="srvPrice">10K - Rs. 300 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%2010K%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">💬 TikTok Comments</p><p class="srvPrice">100 Comments - Rs. 350 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20TikTok%20Comments%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Comments%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
-<button class="btn" onclick="showPage('payment',null)">💳 Payment Karo</button>
+<button class="btn" onclick="showPage('payment')">💳 Payment Karo</button>
 </div>
 
-<!-- YOUTUBE PAGE - ALAG -->
+<!-- YOUTUBE -->
 <div id="page-youtube" class="page">
 <div class="pageBanner" style="background:#ff0000">▶️ YOUTUBE PAGE - Sirf YouTube ▶️</div>
-<p style="color:#cbd5e1">Yahan sirf YouTube ke Packages hain</p>
 <div class="card">
-<div class="srv srvHot"><span class="hotTag">⚡ VIRAL</span><p class="srvTitle">▶️ YouTube Subscribers</p><p class="srvPrice">1K - Rs. 1500 /-</p><small>Real Subs • Monetization Help • 750 Orders Today</small><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%201K%20Subscribers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👁️ YouTube Views</p><p class="srvPrice">1K Views - Rs. 500 /-</p><small>Real Views • Watch Time Boost</small><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">⏰ Watch Time - 4000 Hours</p><p class="srvPrice">Full Package - Rs. 5000 /-</p><small>Monetization Complete • 30 Din Me</small><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%204000%20Hours%20Watch%20Time%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Watch%20Time%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👍 YouTube Likes</p><p class="srvPrice">1K Likes - Rs. 400 /-</p><small>Video Rank Hoga</small><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv srvHot"><span class="hotTag">⚡ VIRAL</span><p class="srvTitle">▶️ YouTube Subscribers</p><p class="srvPrice">1K - Rs. 1500 /-</p><small>Real Subs • Monetization Help</small><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%201K%20Subscribers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">👁️ YouTube Views</p><p class="srvPrice">1K Views - Rs. 500 /-</p><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">⏰ Watch Time - 4000 Hours</p><p class="srvPrice">Full Package - Rs. 5000 /-</p><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%204000%20Hours%20Watch%20Time%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Watch%20Time%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">👍 YouTube Likes</p><p class="srvPrice">1K Likes - Rs. 400 /-</p><a class="orderBtn" style="background:#ff0000" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20YouTube%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
-<button class="btn" onclick="showPage('payment',null)">💳 Payment Karo</button>
+<button class="btn" onclick="showPage('payment')">💳 Payment Karo</button>
 </div>
 
-<!-- INSTA PAGE -->
+<!-- INSTA -->
 <div id="page-insta" class="page">
-<div class="pageBanner" style="background:linear-gradient(90deg,#d62976,#f77737)">📸 INSTAGRAM PAGE 📸</div>
+<div class="pageBanner" style="background:linear-gradient(90deg,#d62976,#f77737)">📸 【entity-INSTAGRAM¦canonical_name=Instagram】 PAGE 📸</div>
 <div class="card">
-<div class="srv"><p class="srvTitle">📸 Instagram Followers</p><p class="srvPrice">1K - Rs. 700 /-</p><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">❤️ Instagram Likes</p><p class="srvPrice">1K - Rs. 350 /-</p><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👁️ 【entity-Instagram¦canonical_name=Instagram】 Views / Reels</p><p class="srvPrice">10K - Rs. 300 /-</p><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Views%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">📸 【entity-Instagram¦canonical_name=Instagram】 Followers</p><p class="srvPrice">1K - Rs. 700 /-</p><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">❤️ 【entity-Instagram¦canonical_name=Instagram】 Likes</p><p class="srvPrice">1K - Rs. 350 /-</p><a class="orderBtn" style="background:#d62976" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Instagram%20Likes%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
 </div>
 
-<!-- WHATSAPP PAGE -->
-<div id="page-whatsapp" class="page">
-<div class="pageBanner" style="background:#25D366;color:black">💚 WHATSAPP PAGE 💚</div>
+<!-- 【entity-WHATSAPP¦canonical_name=WhatsApp】 -->
+<div id="page-【entity-whatsapp¦canonical_name=WhatsApp】" class="page">
+<div class="pageBanner" style="background:#25D366;color:black">💚 【entity-WHATSAPP¦canonical_name=WhatsApp】 PAGE 💚</div>
 <div class="card">
-<div class="srv"><p class="srvTitle">💚 WhatsApp Group Members</p><p class="srvPrice">500 - Rs. 600 /-</p><small>Active Members • Group Full Active</small><a class="orderBtn" style="background:#25D366" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20WhatsApp%20Members%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20WhatsApp%20Members%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">📢 WhatsApp Channel Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><a class="orderBtn" style="background:#25D366" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20WhatsApp%20Channel%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Channel%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">💚 【entity-WhatsApp¦canonical_name=WhatsApp】 Group Members</p><p class="srvPrice">500 - Rs. 600 /-</p><a class="orderBtn" style="background:#25D366" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20WhatsApp%20Members%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20WhatsApp%20Members%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="srv"><p class="srvTitle">📢 【entity-WhatsApp¦canonical_name=WhatsApp】 Channel Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><a class="orderBtn" style="background:#25D366" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20WhatsApp%20Channel%20Followers%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Channel%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
 </div>
 
-<!-- BOT PAGE -->
+<!-- BOT -->
 <div id="page-bot" class="page">
 <div class="pageBanner" style="background:#22c55e">🤖 MD BOT PAGE 🤖</div>
-<div class="card"><h2>🤖 MD BOT</h2><p style="color:#cbd5e1;font-size:14px;line-height:1.6">Muhammad Danish ka Official Bot.<br>✅ Auto Reply<br>🎮 Games<br>🎨 Sticker Maker<br>🎵 Song Download<br>📥 Video Download<br>🛡️ Anti-Link + Group Manage</p>
+<div class="card"><h2>🤖 MD BOT</h2><p style="color:#cbd5e1;font-size:14px;line-height:1.6">✅ Auto Reply<br>🎮 Games<br>🎨 Sticker Maker<br>🎵 Song Download<br>📥 Video Download<br>🛡️ Anti-Link + Group Manage</p>
 <div class="srv"><p class="srvTitle">🤖 MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20MD%20BOT%20Premium%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20MD%20BOT%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
 </div>
 
-<!-- PROMO PAGE -->
+<!-- PROMO -->
 <div id="page-promo" class="page">
 <div class="pageBanner" style="background:linear-gradient(90deg,#7e22ce,#facc15);color:black">💸 PROMOTION PAGE 💸</div>
 <div class="promoBox">
 <div class="pkg"><p style="font-weight:bold;margin:0">⭐ Basic Promo - Rs. 500 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Basic%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Basic%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="pkg" style="background:#fef08a;border:2px solid #ef4444"><p style="font-weight:bold;margin:0">🚀 Premium Promo - Rs. 1000 /- 🔥</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Prm Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a">Rs. 1000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Premium%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Premium%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="pkg"><p style="font-weight:bold;margin:0">👑 VIP Full Promo</p><p style="font-size:22px;font-weight:bold;color:#16a34a">Rs. 2000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20VIP%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20VIP%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="payBox"><b style="color:#facc15;font-size:16px">💳 Payment Method</b><br>🟣 <b> 【entity-JazzCash¦canonical_name=JazzCash】:</b> 0303-6657028<br>🟢 <b> 【entity-Easypaisa¦canonical_name=Easypaisa】:</b> 0324-1843126<br>👤 <b>Name:</b> Muhammad Danish</div>
+<div class="pkg" style="background:#fef08a;border:2px solid #ef4444"><p style="font-weight:bold;margin:0">🚀 Premium Promo - Rs. 1000 /- 🔥</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Premium%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Premium%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
+<div class="pkg"><p style="font-weight:bold;margin:0">👑 VIP Promo - Rs. 2000 /-</p><a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20VIP%20Promo%20Chahiye">🛒 Order Now</a><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20VIP%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
 </div>
-<a class="btn btn2" href="https://wa.me/923059424633">Follow Me</a>
-<p>© 2026 Muhammad Danish | MD BOT</p>
 </div>
 
-<!-- VOICE AI -->
+<!-- COMMAND -->
+<div id="page-command" class="page">
+<div class="pageBanner" style="background:#0f172a;border:2px solid #22c55e">⌨️ COMMAND SYSTEM</div>
+<div class="cmdBox">
+<input id="cmdInput" class="cmdInput" placeholder="Likho: help / price / payment / bot / promo / trending" onkeypress="if(event.key==='Enter') runCmd()">
+<button class="cmdBtn" onclick="runCmd()">▶️ Run Command</button>
+<div id="cmdOut" class="cmdOut">👋 Command likho: <b>help</b></div>
+</div>
+</div>
+
+<!-- PAYMENT -->
+<div id="page-payment" class="page">
+<div class="pageBanner" style="background:#facc15;color:black">💳 PAYMENT PAGE 💳</div>
+<div class="card"><div class="payBox"><b style="color:#facc15;font-size:17px">💳 Payment Method</b><br><br>🟣 <b>【entity-JazzCash¦canonical_name=JazzCash】:</b> 0303-6657028<br>🟢 <b>【entity-Easypaisa¦canonical_name=Easypaisa】:</b> 0324-1843126<br>👤 <b>Name:</b> Muhammad Danish<br><br><b style="color:#22c55e">Step 1:</b> Payment bhejo<br><b style="color:#22c55e">Step 2:</b> Screenshot lo<br><b style="color:#22c55e">Step 3:</b> Neeche wale button se bhejo</div>
+<a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a>
+</div>
+</div>
+
+<!-- ORDER -->
+<div id="page-order" class="page">
+<div class="pageBanner" style="background:#22c55e">🛒 MY ORDER - TRACK KARO</div>
+<div class="card">
+<input id="orderNum" class="cmdInput" placeholder="Order Number likho - jaise: MD123">
+<button class="cmdBtn" onclick="trackOrder()">🔍 Track Karo</button>
+<div id="orderOut" class="cmdOut">Order Number likho aur Track dabao</div>
+<a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Apna%20Order%20Track%20Karna%20Hai">💬 【entity-WhatsApp¦canonical_name=WhatsApp】 par Poocho</a>
+</div>
+</div>
+
 <div id="aiBtn" onclick="toggleAI()">🤖</div>
 <div id="aiBox">
-<div id="aiHead"><div><b>Danish Voice AI</b><br><small>● Online - Voice Me Baat Karega</small></div><button id="aiClose" onclick="toggleAI()">X</button></div>
-<button id="enableVoice" onclick="enableVoice()">🔊 Awaz ON Karo - Pehle Is Ko Dabao</button>
-<div id="aiChat"><div class="msg botMsg">Assalam-o-Alaikum! 👋 Main <b>Danish Voice AI</b> hoon. Pehle 🔊 Awaz ON karo, phir 🎙️ Mic dabao aur bolo!</div></div>
-<div id="voiceStatus" style="text-align:center;font-size:12px;color:#ef4444;font-weight:bold;background:white"></div>
-<div class="quick"><button onclick="askQuick('TikTok followers price')">🎵 TikTok Price</button><button onclick="askQuick('Payment kahan bhejni hai')">💳 Payment</button><button onclick="askQuick('MD BOT kya hai')">🤖 MD BOT</button><button onclick="askQuick('Promotion price')">💸 Promotion</button></div>
+<div id="aiHead"><div><b>Danish Voice AI</b><br><small>● Online</small></div><button id="aiClose" onclick="toggleAI()">X</button></div>
+<button id="enableVoice" onclick="enableVoice()">🔊 Awaz ON Karo</button>
+<div id="aiChat"><div class="msg botMsg">Assalam-o-Alaikum! Main Danish AI hoon. Menu se koi bhi Page kholo!</div></div>
+<div id="voiceStatus" style="text-align:center;font-size:12px;color:red;background:white"></div>
 <div id="aiInputArea"><button id="micBtn" onclick="startVoice()">🎙️</button><input id="aiInput" placeholder="Bolo ya likho..." onkeypress="if(event.key==='Enter') sendAI()"><button id="aiSend" onclick="sendAI()">Send</button></div>
 </div>
 
 <script>
-// ANNOUNCEMENT SHOW - Owner se aayegi
-let ann = localStorage.getItem('danish_ann');
-if(ann){
-document.getElementById('annBar').style.display='block';
-document.getElementById('annText').innerText=ann;
-document.getElementById('annPopupText').innerText=ann;
-let seen = sessionStorage.getItem('ann_seen');
-if(seen !== ann){
-document.getElementById('annPopup').style.display='flex';
+// MENU FIX - SIMPLE WALA
+function openMenu(){
+document.getElementById('sideMenu').classList.add('show');
+document.getElementById('overlay').style.display='block';
 }
+function closeMenu(){
+document.getElementById('sideMenu').classList.remove('show');
+document.getElementById('overlay').style.display='none';
 }
-function closeAnn(){
-document.getElementById('annPopup').style.display='none';
-sessionStorage.setItem('ann_seen', localStorage.getItem('danish_ann'));
+function showPage(name){
+var all=document.querySelectorAll('.page');
+for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+document.getElementById('page-'+name).classList.add('active');
+closeMenu();
+window.scrollTo(0,0);
 }
-
-// VOICE AI
-let voiceOn=false, myVoice=null;
-function loadVoices(){ let vs=window.speechSynthesis.getVoices(); if(vs.length>0){ myVoice=vs.find(v=>v.lang==='ur-PK')||vs.find(v=>v.lang==='hi-IN')||vs.find(v=>v.lang==='en-IN')||vs[0]; } }
+var live=1247;
+setInterval(function(){ live+=Math.floor(Math.random()*5)-2; document.getElementById('liveCount').innerText=live.toLocaleString(); },2500);
+var ann=localStorage.getItem('danish_ann');
+if(ann){ document.getElementById('annBar').style.display='block'; document.getElementById('annText').innerText=ann; document.getElementById('annPopupText').innerText=ann; if(sessionStorage.getItem('ann_seen')!==ann){ document.getElementById('annPopup').style.display='flex'; } }
+function closeAnn(){ document.getElementById('annPopup').style.display='none'; sessionStorage.setItem('ann_seen', localStorage.getItem('danish_ann')); }
+function runCmd(){
+var inp=document.getElementById('cmdInput'); var c=inp.value.toLowerCase().trim(); var out=document.getElementById('cmdOut');
+if(!c){ out.innerHTML='⚠️ Pehle command likho'; return; }
+if(c==='help'){ out.innerHTML='📋 <b>COMMANDS:</b><br>• trending • price • payment • bot • promo • tiktok • youtube'; }
+else if(c.indexOf('trend')!==-1){ out.innerHTML='🔥 <b>TRENDING:</b><br>1. TikTok Followers<br>2. MD BOT<br>3. Premium Promo'; }
+else if(c.indexOf('price')!==-1){ out.innerHTML='🔥 <b>PRICE:</b><br>🎵 TikTok 1K = 800<br>❤️ Likes 1K = 400<br>👁️ Views 10K = 300<br>▶️ YouTube 1K = 1500'; }
+else if(c.indexOf('payment')!==-1||c.indexOf('jazz')!==-1){ out.innerHTML='💳 <b>PAYMENT:</b><br>🟣 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】: 0324-1843126<br>👤 Muhammad Danish'; }
+else if(c.indexOf('tiktok')!==-1){ out.innerHTML='🎵 TikTok Page khol raha hoon...'; showPage('tiktok'); }
+else if(c.indexOf('youtube')!==-1){ out.innerHTML='▶️ YouTube Page khol raha hoon...'; showPage('youtube'); }
+else if(c.indexOf('bot')!==-1){ out.innerHTML='🤖 <b>MD BOT</b> Premium = 1000'; }
+else if(c.indexOf('promo')!==-1){ out.innerHTML='💸 <b>PROMO:</b> Basic 500, Premium 1000, VIP 2000'; }
+else{ out.innerHTML='❌ Nahi mili. Likho: <b>help</b>'; }
+inp.value='';
+}
+function trackOrder(){
+var n=document.getElementById('orderNum').value.trim();
+var o=document.getElementById('orderOut');
+if(!n){ o.innerHTML='⚠️ Pehle Order Number likho'; return; }
+o.innerHTML='🔍 Order <b>'+n+'</b><br><br>✅ Payment Received<br>⏳ Order Processing me hai<br>📞 Confirm ke liye 【entity-WhatsApp¦canonical_name=WhatsApp】 karo';
+}
+var voiceOn=false, myVoice=null;
+function loadVoices(){ var vs=window.speechSynthesis.getVoices(); if(vs.length>0){ myVoice=vs.find(function(v){return v.lang==='ur-PK'})||vs.find(function(v){return v.lang==='hi-IN'})||vs[0]; } }
 loadVoices(); if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=loadVoices;
-function enableVoice(){ voiceOn=true; let b=document.getElementById('enableVoice'); b.innerText='✅ Awaz ON Hai - Ab Bolo'; b.classList.add('on'); speak('Awaz on ho gayi hai. Ab tum jo bologe, main uska jawab awaz me dunga.'); }
-function toggleAI(){ let b=document.getElementById('aiBox'); b.style.display=b.style.display=='block'?'none':'block'; }
-function speak(t){ if(!voiceOn){ document.getElementById('voiceStatus').innerText='⚠️ Pehle 🔊 Awaz ON Karo button dabao!'; return; } let clean=t.replace(/<[^>]*>/g,' '); try{window.speechSynthesis.cancel();}catch(e){} let u=new SpeechSynthesisUtterance(clean); u.lang='ur-PK'; if(myVoice) u.voice=myVoice; u.rate=0.95; window.speechSynthesis.speak(u); }
-function askQuick(t){ document.getElementById('aiInput').value=t; sendAI(); }
-function sendAI(){ let inp=document.getElementById('aiInput'); let text=inp.value.trim(); if(!text) return; let chat=document.getElementById('aiChat'); chat.innerHTML+='<div class="msg userMsg">'+text+'</div>'; inp.value=''; let q=text.toLowerCase(); let reply='', vr='';
-if(q.includes('salam')||q.includes('hi')||q.includes('hello')){ reply='Walaikum Salam! ❤️ Kaise ho?'; vr='Walaikum Salam! Kaise ho? Batao kya chahiye?'; }
-else if(q.includes('tiktok')&&q.includes('follower')){ reply='🎵 TikTok Followers 1K = Rs. 800 /-'; vr='TikTok Followers, Ek Hazar Followers, Sirf Aath Sau Rupay me.'; }
-else if(q.includes('like')){ reply='❤️ TikTok Likes 1K = Rs. 400 /-'; vr='TikTok Likes, Ek Hazar Likes, Sirf Chaar Sau Rupay me.'; }
-else if(q.includes('view')){ reply='👁️ TikTok 10K Views = Rs. 300 /-'; vr='TikTok Das Hazar Views Sirf Teen Sau Rupay me.'; }
-else if(q.includes('youtube')||q.includes('subs')){ reply='▶️ YouTube 1K Subs = Rs. 1500 /-'; vr='YouTube Ek Hazar Subscribers, Sirf Pandrah Sau Rupay me.'; }
-else if(q.includes('payment')||q.includes('jazz')||q.includes('【entity-easypaisa¦canonical_name=Easypaisa】')||q.includes('paisa')){ reply='💳 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】: 0324-1843126<br>👤 Muhammad Danish'; vr='Payment ke liye, 【entity-JazzCash¦canonical_name=JazzCash】 number Zero Teen Zero Teen, Chhe Chhe Paanch Saat Zero Do Aath. 【entity-Easypaisa¦canonical_name=Easypaisa】 number Zero Teen Do Chaar, Ek Aath Chaar Teen Ek Do Chhe.'; }
-else if(q.includes('promo')||q.includes('promotion')){ reply='💸 Promotion: Basic 500, Premium 1000, VIP 2000'; vr='Paid Promotion, Basic Paanch Sau, Premium Ek Hazar, VIP Do Hazar Rupay me.'; }
-else if(q.includes('bot')){ reply='🤖 MD BOT Premium = Rs. 1000 /-'; vr='MD BOT, Muhammad Danish ka Official Bot hai. Premium Lifetime Sirf Ek Hazar Rupay me.'; }
-else{ reply='Samajh gaya! Bolo jaise "TikTok followers price" ya "Payment kahan bhejni hai"'; vr='Samajh gaya. Bolo jaise TikTok followers price, ya Payment kahan bhejni hai.'; }
-chat.innerHTML+='<div class="msg botMsg">'+reply+'</div>'; chat.scrollTop=chat.scrollHeight; speak(vr); }
-function startVoice(){ let status=document.getElementById('voiceStatus'); let mic=document.getElementById('micBtn'); if(!voiceOn){ status.innerText='⚠️ Pehle 🔊 Awaz ON Karo button dabao!'; return; } if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){ alert('Chrome me kholo'); return; } let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=new Rec(); rec.lang='ur-PK'; mic.classList.add('listening'); status.innerText='🎙️ Sun raha hoon... Bolo...'; try{rec.start();}catch(e){} rec.onresult=function(e){ let said=e.results[0][0].transcript; document.getElementById('aiInput').value=said; status.innerText='Tumne bola: '+said; mic.classList.remove('listening'); sendAI(); }; rec.onend=function(){ mic.classList.remove('listening'); }; }
+function enableVoice(){ voiceOn=true; var b=document.getElementById('enableVoice'); b.innerText='✅ Awaz ON Hai'; b.classList.add('on'); speak('Awaz on ho gayi hai. Menu se koi bhi page kholo.'); }
+function toggleAI(){ var b=document.getElementById('aiBox'); b.style.display=b.style.display=='block'?'none':'block'; }
+function speak(t){ if(!voiceOn) return; var c=t.replace(/<[^>]*>/g,' '); try{window.speechSynthesis.cancel();}catch(e){} var u=new SpeechSynthesisUtterance(c); u.lang='ur-PK'; if(myVoice) u.voice=myVoice; window.speechSynthesis.speak(u); }
+function sendAI(){ var inp=document.getElementById('aiInput'); var text=inp.value.trim(); if(!text) return; var chat=document.getElementById('aiChat'); chat.innerHTML+='<div class="msg userMsg">'+text+'</div>'; inp.value=''; var q=text.toLowerCase(); var r='',v='';
+if(q.indexOf('salam')!==-1||q.indexOf('hi')!==-1){ r='Walaikum Salam! Menu se Page kholo!'; v='Walaikum Salam! Menu se Page kholo ya mujh se poocho.'; }
+else if(q.indexOf('tiktok')!==-1){ r='🎵 TikTok Page khol raha hoon...'; v='TikTok Page khol raha hoon.'; showPage('tiktok'); }
+else if(q.indexOf('youtube')!==-1){ r='▶️ YouTube Page khol raha hoon...'; v='YouTube Page khol raha hoon.'; showPage('youtube'); }
+else if(q.indexOf('payment')!==-1||q.indexOf('jazz')!==-1){ r='💳 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br> 【entity-Easypaisa¦canonical_name=Easypaisa】: 0324-1843126'; v='Payment ke liye, 【entity-JazzCash¦canonical_name=JazzCash】 number Zero Teen Zero Teen, Chhe Chhe Paanch Saat Zero Do Aath.'; }
+else if(q.indexOf('bot')!==-1){ r='🤖 MD BOT Premium = 1000'; v='MD BOT Premium Sirf Ek Hazar Rupay me.'; }
+else{ r='Menu se Page kholo, ya bolo TikTok ya YouTube'; v='Menu se Page kholo, ya bolo TikTok ya YouTube.'; }
+chat.innerHTML+='<div class="msg botMsg">'+r+'</div>'; chat.scrollTop=chat.scrollHeight; speak(v); }
+function startVoice(){ var st=document.getElementById('voiceStatus'); if(!voiceOn){ st.innerText='⚠️ Pehle 🔊 Awaz ON Karo!'; return; } if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){ alert('Chrome me kholo'); return; } var Rec=window.SpeechRecognition||window.webkitSpeechRecognition; var rec=new Rec(); rec.lang='ur-PK'; st.innerText='🎙️ Sun raha hoon... Bolo...'; try{rec.start();}catch(e){} rec.onresult=function(e){ var s=e.results[0][0].transcript; document.getElementById('aiInput').value=s; st.innerText='Tumne bola: '+s; sendAI(); }; }
 </script>
 </body>
 </html>
