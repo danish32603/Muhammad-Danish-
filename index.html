@@ -3,74 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD Danish - Full 3D Trending</title>
+<title>MD Danish - 3D Menu</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;overflow-x:hidden;perspective:1000px}
-.topBar{background:linear-gradient(180deg,#1e293b,#0f172a);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:500;border-bottom:3px solid #facc15;box-shadow:0 5px 20px rgba(0,0,0,0.6);transform:translateZ(20px)}
-.topPic{width:40px;height:40px;border-radius:50%;border:2px solid #facc15;object-fit:cover;box-shadow:0 5px 15px rgba(250,204,21,0.6);transform:translateZ(30px)}
+body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;overflow-x:hidden;perspective:1200px}
+.topBar{background:linear-gradient(180deg,#1e293b,#0f172a);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:500;border-bottom:3px solid #facc15;box-shadow:0 5px 20px rgba(0,0,0,0.6)}
+.topPic{width:32px;height:32px;border-radius:50%;border:2px solid #facc15;object-fit:cover;box-shadow:0 4px 10px rgba(250,204,21,0.7);transform:translateZ(20px)}
 .logo{font-size:16px;font-weight:bold;color:#facc15;line-height:1.1;text-shadow:0 3px 6px black}
 .logo small{display:block;font-size:10px;color:#94a3b8;font-weight:normal}
-.live{margin-left:auto;background:#7f1d1d;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold;box-shadow:0 3px 10px rgba(239,68,68,0.5)}
-#menuBtn{background:#1e293b;border:2px solid #facc15;width:42px;height:42px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex-shrink:0;box-shadow:0 5px 0 #92400e,0 8px 15px rgba(0,0,0,0.5);transform:translateZ(30px)}
+.live{margin-left:auto;background:#7f1d1d;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}
+#menuBtn{background:#1e293b;border:2px solid #facc15;width:44px;height:44px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0;box-shadow:0 5px 0 #92400e,0 8px 15px rgba(0,0,0,0.5)}
 #menuBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #92400e}
-#menuBtn span{display:block;width:20px;height:3px;background:white;border-radius:2px;box-shadow:0 1px 2px black}
-#dropMenu{position:fixed;top:58px;right:10px;width:280px;background:white;color:black;border-radius:16px;z-index:1000;display:none;padding:4px 0;max-height:82vh;overflow-y:auto;box-shadow:0 20px 40px rgba(0,0,0,0.6);transform:rotateY(-5deg) translateZ(30px);transform-origin:top right}
-#dropMenu.show{display:block;animation:menu3d 0.3s}
-@keyframes menu3d{0%{transform:rotateY(-20deg) scale(0.9);opacity:0}100%{transform:rotateY(-5deg) scale(1);opacity:1}}
-.dropHead{background:linear-gradient(135deg,#0f172a,#7e22ce);color:white;padding:12px;display:flex;align-items:center;gap:10px;border-radius:16px 16px 0 0}
-.dropHead img{width:52px;height:52px;border-radius:50%;border:3px solid #facc15;object-fit:cover;box-shadow:0 5px 15px rgba(0,0,0,0.5);transform:translateZ(20px)}
-.dropItem{display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;font-size:14px;font-weight:bold;border-bottom:1px solid #f1f5f9;transition:0.2s}
-.dropItem:active{transform:translateZ(10px) scale(0.98);background:#fefce8}
-.dropItem span{font-size:20px;width:28px;text-align:center}
-.dropItem small{margin-left:auto;background:#f1f5f9;padding:2px 7px;border-radius:20px;font-size:10px;color:#64748b}
-.dropLabel{font-size:11px;color:#94a3b8;padding:8px 12px 4px;font-weight:bold}
-#overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;display:none;background:rgba(0,0,0,0.3)}
-.trendTop{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce,#ef4444);background-size:300% 100%;animation:tr 3s linear infinite;padding:7px;text-align:center;font-weight:bold;font-size:12px;text-shadow:0 2px 4px black;box-shadow:0 4px 15px rgba(0,0,0,0.4)}
+#menuBtn span{display:block;width:22px;height:3px;background:white;border-radius:2px}
+#dropMenu{position:fixed;top:58px;right:8px;left:8px;max-width:380px;margin:auto;background:white;color:black;border-radius:18px;z-index:1000;display:none;padding:0 0 10px;max-height:85vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,0.7);transform:perspective(800px) rotateX(3deg)}
+#dropMenu.show{display:block;animation:m3d 0.3s}
+@keyframes m3d{0%{transform:perspective(800px) rotateX(-10deg) scale(0.9);opacity:0}100%{transform:perspective(800px) rotateX(3deg) scale(1);opacity:1}}
+.dropHead{background:linear-gradient(135deg,#0f172a,#7e22ce,#ef4444);color:white;padding:14px;display:flex;align-items:center;gap:10px;border-radius:18px 18px 0 0;position:relative;overflow:hidden}
+.dropHead img{width:46px;height:46px;border-radius:50%;border:3px solid #facc15;object-fit:cover;box-shadow:0 5px 15px rgba(0,0,0,0.5)}
+.menuSec{background:#f8fafc;border-radius:12px;padding:6px;margin:8px}
+.dropItem{display:flex;align-items:center;gap:10px;padding:13px 10px;cursor:pointer;font-size:14px;font-weight:bold;border-bottom:1px solid #e2e8f0;background:white;border-radius:10px;margin:4px 0;box-shadow:0 3px 8px rgba(0,0,0,0.1);transform:translateZ(5px)}
+.dropItem:active{transform:scale(0.97)}
+.dropItem span{font-size:22px;width:30px;text-align:center;transform:perspective(500px) rotateY(15deg);text-shadow:0 3px 6px rgba(0,0,0,0.3)}
+.dropItem b{flex:1}
+.dropItem small{background:#fef08a;padding:3px 8px;border-radius:20px;font-size:10px;color:#854d0e}
+.dropLabel{font-size:11px;color:#94a3b8;padding:8px 10px 4px;font-weight:bold}
+#overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;display:none;background:rgba(0,0,0,0.5)}
+.trendTop{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce,#ef4444);background-size:300% 100%;animation:tr 3s linear infinite;padding:7px;text-align:center;font-weight:bold;font-size:12px;text-shadow:0 2px 4px black}
 @keyframes tr{0%{background-position:0%}100%{background-position:300%}}
 @keyframes fire{0%{box-shadow:0 0 10px #ef4444,0 10px 20px rgba(0,0,0,0.4)}50%{box-shadow:0 0 25px #f97316,0 0 40px #facc15,0 15px 25px rgba(0,0,0,0.4)}100%{box-shadow:0 0 10px #ef4444,0 10px 20px rgba(0,0,0,0.4)}}
 @keyframes rb{0%{border-color:#ef4444}20%{border-color:#facc15}40%{border-color:#22c55e}60%{border-color:#06b6d4}80%{border-color:#7e22ce}100%{border-color:#ef4444}}
 @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
 @keyframes pop{0%{transform:translateY(100px) rotateX(20deg);opacity:0}100%{transform:translateY(0) rotateX(0deg);opacity:1}}
 @keyframes spin{0%{transform:rotateX(0deg) rotateY(0deg)}100%{transform:rotateX(360deg) rotateY(360deg)}}
-@keyframes float3d{0%,100%{transform:translateZ(0px) rotateY(0deg)}50%{transform:translateZ(20px) rotateY(8deg)}}
+@keyframes float3d{0%,100%{transform:translateZ(0px) rotateY(-8deg) rotateX(3deg)}50%{transform:translateZ(25px) rotateY(8deg) rotateX(-3deg)}}
 @keyframes card3d{0%,100%{transform:perspective(800px) rotateY(-3deg) rotateX(2deg)}50%{transform:perspective(800px) rotateY(3deg) rotateX(-2deg)}}
+@keyframes char3d{0%,100%{transform:perspective(600px) rotateY(-20deg) rotateX(10deg) translateZ(0px) scale(1)}50%{transform:perspective(600px) rotateY(20deg) rotateX(-10deg) translateZ(20px) scale(1.2)}}
+@keyframes bounce3d{0%,100%{transform:translateY(0) rotateX(0deg) scale(1)}50%{transform:translateY(-12px) rotateX(15deg) scale(1.15)}}
+.char3d{display:inline-block;animation:char3d 3s ease-in-out infinite;text-shadow:0 5px 10px rgba(0,0,0,0.5);font-size:22px}
+.char3d2{display:inline-block;animation:bounce3d 2s ease-in-out infinite;text-shadow:0 8px 15px rgba(0,0,0,0.5)}
 .page{display:none;padding:12px;padding-bottom:95px;max-width:400px;width:100%;margin:auto;text-align:center;perspective:1000px}
 .page.active{display:block}
-.homeHero{background:radial-gradient(circle at center,#f97316 0%,#ef4444 30%,#7f1d1d 60%,#020617 100%);border-radius:20px;padding:16px 12px;margin:10px 0;position:relative;overflow:hidden;border:2px solid #facc15;animation:fire 2s infinite;width:100%;transform:perspective(800px) rotateX(2deg);box-shadow:0 20px 40px rgba(0,0,0,0.5)}
-.heroPicWrap{position:relative;width:120px;height:120px;margin:auto;transform-style:preserve-3d;animation:float3d 4s ease-in-out infinite}
-.heroPicWrap::before{content:"";position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px;border-radius:50%;background:conic-gradient(#ef4444,#facc15,#22c55e,#06b6d4,#7e22ce,#ec4899,#ef4444);animation:spin 4s linear infinite}
-.heroPicWrap img{position:relative;z-index:1;width:120px;height:120px;object-fit:cover;border-radius:50%;border:4px solid white;box-shadow:0 15px 30px rgba(0,0,0,0.6)}
-.homeHero h1{font-size:24px;margin:7px 0 0;text-shadow:0 4px 8px black;transform:translateZ(20px)}
-.trendCard{border-radius:17px;padding:13px;margin:14px 0;color:white;position:relative;overflow:hidden;border:2px solid transparent;animation:rb 4s linear infinite,card3d 5s ease-in-out infinite;width:100%;box-shadow:0 15px 30px rgba(0,0,0,0.5);transform-style:preserve-3d}
+.homeHero{background:radial-gradient(circle at center,#f97316 0%,#ef4444 30%,#7f1d1d 60%,#020617 100%);border-radius:20px;padding:14px 12px;margin:10px 0;position:relative;overflow:hidden;border:2px solid #facc15;animation:fire 2s infinite;width:100%;transform:perspective(800px) rotateX(2deg);box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+.heroPicWrap{position:relative;width:80px;height:80px;margin:auto;transform-style:preserve-3d;animation:float3d 4s ease-in-out infinite}
+.heroPicWrap::before{content:"";position:absolute;top:-6px;left:-6px;right:-6px;bottom:-6px;border-radius:50%;background:conic-gradient(#ef4444,#facc15,#22c55e,#06b6d4,#7e22ce,#ec4899,#ef4444);animation:spin 4s linear infinite}
+.heroPicWrap img{position:relative;z-index:1;width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid white;box-shadow:0 12px 25px rgba(0,0,0,0.6)}
+.homeHero h1{font-size:20px;margin:7px 0 0;text-shadow:0 4px 8px black;transform:translateZ(20px)}
+.trendCard{border-radius:17px;padding:13px;margin:14px 0;color:white;position:relative;overflow:hidden;border:2px solid transparent;animation:rb 4s linear infinite,card3d 5s ease-in-out infinite;width:100%;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
 .trendCard::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shine 2.5s infinite}
 .trendRank{position:absolute;top:8px;right:10px;background:white;color:black;font-weight:bold;padding:3px 8px;border-radius:20px;font-size:11px;box-shadow:0 3px 8px rgba(0,0,0,0.4);transform:translateZ(20px)}
-.trendBar{height:7px;background:rgba(255,255,255,0.3);border-radius:20px;margin:7px 0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,0.4)}
-.trendFill{height:100%;border-radius:20px;background:white;box-shadow:0 0 10px white}
-.cardPic{width:38px;height:38px;border-radius:50%;border:2px solid white;object-fit:cover;position:absolute;bottom:9px;right:9px;box-shadow:0 5px 12px rgba(0,0,0,0.5);transform:translateZ(15px)}
-.homeHead{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce);background-size:300% 100%;animation:tr 3s linear infinite;border-radius:12px;padding:10px;font-weight:bold;font-size:14px;margin:12px 0 6px;width:100%;box-shadow:0 8px 20px rgba(0,0,0,0.4);transform:translateZ(10px);text-shadow:0 2px 4px black}
-.card{background:#111827;border:1px solid #2563eb;border-radius:16px;padding:13px;margin:11px 0;text-align:left;width:100%;box-shadow:0 12px 25px rgba(0,0,0,0.4);transform:perspective(800px) rotateX(1deg)}
-.card h2{color:#facc15;text-align:center;margin:0;font-size:18px;text-shadow:0 3px 6px black}
-.srv{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;position:relative;width:100%;box-shadow:0 8px 15px rgba(0,0,0,0.3);transform:translateZ(5px)}
+.trendBar{height:7px;background:rgba(255,255,255,0.3);border-radius:20px;margin:7px 0;overflow:hidden}
+.trendFill{height:100%;border-radius:20px;background:white}
+.cardPic{width:32px;height:32px;border-radius:50%;border:2px solid white;object-fit:cover;position:absolute;bottom:9px;right:9px;box-shadow:0 5px 12px rgba(0,0,0,0.5);transform:translateZ(15px)}
+.homeHead{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce);background-size:300% 100%;animation:tr 3s linear infinite;border-radius:12px;padding:10px;font-weight:bold;font-size:14px;margin:12px 0 6px;width:100%;box-shadow:0 8px 20px rgba(0,0,0,0.4);text-shadow:0 2px 4px black}
+.card{background:#111827;border:1px solid #2563eb;border-radius:16px;padding:13px;margin:11px 0;text-align:left;width:100%;box-shadow:0 12px 25px rgba(0,0,0,0.4)}
+.card h2{color:#facc15;text-align:center;margin:0;font-size:18px}
+.srv{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;position:relative;width:100%;box-shadow:0 8px 15px rgba(0,0,0,0.3)}
 .srvHot{border:2px solid #ef4444;animation:fire 2s infinite}
-.hotTag{position:absolute;top:-8px;right:10px;background:#ef4444;color:white;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:bold;box-shadow:0 3px 8px rgba(0,0,0,0.4)}
+.hotTag{position:absolute;top:-8px;right:10px;background:#ef4444;color:white;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:bold}
 .srvTitle{font-size:15px;font-weight:bold;margin:0}
 .srvPrice{font-size:17px;font-weight:bold;color:#16a34a;margin:4px 0}
-.orderBtn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;margin-top:7px;border:none;width:100%;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #14532d,0 8px 15px rgba(0,0,0,0.4);transform:translateZ(10px)}
+.orderBtn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;margin-top:7px;border:none;width:100%;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #14532d,0 8px 15px rgba(0,0,0,0.4)}
 .orderBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #14532d}
-.proofBtn{display:block;background:linear-gradient(180deg,#facc15,#eab308);color:black;text-decoration:none;text-align:center;padding:9px;border-radius:10px;font-weight:bold;margin-top:7px;font-size:13px;width:100%;box-shadow:0 4px 0 #a16207,0 6px 12px rgba(0,0,0,0.3)}
+.proofBtn{display:block;background:linear-gradient(180deg,#facc15,#eab308);color:black;text-decoration:none;text-align:center;padding:9px;border-radius:10px;font-weight:bold;margin-top:7px;font-size:13px;width:100%;box-shadow:0 4px 0 #a16207}
 .proofBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a16207}
 .btn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;padding:12px;margin:10px auto;max-width:360px;width:100%;border-radius:12px;font-weight:bold;font-size:14px;box-shadow:0 5px 0 #14532d,0 8px 15px rgba(0,0,0,0.4)}
 .btn:active{transform:translateY(4px);box-shadow:0 1px 0 #14532d}
-.promoBox{background:linear-gradient(135deg,#3b0764,#7e22ce);border:1px solid #facc15;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%;box-shadow:0 12px 25px rgba(0,0,0,0.4)}
-.pkg{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;width:100%;box-shadow:0 8px 15px rgba(0,0,0,0.3)}
-.cmdBox{background:#0f172a;border:1px solid #22c55e;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%;box-shadow:0 12px 25px rgba(0,0,0,0.4)}
-.cmdInput{width:100%;padding:10px;border-radius:9px;border:none;font-size:13px;box-sizing:border-box;box-shadow:inset 0 2px 5px rgba(0,0,0,0.3)}
+.promoBox{background:linear-gradient(135deg,#3b0764,#7e22ce);border:1px solid #facc15;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
+.pkg{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;width:100%}
+.cmdBox{background:#0f172a;border:1px solid #22c55e;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
+.cmdInput{width:100%;padding:10px;border-radius:9px;border:none;font-size:13px;box-sizing:border-box}
 .cmdBtn{background:#22c55e;color:white;border:none;padding:10px;width:100%;border-radius:9px;font-weight:bold;margin-top:9px;font-size:13px;box-shadow:0 4px 0 #14532d}
 .cmdOut{background:#020617;padding:10px;border-radius:9px;margin-top:9px;font-size:13px;line-height:1.6;min-height:35px;color:#bbf7d0;width:100%}
 .pageBanner{border-radius:12px;padding:13px;margin:10px 0;font-weight:bold;font-size:16px;width:100%;box-shadow:0 10px 20px rgba(0,0,0,0.4);text-shadow:0 2px 4px black}
 .paySelect{width:100%;padding:11px;border-radius:9px;border:2px solid #facc15;font-size:14px;font-weight:bold;margin-top:7px;background:#fefce8}
 #liveOrderPopup{position:fixed;bottom:12px;left:12px;right:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:13px;padding:10px;display:none;align-items:center;gap:9px;z-index:1500;animation:pop 0.5s;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
+#liveOrderPopup.show{display:flex}
+#liveOrderPopup img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+#orderSuccessPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2500;display:none;align-items:center;justify-content:center;padding:18px}
+#orderSuccessCard{background:white;color:black;border-radius:16px;padding:18px;max-width:320px;text-align:center;width:100%}
+#aiBtn{position:fixed;bottom:16px;right:16px;width:56px;height:56px;background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:2px solid white;z-index:900;box-shadow:0 6px 0 #14532d,0 10px 20px rgba(0,0,0,0.5)}
+#aiBtn:active{transform:translateY(4px)}
+#aiBox{position:fixed;bottom:80px;right:12px;left:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:16px;overflow:hidden;z-index:901;display:none;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,0.6)}
+#aiHead{background:#0f172a;color:white;padding:12px;display:flex;align-items:center;gap:9px;font-size:14px}
+#aiClose{margin-left:auto;background:white;border:none;width:27px;height:27px;border-radius:50%;font-weight:bold}
+#aiChat{height:180px;overflow-y:auto;padding:10px;background:#f1f5f9;display:flex;flex-direction:column;gap:7px}
+.msg{max-width:88%;padding:8px;border-radius:13px;font-size:13px}
+.botMsg{background:white;align-self:flex-start}
+.userMsg{background:#22c55e;color:white;align-self:flex-end}
+#aiInputArea{display:flex;padding:9px;gap:6px;background:white}
+#aiInput{flex:1;padding:9px;border:1px solid #cbd5e1;border-radius:20px;font-size:13px}
+#micBtn{background:#ef4444;color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:18px}
+#aiSend{background:#22c55e;color:white;border:none;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:13px}
+#enableVoice{background:#facc15;border:none;width:100%;padding:10px;font-weight:bold;font-size:13px}
+#enableVoice.on{background:#22c55e;color:white}
+.wallpaperPicker{display:flex;gap:6px;justify-content:center;margin-top:9px;flex-wrap:wrap}
+.wallpaperPicker button{border:1px solid white;border-radius:20px;padding:6px 10px;font-weight:bold;cursor:pointer;font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,0.4)}
+.trendFilter{display:flex;gap:6px;justify-content:center;margin:9px 0;flex-wrap:wrap}
+.trendFilter button{border:none;padding:7px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px;background:#1e293b;color:white}
+.trendFilter button.active{background:#facc15;color:black}
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;width:100%}
+.catBtn{border-radius:12px;padding:11px 7px;color:white;font-weight:bold;cursor:pointer;border:none;font-size:13px;width:100%;box-shadow:0 5px 0 rgba(0,0,0,0.4),0 8px 15px rgba(0,0,0,0.3);text-shadow:0 2px 4px black}
+.catBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,0.4)}
+.vipPic{width:60px;height:60px;border-radius:50%;border:3px solid #facc15;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,0.5);animation:float3d 3s ease-in-out infinite}
+.cube3d{width:60px;height:60px;margin:10px auto;position:relative;transform-style:preserve-3d;animation:spin 8s linear infinite}
+.cube3d div{position:absolute;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;border:2px solid #facc15;border-radius:8px}
+.cube3d div:nth-child(1){transform:translateZ(30px);background:#facc15;color:black}
+.cube3d div:nth-child(2){transform:rotateY(180deg) translateZ(30px);background:#22c55e;color:white}
+.cube3d div:nth-child(3){transform:rotateY(90deg) translateZ(30px);background:#ef4444;color:white}
+.cube3d div:nth-child(4){transform:rotateY(-90deg) translateZ(30px);background:#2563eb;color:white}
+.cube3d div:nth-child(5){transform:rotateX(90deg) translateZ(30px);background:#7e22ce;color:white}
+.cube3d div:nth-child(6){transform:rotateX(-90deg) translateZ(30px);background:#f97316;color:white}
+</style>
+</head>
+<body>
+
+<div class="topBar">
+<img class="topPic" src="file_00000000b3c08211a1e7c2920a63deae.png">
+<div class="logo">MD DANISH<small>Official • Multan • 3D</small></div>
+<div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
+<button id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</div>
+<div class="trendTop"><span class="char3d2">🧊</span> FULL 3D TRENDING <span class="char3d2">🧊</span> TRENDING #1 <span class="char3d2">🧊</span></div>
+
+<div id="overlay" onclick="closeMenu()"></div>
+
+<!-- MENU ME SAB KUCH - FULL MENU -->
+<div id="dropMenu">
+<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish</b><br><small style="color:#e9d5ff;font-size:12px">Multan • Owner • 3D Trending #1</small></div><span class="char3d">🔥</span></div>
+
+<div class="menuSec">
+<div class="dropLabel">🏠 MAIN - SAB YAHAN</div>
+<div class="dropItem" onclick="goPage('home')"><span class="char3d">🏠</span><b>Home - 3D Home</b><small>MAIN</small></div>
+<div class="dropItem" onclick="goPage('trending')"><span class="char3d">🌈</span><b>Trending - Top 10</b><small>🔥 HOT</small></div>
+</div>
+
+<div class="menuSec">
+<div class="dropLabel">📦 SERVICES - MENU ME SAB</div>
+<div class="dropItem" onclick="goPage('tiktok')"><span class="char3d">🎵</span><b>TikTok</b><small>800/-</small></div>
+<div class="dropItem" onclick="goPage('youtube')"><span class="char3d">▶️</span><b>YouTube</b><small>1500/-</small></div>
+<div class="dropItem" onclick="goPage('insta')"><span class="char3d">📸</span><b>Instagram</b><small>700/-</small></div>
+<div class="dropItem" onclick="goPage(' whatsapp')"><span class="char3d">💚</span><b>WhatsApp</b><small>600/-</small></div>
+<div class="dropItem" onclick="goPage('bot')"><span class="char3d">🤖</span><b>MD BOT</b><small>1000/-</small></div>
+<div class="dropItem" onclick="goPage('promo')"><span class="char3d">💸</span><b>Promotion</b><small>500/-</small></div>
+</div>
+
+<div class="menuSec">
+<div class="dropLabel">⚙️ SYSTEM - MENU ME SAB</div>
+<div class="dropItem" onclick="goPage('command')"><span class="char3d">⌨️</span><b>Command System</b><small>help</small></div>
+<div class="dropItem" onclick="goPage('payment')"><span class="char3d">💳</span><b>Payment</b><small> 【entity-JazzCash¦canonical_name=JazzCash】</small></div>
+<div class="dropItem" onclick="goPage('order')"><span class="char3d">🛒</span><b>My Order / Track</b><small>TRACK</small></div>
+<div class="dropItem" onclick="closeMenu(); toggleAI();"><span class="char3d">🤖</span><b>Voice AI</b><small>🎙️</small></div>
+</div>
+
+<div class="menuSec">
+<div class="dropLabel">🎨 WALLPAPER - 3D</div>
+<div class="dropItem" onclick="changeWallpaper()"><span class="char3d">🎨</span><b>Wallpaper Badlo</b><small>6 Colors</small></div>
+<div class="dropItem" onclick="goPage('home')"><span class="char3d">✨</span><b>3D Effect Dekho</b><small>3D</small></div>
+</div>
+
+<div class="menuSec">
+<div class="dropLabel">👑 OWNER - MENU ME</div>
+<div class="dropItem" onclick="window.location.href='owner.html'"><span class="char3d">🔐</span><b>Owner Login</b><small>OWNER</small></div>
+<div class="dropItem" onclick="goPage('payment')"><span class="char3d">💰</span><b>Payment Check Karo</b><small>💳</small></div>
+</div>
+</div>
+
+<div id="liveOrderPopup">
+<img src="file_00000000b3c08211a1e7c2920a63deae.png">
+<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small><br><small style="color:#22c55e;font-weight:bold;font-size:11px">● Abhi Abhi • Verified ✅</small></div>
+<span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
+</div>
+
+<div id="orderSuccessPopup"><div id="orderSuccessCard">
+<div style="font-size:40px"><span class="char3d2">✅</span></div>
+<h2 style="color:#16a34a;margin:5px 0;font-size:18px">Order Mil Gaya!</h2>
+<div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:11px;padding:10px">
+<small style="color:#64748b;font-size:12px">Order ID:</small><br>
+<b id="newOrderId" style="font-size:21px;color:#0f172a">MD-00000</b><br>
+<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small><br>
+<small style="color:#f59e0b;font-weight:bold;font-size:12px">⏳ Status: Processing</small>
+</div>
+<button onclick="copyOrderId()" style="background:#facc15;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:9px;font-size:13px">📋 Order ID Copy Karo</button>
+<button onclick="goToPayment()" style="background:#22c55e;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">💳 Ab Payment Karo</button>
+<button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:9px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">Band Karo</button>
+</div></div>
+
+<div id="page-home" class="page active">
+<div class="homeHero">
+<div style="position:absolute;top:7px;left:9px;background:black;color:#facc15;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">🔥 TRENDING #1 • 3D</div>
+<div style="position:absolute;top:7px;right:9px;background:white;color:#ef4444;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">● <span id="homeLtom:12px;left:12px;right:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:13px;padding:10px;display:none;align-items:center;gap:9px;z-index:1500;animation:pop 0.5s;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
 #liveOrderPopup.show{display:flex}
 #liveOrderPopup img{width:38px;height:38px;border-radius:50%;object-fit:cover}
 #orderSuccessPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2500;display:none;align-items:center;justify-content:center;padding:18px}
