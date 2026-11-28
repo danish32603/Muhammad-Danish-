@@ -1,72 +1,141 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login - Muhammad Danish</title>
+<title>Login - Muhammad Danish | Earn & Win</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f1f5f9}
-.top{background:linear-gradient(180deg,#0a1fb5,#1e40ff);color:white;text-align:center;padding:20px 15px 45px;border-radius:0 0 50% 50% / 0 0 45px 45px}
-.top h1{font-size:44px;margin:0;text-shadow:0 4px 0 #facc15}
-.box{padding:20px;max-width:400px;margin:-25px auto 20px;background:white;border-radius:20px;box-shadow:0 10px 30px #cbd5e1}
-h2{text-align:center;color:#0a1fb5}.sub{text-align:center;color:#555}
-.tabs{display:flex;background:#e2e8f0;border-radius:30px;padding:5px;margin:15px 0}
-.tabs button{flex:1;border:none;padding:12px;border-radius:25px;font-weight:bold;cursor:pointer}
-.tabs button.active{background:#0a1fb5;color:white}
-.input{display:flex;align-items:center;border:1.5px solid #60a5fa;border-radius:30px;padding:13px 15px;margin:11px 0}
-.input input{border:none;outline:none;flex:1;font-size:16px}
-.btn{background:#0a1fb5;color:white;border:none;width:100%;padding:15px;border-radius:30px;font-size:19px;font-weight:bold}
-.note{background:#eff6ff;border:1px solid #bfdbfe;padding:12px;border-radius:12px;text-align:center;color:#0a1fb5;font-weight:bold;margin-top:15px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f1f5f9;min-height:100vh}
+.top{background:linear-gradient(180deg,#0a1fb5,#1e40ff 60%,#1e40ff);color:white;text-align:center;padding:28px 15px 55px;border-radius:0 0 55% 55% / 0 0 45px 45px;position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.25),transparent 40%)}
+.crown{font-size:52px;position:relative;z-index:2;filter:drop-shadow(0 5px 0 rgba(0,0,0,.2))}
+.top h1{font-size:48px;line-height:1;margin:2px 0;position:relative;z-index:2;text-shadow:0 4px 0 #facc15,0 6px 15px rgba(0,0,0,.3)}
+.top p{letter-spacing:4px;font-weight:800;font-size:16px;margin:6px 0;position:relative;z-index:2}
+.car{font-size:58px;position:relative;z-index:2;margin-top:2px}
+.box{padding:22px 20px 18px;max-width:400px;margin:-28px auto 16px;background:#fff;border-radius:22px;box-shadow:0 15px 35px rgba(15,23,42,.12);position:relative;z-index:3}
+.box h2{text-align:center;color:#1e2fb5;font-size:30px}
+.sub{text-align:center;color:#64748b;font-size:15px;margin:6px 0 14px}
+.tabs{display:flex;background:#eef2ff;border-radius:30px;padding:5px;margin:12px 0 16px}
+.tabs button{flex:1;border:none;padding:12px;border-radius:25px;font-weight:800;cursor:pointer;background:transparent;color:#334155;font-size:15px}
+.tabs button.active{background:#0a1fb5;color:#fff;box-shadow:0 5px 15px rgba(10,31,181,.35)}
+.input{display:flex;align-items:center;gap:10px;border:1.5px solid #93c5fd;border-radius:30px;padding:13px 16px;margin:11px 0;background:#fff;transition:.2s}
+.input:focus-within{border-color:#0a1fb5;box-shadow:0 0 0 3px #dbeafe}
+.input span{font-size:19px}
+.input input{border:none;outline:none;flex:1;font-size:16px;color:#0f172a}
+.input input::placeholder{color:#94a3b8}
+.eye{cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin:8px 4px 12px;color:#475569}
+.row a{color:#0a1fb5;font-weight:700;text-decoration:none}
+.btn{background:linear-gradient(180deg,#2563eb,#0a1fb5);color:white;border:none;width:100%;padding:15px;border-radius:30px;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 10px 20px rgba(37,99,235,.35)}
+.btn:active{transform:scale(.98)}
+.msgBox{display:none;padding:12px;border-radius:12px;text-align:center;color:white;font-size:14px;font-weight:700;margin:12px 0}
+.or{display:flex;align-items:center;gap:12px;color:#94a3b8;font-size:13px;margin:16px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:#e2e8f0}
+.reg{text-align:center;font-size:14.5px;color:#475569}
+.reg b{color:#0a1fb5;cursor:pointer}
+.note{background:#eff6ff;border:1px solid #bfdbfe;padding:13px;border-radius:12px;text-align:center;color:#1e40af;font-weight:700;margin-top:16px;line-height:1.7;font-size:15px}
+.back{display:block;text-align:center;margin-top:14px;color:#0a1fb5;text-decoration:none;font-size:14px;font-weight:700}
+.bottom{height:55px;background:linear-gradient(90deg,#0a1fb5,#7c3aed,#0a1fb5);border-radius:35px 35px 0 0 / 18px 18px 0 0;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="top"><div style="font-size:50px">👑</div><h1>Welcome</h1><p>— EARN & WIN —</p><div style="font-size:60px">🚗💨</div></div>
+<div class="top">
+<div class="crown">👑</div>
+<h1>Welcome</h1>
+<p>— EARN & WIN —</p>
+<div class="car">🚗💨</div>
+</div>
+
 <div class="box">
-<h2 id="title">Welcome Back!</h2><p class="sub">Login to your account</p>
-<div class="tabs"><button id="tabLogin" class="active" onclick="showLogin()">Login</button><button id="tabReg" onclick="showReg()">Register</button></div>
+<h2 id="title">Welcome Back!</h2>
+<p class="sub" id="subtitle">Login to your account</p>
+
+<div class="tabs">
+<button id="tabLogin" class="active" onclick="showLogin()">Login</button>
+<button id="tabReg" onclick="showReg()">Register</button>
+</div>
+
+<!-- LOGIN -->
 <div id="loginForm">
-<div class="input">📧 <input id="loginEmail" type="email" placeholder="Gmail Address"></div>
-<div class="input">🔒 <input id="loginPass" type="password" placeholder="Password"></div>
+<div class="input"><span>📧</span><input id="loginEmail" type="email" placeholder="Gmail Address"></div>
+<div class="input"><span>🔒</span><input id="loginPass" type="password" placeholder="Password"><span class="eye" onclick="togglePass('loginPass')">👁️</span></div>
+<div class="row"><label><input type="checkbox" checked> Remember Me</label><a href="#" onclick="forgotPass()">Forgot Password?</a></div>
 <button class="btn" onclick="doLogin()">➜ Login ➜</button>
 </div>
+
+<!-- REGISTER -->
 <div id="regForm" style="display:none">
-<div class="input">👤 <input id="regName" placeholder="Full Name"></div>
-<div class="input">🧑 <input id="regUser" placeholder="Username"></div>
-<div class="input">📧 <input id="regEmail" type="email" placeholder="Gmail Address"></div>
-<div class="input">🔒 <input id="regPass" type="password" placeholder="Password (6+ chars)"></div>
+<div class="input"><span>👤</span><input id="regName" placeholder="Full Name"></div>
+<div class="input"><span>🧑</span><input id="regUser" placeholder="Username"></div>
+<div class="input"><span>📧</span><input id="regEmail" type="email" placeholder="Gmail Address"></div>
+<div class="input"><span>🔒</span><input id="regPass" type="password" placeholder="Password (6+ chars)"><span class="eye" onclick="togglePass('regPass')">👁️</span></div>
 <button class="btn" onclick="doRegister()">Register Now ➜</button>
 </div>
-<div id="msgBox" style="display:none;padding:12px;border-radius:10px;text-align:center;color:white;margin:10px 0"></div>
-<div class="note" dir="rtl">نوٹ: اپنا Gmail اور درست پاسورڈ درج کر کے لاگ ان کریں۔</div>
-<p style="text-align:center"><a href="index.html">← Back to Home</a></p>
+
+<div id="msgBox" class="msgBox"></div>
+
+<div class="or">OR</div>
+<p class="reg" id="switchText">Don't Have an Account? <b onclick="showReg()">Register Now ></b></p>
+
+<div class="note" dir="rtl">نوٹ: اپنا موبائل نمبر یا یوزر نیم اور درست پاسورڈ درج کر کے لاگ ان کریں۔</div>
+<a class="back" href="index.html">← Back to Home</a>
 </div>
+<div class="bottom"></div>
+
 <script>
 function showMsg(t,c){let b=document.getElementById('msgBox');b.style.display='block';b.style.background=c;b.innerText=t}
-function showLogin(){document.getElementById('loginForm').style.display='block';document.getElementById('regForm').style.display='none';document.getElementById('tabLogin').classList.add('active');document.getElementById('tabReg').classList.remove('active')}
-function showReg(){document.getElementById('loginForm').style.display='none';document.getElementById('regForm').style.display='block';document.getElementById('tabReg').classList.add('active');document.getElementById('tabLogin').classList.remove('active')}
+function togglePass(id){let p=document.getElementById(id);p.type=p.type==='password'?'text':'password'}
+function showLogin(){
+document.getElementById('loginForm').style.display='block';
+document.getElementById('regForm').style.display='none';
+document.getElementById('tabLogin').classList.add('active');
+document.getElementById('tabReg').classList.remove('active');
+document.getElementById('title').innerText='Welcome Back!';
+document.getElementById('subtitle').innerText='Login to your account';
+document.getElementById('switchText').innerHTML='Don\'t Have an Account? <b onclick="showReg()">Register Now ></b>';
+}
+function showReg(){
+document.getElementById('loginForm').style.display='none';
+document.getElementById('regForm').style.display='block';
+document.getElementById('tabReg').classList.add('active');
+document.getElementById('tabLogin').classList.remove('active');
+document.getElementById('title').innerText='Create Account';
+document.getElementById('subtitle').innerText='Register to join Earn & Win';
+document.getElementById('switchText').innerHTML='Already Have an Account? <b onclick="showLogin()">Login Now ></b>';
+}
+function getUsers(){return JSON.parse(localStorage.getItem('danish_users')||'{}')}
 function doRegister(){
 let n=document.getElementById('regName').value.trim();
 let u=document.getElementById('regUser').value.trim();
-let e=document.getElementById('regEmail').value.trim();
+let e=document.getElementById('regEmail').value.trim().toLowerCase();
 let p=document.getElementById('regPass').value;
-if(!n||!u||!e||!p){showMsg('Sab khane bharo!','#ef4444');return}
+if(!n||!u||!e||!p){showMsg('Please sab khane bharo!','#ef4444');return}
+if(!e.includes('@')||!e.includes('.')){showMsg('Sahi Gmail likho!','#ef4444');return}
 if(p.length<6){showMsg('Password 6 se bara hona chahiye!','#ef4444');return}
-let users=JSON.parse(localStorage.getItem('danish_users')||'{}');
+let users=getUsers();
 if(users[e]){showMsg('Ye Gmail pehle se registered hai! Login karo.','#f59e0b');return}
 users[e]={name:n,user:u,pass:p};
 localStorage.setItem('danish_users',JSON.stringify(users));
-showMsg('Ho gaya! Welcome '+n+' ✅ Ab Login karo.','#22c55e');
-setTimeout(showLogin,1000);
+showMsg('Mubarak ho '+n+'! Account ban gaya ✅ Ab Login karo.','#22c55e');
+setTimeout(showLogin,1200);
 }
 function doLogin(){
-let e=document.getElementById('loginEmail').value.trim();
+let e=document.getElementById('loginEmail').value.trim().toLowerCase();
 let p=document.getElementById('loginPass').value;
-let users=JSON.parse(localStorage.getItem('danish_users')||'{}');
+let users=getUsers();
+if(!e||!p){showMsg('Gmail aur Password likho!','#ef4444');return}
 if(!users[e]){showMsg('Account nahi mila! Pehle Register karo.','#ef4444');return}
-if(users[e].pass!==p){showMsg('Password galat hai!','#ef4444');return}
+if(users[e].pass!==p){showMsg('Password galat hai! Dobara try karo.','#ef4444');return}
 localStorage.setItem('danish_login',e);
 showMsg('Welcome Back '+users[e].name+'! Login ho gaya ✅','#22c55e');
 setTimeout(()=>{window.location.href='index.html'},1000);
+}
+function forgotPass(){
+let e=document.getElementById('loginEmail').value.trim();
+if(!e){alert('Pehle upar Gmail likho!');return}
+let users=getUsers();
+if(users[e]){alert('Tumhara password hai: '+users[e].pass)}else{alert('Ye Gmail registered nahi hai!')}
 }
 </script>
 </body>
