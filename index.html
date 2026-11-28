@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD Danish - Menu Wala</title>
+<title>MD Danish - Order System</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;overflow-x:hidden}
@@ -12,18 +12,14 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 .logo{font-size:16px;font-weight:bold;color:#facc15;line-height:1.1}
 .logo small{display:block;font-size:10px;color:#94a3b8;font-weight:normal}
 .live{margin-left:auto;background:#7f1d1d;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-/* MENU BUTTON - 3 LINE WALA */
-#menuBtn{background:#facc15;border:2px solid white;width:46px;height:46px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,0.5)}
+#menuBtn{background:#facc15;border:2px solid white;width:46px;height:46px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
 #menuBtn span{display:block;width:24px;height:3px;background:black;border-radius:2px}
-#menuBtn:active{transform:scale(0.95)}
-/* MENU BOX - SAB KUCH ISME */
 #dropMenu{position:fixed;top:60px;right:8px;left:8px;max-width:380px;margin:auto;background:white;color:black;border-radius:18px;z-index:1000;display:none;padding:0 0 10px;max-height:85vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,0.8);border:3px solid #facc15}
 #dropMenu.show{display:block}
 .dropHead{background:linear-gradient(135deg,#0f172a,#7e22ce,#ef4444);color:white;padding:14px;display:flex;align-items:center;gap:10px;border-radius:15px 15px 0 0}
 .dropHead img{width:46px;height:46px;border-radius:50%;border:3px solid #facc15;object-fit:cover}
-.menuSec{background:#f8fafc;border-radius:12px;padding:6px;margin:8px;border:1px solid #e2e8f0}
-.dropItem{display:flex;align-items:center;gap:10px;padding:13px 10px;cursor:pointer;font-size:14px;font-weight:bold;background:white;border-radius:10px;margin:5px 0;box-shadow:0 2px 6px rgba(0,0,0,0.1);border:1px solid #f1f5f9}
-.dropItem:active{background:#fefce8;transform:scale(0.98)}
+.menuSec{background:#f8fafc;border-radius:12px;padding:6px;margin:8px}
+.dropItem{display:flex;align-items:center;gap:10px;padding:13px 10px;cursor:pointer;font-size:14px;font-weight:bold;background:white;border-radius:10px;margin:5px 0;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
 .dropItem span{font-size:22px;width:30px;text-align:center}
 .dropItem b{flex:1}
 .dropItem small{background:#fef08a;padding:3px 8px;border-radius:20px;font-size:10px;color:#854d0e}
@@ -98,6 +94,8 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 .catGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;width:100%}
 .catBtn{border-radius:12px;padding:11px 7px;color:white;font-weight:bold;cursor:pointer;border:none;font-size:13px;width:100%;box-shadow:0 5px 0 rgba(0,0,0,0.4)}
 .vipPic{width:60px;height:60px;border-radius:50%;border:3px solid #facc15;object-fit:cover}
+.orderItem{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;border-left:5px solid #22c55e}
+.orderItem b{font-size:14px}
 </style>
 </head>
 <body>
@@ -105,71 +103,68 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div class="topBar">
 <img class="topPic" src="file_00000000b3c08211a1e7c2920a63deae.png">
 <div class="logo">MD DANISH<small>Official • Multan</small></div>
-<div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
+<div class="live">🔴 <span id="liveCount">1,247</span> Live • <span id="totalOrdersTop">0</span> Orders</div>
 <button id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </div>
 
 <div id="overlay" onclick="closeMenu()"></div>
 
-<!-- MENU ME SAB KUCH ADD KAR DIYA - YE WALA MENU BANNE WALA HAI -->
 <div id="dropMenu">
-<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish</b><br><small style="color:#e9d5ff;font-size:12px">Multan • Owner • Menu Me Sab Kuch</small></div></div>
-
+<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish</b><br><small style="color:#e9d5ff;font-size:12px">Multan • Owner • <span id="menuOrderCount">0</span> Orders Aaye</small></div></div>
 <div class="menuSec">
-<div class="dropLabel">🏠 MAIN - MENU ME</div>
+<div class="dropLabel">🏠 MAIN</div>
 <div class="dropItem" onclick="goPage('home')"><span>🏠</span><b>Home</b><small>MAIN</small></div>
 <div class="dropItem" onclick="goPage('trending')"><span>🌈</span><b>Trending Page</b><small>🔥 HOT</small></div>
+<div class="dropItem" onclick="goPage('order')"><span>🛒</span><b>My Order - Sab Orders Yahan</b><small id="menuOrderBadge">0 Orders</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">📦 SERVICES - MENU ME ADD</div>
+<div class="dropLabel">📦 SERVICES - ALAG PAGE</div>
 <div class="dropItem" onclick="goPage('tiktok')"><span>🎵</span><b>TikTok Page</b><small>800/-</small></div>
 <div class="dropItem" onclick="goPage('youtube')"><span>▶️</span><b>YouTube Page</b><small>1500/-</small></div>
-<div class="dropItem" onclick="goPage('insta')"><span>📸</span><b>Instagram Page</b><small>700/-</small></div>
+<div class="dropItem" onclick="goPage('【entity-insta¦canonical_name=Insta】')"><span>📸</span><b>Instagram Page</b><small>700/-</small></div>
 <div class="dropItem" onclick="goPage(' whatsapp')"><span>💚</span><b>WhatsApp Page</b><small>600/-</small></div>
 <div class="dropItem" onclick="goPage('bot')"><span>🤖</span><b>MD BOT Page</b><small>1000/-</small></div>
 <div class="dropItem" onclick="goPage('promo')"><span>💸</span><b>Promo Page</b><small>500/-</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">⚙️ SYSTEM - MENU ME ADD</div>
+<div class="dropLabel">⚙️ SYSTEM</div>
 <div class="dropItem" onclick="goPage('command')"><span>⌨️</span><b>Command Page</b><small>help</small></div>
 <div class="dropItem" onclick="goPage('payment')"><span>💳</span><b>Payment Page</b><small> 【entity-JazzCash¦canonical_name=JazzCash】</small></div>
-<div class="dropItem" onclick="goPage('order')"><span>🛒</span><b>Order / Track Page</b><small>TRACK</small></div>
+<div class="dropItem" onclick="goPage('order')"><span>🛒</span><b>Order Track Karo</b><small>TRACK</small></div>
 <div class="dropItem" onclick="closeMenu(); toggleAI();"><span>🤖</span><b>Voice AI</b><small>🎙️</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">🎨 WALLPAPER - MENU ME ADD</div>
+<div class="dropLabel">🎨 WALLPAPER</div>
 <div class="dropItem" onclick="changeWallpaper()"><span>🎨</span><b>Wallpaper Badlo</b><small>6 Colors</small></div>
-<div class="dropItem" onclick="goPage('home')"><span>✨</span><b>3D Effect Dekho</b><small>3D</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">👑 OWNER - MENU ME ADD</div>
+<div class="dropLabel">👑 OWNER</div>
 <div class="dropItem" onclick="window.location.href='owner.html'"><span>🔐</span><b>Owner Login</b><small>OWNER</small></div>
-<div class="dropItem" onclick="goPage('payment')"><span>💰</span><b>Payment Check Karo</b><small>💳</small></div>
-<div class="dropItem" onclick="goPage('home')"><span>🏠</span><b>Home Wapas Jao</b><small>HOME</small></div>
+<div class="dropItem" onclick="goPage('order')"><span>📋</span><b>Sare Orders Dekho</b><small>ORDERS</small></div>
 </div>
 </div>
 
 <div id="liveOrderPopup">
 <img src="file_00000000b3c08211a1e7c2920a63deae.png">
-<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small></div>
+<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small><br><small style="color:#22c55e;font-weight:bold;font-size:11px">● Abhi Abhi • Verified ✅</small></div>
 <span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
 </div>
 
 <div id="orderSuccessPopup"><div id="orderSuccessCard">
 <div style="font-size:40px">✅</div>
 <h2 style="color:#16a34a;margin:5px 0;font-size:18px">Order Mil Gaya!</h2>
-<div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:11px;padding:10px">
+<p style="color:#64748b;font-size:13px;margin:0">Tumhara Order Save Ho Gaya Hai!<br>Ab Ye Order Kabhi Gayab Nahi Hoga!</p>
+<div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:11px;padding:10px;margin-top:10px">
 <small style="color:#64748b;font-size:12px">Order ID:</small><br>
 <b id="newOrderId" style="font-size:21px;color:#0f172a">MD-00000</b><br>
-<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small>
+<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small><br>
+<small style="color:#f59e0b;font-weight:bold;font-size:12px">⏳ Status: Processing - 24 Hours Me Done</small><br>
+<small style="color:#16a34a;font-weight:bold;font-size:12px">✅ Ye Order My Order Page Me Save Ho Gaya</small>
 </div>
 <button onclick="copyOrderId()" style="background:#facc15;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:9px;font-size:13px">📋 Order ID Copy Karo</button>
 <button onclick="goToPayment()" style="background:#22c55e;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">💳 Ab Payment Karo</button>
-<button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:9px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">Band Karo</button>
+<button onclick="goToMyOrders()" style="background:#0f172a;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">📋 Mere Orders Dekho</button>
+<button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:9px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">WhatsApp Par Bhejo</button>
 </div></div>
 
 <div id="page-home" class="page active">
@@ -177,20 +172,26 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div class="heroPicWrap"><img src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
 <h1><span class="char3d">👑</span> Muhammad Danish <span class="char3d">🔥</span></h1>
 </div>
+<div style="background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:10px;margin:10px 0">
+<b>🔥 LIVE ORDERS - <span id="homeOrderCount">0</span> Orders Aaye Hain!</b><br>
+<small id="homeLastOrder" style="color:#fecaca">Abhi koi order nahi - Pehla Order Tum Lagao!</small><br>
+<button onclick="goPage('order')" style="background:white;color:#7f1d1d;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:8px;font-size:12px">📋 Sare Orders Dekho →</button>
+</div>
 <div style="display:flex;gap:7px;margin:9px 0;width:100%">
 <a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px" href="https://wa.me/923059424633">💬 WhatsApp</a>
 <a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px;background:#25D366" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join Group</a>
 </div>
-<div class="homeHead">☰ Upar Menu Dabao - Sab Kuch Menu Me Hai 👆</div>
+<div class="homeHead">☰ Menu Dabao - Sab Alag Page Me Hai 👆</div>
 <div class="catGrid">
 <button class="catBtn" style="background:linear-gradient(135deg,#000,#ef4444)" onclick="goPage('tiktok')"><span class="char3d">🎵</span><br>TikTok Page</button>
 <button class="catBtn" style="background:linear-gradient(135deg,#7f1d1d,#ff0000)" onclick="goPage('youtube')"><span class="char3d">▶️</span><br>YouTube Page</button>
-<button class="catBtn" style="background:linear-gradient(135deg,#9d174d,#d62976)" onclick="goPage('insta')"><span class="char3d">📸</span><br> Instagram Page</button>
+<button class="catBtn" style="background:linear-gradient(135deg,#9d174d,#d62976)" onclick="goPage('【entity-insta¦canonical_name=Insta】')"><span class="char3d">📸</span><br> Instagram Page</button>
 <button class="catBtn" style="background:linear-gradient(135deg,#14532d,#25D366)" onclick="goPage(' whatsapp')"><span class="char3d">💚</span><br> WhatsApp Page</button>
 <button class="catBtn" style="background:linear-gradient(135deg,#052e16,#22c55e)" onclick="goPage('bot')"><span class="char3d">🤖</span><br>MD BOT Page</button>
 <button class="catBtn" style="background:linear-gradient(135deg,#3b0764,#7e22ce)" onclick="goPage('promo')"><span class="char3d">💸</span><br>Promo Page</button>
 </div>
-<button class="orderBtn" onclick="toggleMenu()">☰ Menu Kholo - Sab Kuch Menu Me Hai</button>
+<button class="orderBtn" onclick="goPage('order')">🛒 Mere Orders Dekho - <span id="homeOrderBtnCount">0</span> Orders</button>
+<button class="orderBtn" style="background:#0f172a" onclick="toggleMenu()">☰ Menu Kholo</button>
 </div>
 
 <div id="page-trending" class="page">
@@ -202,7 +203,5 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <button onclick="filterTrend('bot',this)">🤖 BOT</button>
 </div>
 <div id="trendList">
-<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#000,#1f2937,#ef4444)"><span class="trendRank">🏆 #1</span><h3 style="margin:0;font-size:16px"><span class="char3d">🎵</span> TikTok Followers - 1K</h3><div class="trendBar"><div class="trendFill" style="width:98%"></div></div><p><b style="font-size:17px">Rs. 800 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('TikTok Followers 1K - Rs. 800')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
-<div class="trendCard" data-cat="bot" style="background:linear-gradient(135deg,#052e16,#22c55e,#06b6d4)"><span class="trendRank">🥈 #2</span><h3 style="margin:0;font-size:16px"><span class="char3d">🤖</span> MD BOT Premium</h3><div class="trendBar"><div class="trendFill" style="width:92%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('MD BOT Premium - Rs. 1000')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
-<div class="trendCard" data-cat="promo" style="background:linear-gradient(135deg,#3b0764,#7e22ce,#ec4899)"><span class="trendRank">🥉 #3</span><h3 style="margin:0;font-size:16px"><span class="char3d">🚀</span> Premium Promo</h3><div class="trendBar"><div class="trendFill" style="width:88%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('Premium Promo - Rs. 1000')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
-<div class="trendCard" data-cat="youtube" style="background:linear-gradient(135deg,#7f1d1d,#ef4444,#f97316)"><span class="trendRank">#4</span><h3 style="margin:0;font-size:16px"><span class="char3d">▶️</span> YouTube Subs - 1K</h3><div class="trendBar"><div class="trendFill" style="width:82%"></div></div><p><b style="font-size:17px">Rs. 1500 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c0821
+<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#000,#1f2937,#ef4444)"><span class="trendRank">🏆 #1</span><h3 style="margin:0;font-size:16px"><span class="char3d">🎵</span> TikTok Followers - 1K</h3><div class="trendBar"><div class="trendFill" style="width:98%"></div></div><p><b style="font-size:17px">Rs. 800 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('TikTok Followers 1K - Rs. 800')">🛒 Order Now - Order Save Hoga</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
+<div class="trendCard" data-cat="bot" style="background:linear-gradient(135deg,#052e16,#22c55e,#06b6d4)"><span class="trendRank">🥈 #2</span><h3 style="margin:0;font-size:16px"><span class="char3d">🤖</span> MD BOT Premium</h3><div class="trendBar"><div class="trendFill" style="width:92%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('MD BOT Premium - Rs. 1000')">🛒 Order Now - Order Save Hoga</button>
