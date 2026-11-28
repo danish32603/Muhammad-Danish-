@@ -3,87 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD Danish - 3D Menu</title>
+<title>MD Danish - Alag Alag Page</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;overflow-x:hidden;perspective:1200px}
 .topBar{background:linear-gradient(180deg,#1e293b,#0f172a);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:500;border-bottom:3px solid #facc15;box-shadow:0 5px 20px rgba(0,0,0,0.6)}
-.topPic{width:32px;height:32px;border-radius:50%;border:2px solid #facc15;object-fit:cover;box-shadow:0 4px 10px rgba(250,204,21,0.7);transform:translateZ(20px)}
-.logo{font-size:16px;font-weight:bold;color:#facc15;line-height:1.1;text-shadow:0 3px 6px black}
+.topPic{width:32px;height:32px;border-radius:50%;border:2px solid #facc15;object-fit:cover}
+.logo{font-size:16px;font-weight:bold;color:#facc15;line-height:1.1}
 .logo small{display:block;font-size:10px;color:#94a3b8;font-weight:normal}
 .live{margin-left:auto;background:#7f1d1d;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:bold}
-#menuBtn{background:#1e293b;border:2px solid #facc15;width:44px;height:44px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0;box-shadow:0 5px 0 #92400e,0 8px 15px rgba(0,0,0,0.5)}
+#menuBtn{background:#1e293b;border:2px solid #facc15;width:44px;height:44px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;flex-shrink:0;box-shadow:0 5px 0 #92400e}
 #menuBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #92400e}
 #menuBtn span{display:block;width:22px;height:3px;background:white;border-radius:2px}
-#dropMenu{position:fixed;top:58px;right:8px;left:8px;max-width:380px;margin:auto;background:white;color:black;border-radius:18px;z-index:1000;display:none;padding:0 0 10px;max-height:85vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,0.7);transform:perspective(800px) rotateX(3deg)}
-#dropMenu.show{display:block;animation:m3d 0.3s}
-@keyframes m3d{0%{transform:perspective(800px) rotateX(-10deg) scale(0.9);opacity:0}100%{transform:perspective(800px) rotateX(3deg) scale(1);opacity:1}}
-.dropHead{background:linear-gradient(135deg,#0f172a,#7e22ce,#ef4444);color:white;padding:14px;display:flex;align-items:center;gap:10px;border-radius:18px 18px 0 0;position:relative;overflow:hidden}
-.dropHead img{width:46px;height:46px;border-radius:50%;border:3px solid #facc15;object-fit:cover;box-shadow:0 5px 15px rgba(0,0,0,0.5)}
+#dropMenu{position:fixed;top:58px;right:8px;left:8px;max-width:380px;margin:auto;background:white;color:black;border-radius:18px;z-index:1000;display:none;padding:0 0 10px;max-height:85vh;overflow-y:auto;box-shadow:0 25px 50px rgba(0,0,0,0.7)}
+#dropMenu.show{display:block}
+.dropHead{background:linear-gradient(135deg,#0f172a,#7e22ce,#ef4444);color:white;padding:14px;display:flex;align-items:center;gap:10px;border-radius:18px 18px 0 0}
+.dropHead img{width:46px;height:46px;border-radius:50%;border:3px solid #facc15;object-fit:cover}
 .menuSec{background:#f8fafc;border-radius:12px;padding:6px;margin:8px}
-.dropItem{display:flex;align-items:center;gap:10px;padding:13px 10px;cursor:pointer;font-size:14px;font-weight:bold;border-bottom:1px solid #e2e8f0;background:white;border-radius:10px;margin:4px 0;box-shadow:0 3px 8px rgba(0,0,0,0.1);transform:translateZ(5px)}
+.dropItem{display:flex;align-items:center;gap:10px;padding:13px 10px;cursor:pointer;font-size:14px;font-weight:bold;border-bottom:1px solid #e2e8f0;background:white;border-radius:10px;margin:4px 0;box-shadow:0 3px 8px rgba(0,0,0,0.1)}
 .dropItem:active{transform:scale(0.97)}
-.dropItem span{font-size:22px;width:30px;text-align:center;transform:perspective(500px) rotateY(15deg);text-shadow:0 3px 6px rgba(0,0,0,0.3)}
+.dropItem span{font-size:22px;width:30px;text-align:center}
 .dropItem b{flex:1}
 .dropItem small{background:#fef08a;padding:3px 8px;border-radius:20px;font-size:10px;color:#854d0e}
 .dropLabel{font-size:11px;color:#94a3b8;padding:8px 10px 4px;font-weight:bold}
 #overlay{position:fixed;top:0;left:0;width:100%;height:100%;z-index:999;display:none;background:rgba(0,0,0,0.5)}
-.trendTop{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce,#ef4444);background-size:300% 100%;animation:tr 3s linear infinite;padding:7px;text-align:center;font-weight:bold;font-size:12px;text-shadow:0 2px 4px black}
 @keyframes tr{0%{background-position:0%}100%{background-position:300%}}
-@keyframes fire{0%{box-shadow:0 0 10px #ef4444,0 10px 20px rgba(0,0,0,0.4)}50%{box-shadow:0 0 25px #f97316,0 0 40px #facc15,0 15px 25px rgba(0,0,0,0.4)}100%{box-shadow:0 0 10px #ef4444,0 10px 20px rgba(0,0,0,0.4)}}
+@keyframes fire{0%{box-shadow:0 0 10px #ef4444}50%{box-shadow:0 0 25px #f97316,0 0 40px #facc15}100%{box-shadow:0 0 10px #ef4444}}
 @keyframes rb{0%{border-color:#ef4444}20%{border-color:#facc15}40%{border-color:#22c55e}60%{border-color:#06b6d4}80%{border-color:#7e22ce}100%{border-color:#ef4444}}
 @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
-@keyframes pop{0%{transform:translateY(100px) rotateX(20deg);opacity:0}100%{transform:translateY(0) rotateX(0deg);opacity:1}}
+@keyframes pop{0%{transform:translateY(100px);opacity:0}100%{transform:translateY(0);opacity:1}}
 @keyframes spin{0%{transform:rotateX(0deg) rotateY(0deg)}100%{transform:rotateX(360deg) rotateY(360deg)}}
-@keyframes float3d{0%,100%{transform:translateZ(0px) rotateY(-8deg) rotateX(3deg)}50%{transform:translateZ(25px) rotateY(8deg) rotateX(-3deg)}}
-@keyframes card3d{0%,100%{transform:perspective(800px) rotateY(-3deg) rotateX(2deg)}50%{transform:perspective(800px) rotateY(3deg) rotateX(-2deg)}}
-@keyframes char3d{0%,100%{transform:perspective(600px) rotateY(-20deg) rotateX(10deg) translateZ(0px) scale(1)}50%{transform:perspective(600px) rotateY(20deg) rotateX(-10deg) translateZ(20px) scale(1.2)}}
-@keyframes bounce3d{0%,100%{transform:translateY(0) rotateX(0deg) scale(1)}50%{transform:translateY(-12px) rotateX(15deg) scale(1.15)}}
-.char3d{display:inline-block;animation:char3d 3s ease-in-out infinite;text-shadow:0 5px 10px rgba(0,0,0,0.5);font-size:22px}
-.char3d2{display:inline-block;animation:bounce3d 2s ease-in-out infinite;text-shadow:0 8px 15px rgba(0,0,0,0.5)}
-.page{display:none;padding:12px;padding-bottom:95px;max-width:400px;width:100%;margin:auto;text-align:center;perspective:1000px}
+@keyframes float3d{0%,100%{transform:translateZ(0px) rotateY(-8deg)}50%{transform:translateZ(25px) rotateY(8deg)}}
+@keyframes char3d{0%,100%{transform:perspective(600px) rotateY(-20deg) translateZ(0px)}50%{transform:perspective(600px) rotateY(20deg) translateZ(20px) scale(1.2)}}
+.char3d{display:inline-block;animation:char3d 3s ease-in-out infinite}
+.page{display:none;padding:12px;padding-bottom:95px;max-width:400px;width:100%;margin:auto;text-align:center}
 .page.active{display:block}
-.homeHero{background:radial-gradient(circle at center,#f97316 0%,#ef4444 30%,#7f1d1d 60%,#020617 100%);border-radius:20px;padding:14px 12px;margin:10px 0;position:relative;overflow:hidden;border:2px solid #facc15;animation:fire 2s infinite;width:100%;transform:perspective(800px) rotateX(2deg);box-shadow:0 20px 40px rgba(0,0,0,0.5)}
-.heroPicWrap{position:relative;width:80px;height:80px;margin:auto;transform-style:preserve-3d;animation:float3d 4s ease-in-out infinite}
+.homeHero{background:radial-gradient(circle at center,#f97316 0%,#ef4444 30%,#7f1d1d 60%,#020617 100%);border-radius:20px;padding:14px 12px;margin:10px 0;position:relative;overflow:hidden;border:2px solid #facc15;animation:fire 2s infinite;width:100%}
+.heroPicWrap{position:relative;width:80px;height:80px;margin:auto;animation:float3d 4s ease-in-out infinite}
 .heroPicWrap::before{content:"";position:absolute;top:-6px;left:-6px;right:-6px;bottom:-6px;border-radius:50%;background:conic-gradient(#ef4444,#facc15,#22c55e,#06b6d4,#7e22ce,#ec4899,#ef4444);animation:spin 4s linear infinite}
-.heroPicWrap img{position:relative;z-index:1;width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid white;box-shadow:0 12px 25px rgba(0,0,0,0.6)}
-.homeHero h1{font-size:20px;margin:7px 0 0;text-shadow:0 4px 8px black;transform:translateZ(20px)}
-.trendCard{border-radius:17px;padding:13px;margin:14px 0;color:white;position:relative;overflow:hidden;border:2px solid transparent;animation:rb 4s linear infinite,card3d 5s ease-in-out infinite;width:100%;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
+.heroPicWrap img{position:relative;z-index:1;width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid white}
+.homeHero h1{font-size:20px;margin:7px 0 0}
+.trendCard{border-radius:17px;padding:13px;margin:14px 0;color:white;position:relative;overflow:hidden;border:2px solid transparent;animation:rb 4s linear infinite;width:100%;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
 .trendCard::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shine 2.5s infinite}
-.trendRank{position:absolute;top:8px;right:10px;background:white;color:black;font-weight:bold;padding:3px 8px;border-radius:20px;font-size:11px;box-shadow:0 3px 8px rgba(0,0,0,0.4);transform:translateZ(20px)}
+.trendRank{position:absolute;top:8px;right:10px;background:white;color:black;font-weight:bold;padding:3px 8px;border-radius:20px;font-size:11px}
 .trendBar{height:7px;background:rgba(255,255,255,0.3);border-radius:20px;margin:7px 0;overflow:hidden}
 .trendFill{height:100%;border-radius:20px;background:white}
-.cardPic{width:32px;height:32px;border-radius:50%;border:2px solid white;object-fit:cover;position:absolute;bottom:9px;right:9px;box-shadow:0 5px 12px rgba(0,0,0,0.5);transform:translateZ(15px)}
-.homeHead{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce);background-size:300% 100%;animation:tr 3s linear infinite;border-radius:12px;padding:10px;font-weight:bold;font-size:14px;margin:12px 0 6px;width:100%;box-shadow:0 8px 20px rgba(0,0,0,0.4);text-shadow:0 2px 4px black}
-.card{background:#111827;border:1px solid #2563eb;border-radius:16px;padding:13px;margin:11px 0;text-align:left;width:100%;box-shadow:0 12px 25px rgba(0,0,0,0.4)}
+.cardPic{width:32px;height:32px;border-radius:50%;border:2px solid white;object-fit:cover;position:absolute;bottom:9px;right:9px}
+.homeHead{background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce);background-size:300% 100%;animation:tr 3s linear infinite;border-radius:12px;padding:10px;font-weight:bold;font-size:14px;margin:12px 0 6px;width:100%}
+.card{background:#111827;border:1px solid #2563eb;border-radius:16px;padding:13px;margin:11px 0;text-align:left;width:100%}
 .card h2{color:#facc15;text-align:center;margin:0;font-size:18px}
-.srv{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;position:relative;width:100%;box-shadow:0 8px 15px rgba(0,0,0,0.3)}
+.srv{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;position:relative;width:100%}
 .srvHot{border:2px solid #ef4444;animation:fire 2s infinite}
 .hotTag{position:absolute;top:-8px;right:10px;background:#ef4444;color:white;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:bold}
 .srvTitle{font-size:15px;font-weight:bold;margin:0}
 .srvPrice{font-size:17px;font-weight:bold;color:#16a34a;margin:4px 0}
-.orderBtn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;margin-top:7px;border:none;width:100%;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #14532d,0 8px 15px rgba(0,0,0,0.4)}
+.orderBtn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;text-align:center;padding:11px;border-radius:10px;font-weight:bold;margin-top:7px;border:none;width:100%;font-size:14px;cursor:pointer;box-shadow:0 5px 0 #14532d}
 .orderBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #14532d}
-.proofBtn{display:block;background:linear-gradient(180deg,#facc15,#eab308);color:black;text-decoration:none;text-align:center;padding:9px;border-radius:10px;font-weight:bold;margin-top:7px;font-size:13px;width:100%;box-shadow:0 4px 0 #a16207}
-.proofBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #a16207}
-.btn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;padding:12px;margin:10px auto;max-width:360px;width:100%;border-radius:12px;font-weight:bold;font-size:14px;box-shadow:0 5px 0 #14532d,0 8px 15px rgba(0,0,0,0.4)}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #14532d}
+.proofBtn{display:block;background:linear-gradient(180deg,#facc15,#eab308);color:black;text-decoration:none;text-align:center;padding:9px;border-radius:10px;font-weight:bold;margin-top:7px;font-size:13px;width:100%}
+.btn{display:block;background:linear-gradient(180deg,#22c55e,#16a34a);color:white;text-decoration:none;padding:12px;margin:10px auto;max-width:360px;width:100%;border-radius:12px;font-weight:bold;font-size:14px;box-shadow:0 5px 0 #14532d}
+.btn:active{transform:translateY(4px)}
 .promoBox{background:linear-gradient(135deg,#3b0764,#7e22ce);border:1px solid #facc15;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
 .pkg{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;width:100%}
 .cmdBox{background:#0f172a;border:1px solid #22c55e;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
 .cmdInput{width:100%;padding:10px;border-radius:9px;border:none;font-size:13px;box-sizing:border-box}
-.cmdBtn{background:#22c55e;color:white;border:none;padding:10px;width:100%;border-radius:9px;font-weight:bold;margin-top:9px;font-size:13px;box-shadow:0 4px 0 #14532d}
+.cmdBtn{background:#22c55e;color:white;border:none;padding:10px;width:100%;border-radius:9px;font-weight:bold;margin-top:9px;font-size:13px}
 .cmdOut{background:#020617;padding:10px;border-radius:9px;margin-top:9px;font-size:13px;line-height:1.6;min-height:35px;color:#bbf7d0;width:100%}
-.pageBanner{border-radius:12px;padding:13px;margin:10px 0;font-weight:bold;font-size:16px;width:100%;box-shadow:0 10px 20px rgba(0,0,0,0.4);text-shadow:0 2px 4px black}
+.pageBanner{border-radius:12px;padding:13px;margin:10px 0;font-weight:bold;font-size:16px;width:100%}
 .paySelect{width:100%;padding:11px;border-radius:9px;border:2px solid #facc15;font-size:14px;font-weight:bold;margin-top:7px;background:#fefce8}
-#liveOrderPopup{position:fixed;bottom:12px;left:12px;right:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:13px;padding:10px;display:none;align-items:center;gap:9px;z-index:1500;animation:pop 0.5s;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
+#liveOrderPopup{position:fixed;bottom:12px;left:12px;right:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:13px;padding:10px;display:none;align-items:center;gap:9px;z-index:1500;animation:pop 0.5s}
 #liveOrderPopup.show{display:flex}
 #liveOrderPopup img{width:38px;height:38px;border-radius:50%;object-fit:cover}
 #orderSuccessPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2500;display:none;align-items:center;justify-content:center;padding:18px}
 #orderSuccessCard{background:white;color:black;border-radius:16px;padding:18px;max-width:320px;text-align:center;width:100%}
-#aiBtn{position:fixed;bottom:16px;right:16px;width:56px;height:56px;background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:2px solid white;z-index:900;box-shadow:0 6px 0 #14532d,0 10px 20px rgba(0,0,0,0.5)}
+#aiBtn{position:fixed;bottom:16px;right:16px;width:56px;height:56px;background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:2px solid white;z-index:900;box-shadow:0 6px 0 #14532d}
 #aiBtn:active{transform:translateY(4px)}
-#aiBox{position:fixed;bottom:80px;right:12px;left:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:16px;overflow:hidden;z-index:901;display:none;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,0.6)}
+#aiBox{position:fixed;bottom:80px;right:12px;left:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:16px;overflow:hidden;z-index:901;display:none;text-align:left}
 #aiHead{background:#0f172a;color:white;padding:12px;display:flex;align-items:center;gap:9px;font-size:14px}
 #aiClose{margin-left:auto;background:white;border:none;width:27px;height:27px;border-radius:50%;font-weight:bold}
 #aiChat{height:180px;overflow-y:auto;padding:10px;background:#f1f5f9;display:flex;flex-direction:column;gap:7px}
@@ -97,189 +91,60 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 #enableVoice{background:#facc15;border:none;width:100%;padding:10px;font-weight:bold;font-size:13px}
 #enableVoice.on{background:#22c55e;color:white}
 .wallpaperPicker{display:flex;gap:6px;justify-content:center;margin-top:9px;flex-wrap:wrap}
-.wallpaperPicker button{border:1px solid white;border-radius:20px;padding:6px 10px;font-weight:bold;cursor:pointer;font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,0.4)}
+.wallpaperPicker button{border:1px solid white;border-radius:20px;padding:6px 10px;font-weight:bold;cursor:pointer;font-size:12px}
 .trendFilter{display:flex;gap:6px;justify-content:center;margin:9px 0;flex-wrap:wrap}
 .trendFilter button{border:none;padding:7px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px;background:#1e293b;color:white}
 .trendFilter button.active{background:#facc15;color:black}
 .catGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;width:100%}
-.catBtn{border-radius:12px;padding:11px 7px;color:white;font-weight:bold;cursor:pointer;border:none;font-size:13px;width:100%;box-shadow:0 5px 0 rgba(0,0,0,0.4),0 8px 15px rgba(0,0,0,0.3);text-shadow:0 2px 4px black}
-.catBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,0.4)}
-.vipPic{width:60px;height:60px;border-radius:50%;border:3px solid #facc15;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,0.5);animation:float3d 3s ease-in-out infinite}
-.cube3d{width:60px;height:60px;margin:10px auto;position:relative;transform-style:preserve-3d;animation:spin 8s linear infinite}
-.cube3d div{position:absolute;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;border:2px solid #facc15;border-radius:8px}
-.cube3d div:nth-child(1){transform:translateZ(30px);background:#facc15;color:black}
-.cube3d div:nth-child(2){transform:rotateY(180deg) translateZ(30px);background:#22c55e;color:white}
-.cube3d div:nth-child(3){transform:rotateY(90deg) translateZ(30px);background:#ef4444;color:white}
-.cube3d div:nth-child(4){transform:rotateY(-90deg) translateZ(30px);background:#2563eb;color:white}
-.cube3d div:nth-child(5){transform:rotateX(90deg) translateZ(30px);background:#7e22ce;color:white}
-.cube3d div:nth-child(6){transform:rotateX(-90deg) translateZ(30px);background:#f97316;color:white}
+.catBtn{border-radius:12px;padding:11px 7px;color:white;font-weight:bold;cursor:pointer;border:none;font-size:13px;width:100%;box-shadow:0 5px 0 rgba(0,0,0,0.4)}
+.catBtn:active{transform:translateY(4px)}
+.vipPic{width:60px;height:60px;border-radius:50%;border:3px solid #facc15;object-fit:cover}
 </style>
 </head>
 <body>
 
 <div class="topBar">
 <img class="topPic" src="file_00000000b3c08211a1e7c2920a63deae.png">
-<div class="logo">MD DANISH<small>Official • Multan • 3D</small></div>
+<div class="logo">MD DANISH<small>Official • Multan</small></div>
 <div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
 <button id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </div>
-<div class="trendTop"><span class="char3d2">🧊</span> FULL 3D TRENDING <span class="char3d2">🧊</span> TRENDING #1 <span class="char3d2">🧊</span></div>
 
 <div id="overlay" onclick="closeMenu()"></div>
 
-<!-- MENU ME SAB KUCH - FULL MENU -->
+<!-- MENU - SIRF MENU, ISME CLICK KARO TO ALAG PAGE KHULEGA -->
 <div id="dropMenu">
-<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish</b><br><small style="color:#e9d5ff;font-size:12px">Multan • Owner • 3D Trending #1</small></div><span class="char3d">🔥</span></div>
-
+<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish</b><br><small style="color:#e9d5ff;font-size:12px">Multan • Owner</small></div></div>
 <div class="menuSec">
-<div class="dropLabel">🏠 MAIN - SAB YAHAN</div>
-<div class="dropItem" onclick="goPage('home')"><span class="char3d">🏠</span><b>Home - 3D Home</b><small>MAIN</small></div>
-<div class="dropItem" onclick="goPage('trending')"><span class="char3d">🌈</span><b>Trending - Top 10</b><small>🔥 HOT</small></div>
+<div class="dropLabel">🏠 MAIN</div>
+<div class="dropItem" onclick="goPage('home')"><span>🏠</span><b>Home</b><small>MAIN</small></div>
+<div class="dropItem" onclick="goPage('trending')"><span>🌈</span><b>Trending Page</b><small>🔥 HOT</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">📦 SERVICES - MENU ME SAB</div>
-<div class="dropItem" onclick="goPage('tiktok')"><span class="char3d">🎵</span><b>TikTok</b><small>800/-</small></div>
-<div class="dropItem" onclick="goPage('youtube')"><span class="char3d">▶️</span><b>YouTube</b><small>1500/-</small></div>
-<div class="dropItem" onclick="goPage('insta')"><span class="char3d">📸</span><b>Instagram</b><small>700/-</small></div>
-<div class="dropItem" onclick="goPage(' whatsapp')"><span class="char3d">💚</span><b>WhatsApp</b><small>600/-</small></div>
-<div class="dropItem" onclick="goPage('bot')"><span class="char3d">🤖</span><b>MD BOT</b><small>1000/-</small></div>
-<div class="dropItem" onclick="goPage('promo')"><span class="char3d">💸</span><b>Promotion</b><small>500/-</small></div>
+<div class="dropLabel">📦 ALAG ALAG PAGE</div>
+<div class="dropItem" onclick="goPage('tiktok')"><span>🎵</span><b>TikTok Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('youtube')"><span>▶️</span><b>YouTube Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('insta')"><span>📸</span><b>Instagram Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage(' whatsapp')"><span>💚</span><b>WhatsApp Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('bot')"><span>🤖</span><b>MD BOT Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('promo')"><span>💸</span><b>Promo Page</b><small>ALAG</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">⚙️ SYSTEM - MENU ME SAB</div>
-<div class="dropItem" onclick="goPage('command')"><span class="char3d">⌨️</span><b>Command System</b><small>help</small></div>
-<div class="dropItem" onclick="goPage('payment')"><span class="char3d">💳</span><b>Payment</b><small> 【entity-JazzCash¦canonical_name=JazzCash】</small></div>
-<div class="dropItem" onclick="goPage('order')"><span class="char3d">🛒</span><b>My Order / Track</b><small>TRACK</small></div>
-<div class="dropItem" onclick="closeMenu(); toggleAI();"><span class="char3d">🤖</span><b>Voice AI</b><small>🎙️</small></div>
+<div class="dropLabel">⚙️ SYSTEM - ALAG PAGE</div>
+<div class="dropItem" onclick="goPage('command')"><span>⌨️</span><b>Command Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('payment')"><span>💳</span><b>Payment Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('order')"><span>🛒</span><b>Order Page</b><small>ALAG</small></div>
+<div class="dropItem" onclick="closeMenu(); toggleAI();"><span>🤖</span><b>Voice AI</b><small>🎙️</small></div>
 </div>
-
 <div class="menuSec">
-<div class="dropLabel">🎨 WALLPAPER - 3D</div>
-<div class="dropItem" onclick="changeWallpaper()"><span class="char3d">🎨</span><b>Wallpaper Badlo</b><small>6 Colors</small></div>
-<div class="dropItem" onclick="goPage('home')"><span class="char3d">✨</span><b>3D Effect Dekho</b><small>3D</small></div>
-</div>
-
-<div class="menuSec">
-<div class="dropLabel">👑 OWNER - MENU ME</div>
-<div class="dropItem" onclick="window.location.href='owner.html'"><span class="char3d">🔐</span><b>Owner Login</b><small>OWNER</small></div>
-<div class="dropItem" onclick="goPage('payment')"><span class="char3d">💰</span><b>Payment Check Karo</b><small>💳</small></div>
-</div>
-</div>
-
-<div id="liveOrderPopup">
-<img src="file_00000000b3c08211a1e7c2920a63deae.png">
-<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small><br><small style="color:#22c55e;font-weight:bold;font-size:11px">● Abhi Abhi • Verified ✅</small></div>
-<span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
-</div>
-
-<div id="orderSuccessPopup"><div id="orderSuccessCard">
-<div style="font-size:40px"><span class="char3d2">✅</span></div>
-<h2 style="color:#16a34a;margin:5px 0;font-size:18px">Order Mil Gaya!</h2>
-<div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:11px;padding:10px">
-<small style="color:#64748b;font-size:12px">Order ID:</small><br>
-<b id="newOrderId" style="font-size:21px;color:#0f172a">MD-00000</b><br>
-<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small><br>
-<small style="color:#f59e0b;font-weight:bold;font-size:12px">⏳ Status: Processing</small>
-</div>
-<button onclick="copyOrderId()" style="background:#facc15;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:9px;font-size:13px">📋 Order ID Copy Karo</button>
-<button onclick="goToPayment()" style="background:#22c55e;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">💳 Ab Payment Karo</button>
-<button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:9px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">Band Karo</button>
-</div></div>
-
-<div id="page-home" class="page active">
-<div class="homeHero">
-<div style="position:absolute;top:7px;left:9px;background:black;color:#facc15;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">🔥 TRENDING #1 • 3D</div>
-<div style="position:absolute;top:7px;right:9px;background:white;color:#ef4444;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">● <span id="homeLtom:12px;left:12px;right:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:13px;padding:10px;display:none;align-items:center;gap:9px;z-index:1500;animation:pop 0.5s;box-shadow:0 15px 30px rgba(0,0,0,0.5)}
-#liveOrderPopup.show{display:flex}
-#liveOrderPopup img{width:38px;height:38px;border-radius:50%;object-fit:cover}
-#orderSuccessPopup{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.85);z-index:2500;display:none;align-items:center;justify-content:center;padding:18px}
-#orderSuccessCard{background:white;color:black;border-radius:16px;padding:18px;max-width:320px;text-align:center;width:100%;box-shadow:0 20px 40px rgba(0,0,0,0.6);transform:perspective(800px) rotateX(2deg)}
-#aiBtn{position:fixed;bottom:16px;right:16px;width:56px;height:56px;background:linear-gradient(180deg,#22c55e,#16a34a);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;border:2px solid white;z-index:900;box-shadow:0 6px 0 #14532d,0 10px 20px rgba(0,0,0,0.5)}
-#aiBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #14532d}
-#aiBox{position:fixed;bottom:80px;right:12px;left:12px;max-width:360px;margin:auto;background:white;color:black;border-radius:16px;overflow:hidden;z-index:901;display:none;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,0.6)}
-#aiHead{background:#0f172a;color:white;padding:12px;display:flex;align-items:center;gap:9px;font-size:14px}
-#aiClose{margin-left:auto;background:white;border:none;width:27px;height:27px;border-radius:50%;font-weight:bold}
-#aiChat{height:180px;overflow-y:auto;padding:10px;background:#f1f5f9;display:flex;flex-direction:column;gap:7px}
-.msg{max-width:88%;padding:8px;border-radius:13px;font-size:13px;box-shadow:0 2px 5px rgba(0,0,0,0.1)}
-.botMsg{background:white;align-self:flex-start}
-.userMsg{background:#22c55e;color:white;align-self:flex-end}
-#aiInputArea{display:flex;padding:9px;gap:6px;background:white}
-#aiInput{flex:1;padding:9px;border:1px solid #cbd5e1;border-radius:20px;font-size:13px}
-#micBtn{background:#ef4444;color:white;border:none;width:40px;height:40px;border-radius:50%;font-size:18px;box-shadow:0 3px 0 #7f1d1d}
-#aiSend{background:#22c55e;color:white;border:none;padding:9px 12px;border-radius:20px;font-weight:bold;font-size:13px;box-shadow:0 3px 0 #14532d}
-#enableVoice{background:#facc15;border:none;width:100%;padding:10px;font-weight:bold;font-size:13px}
-#enableVoice.on{background:#22c55e;color:white}
-.wallpaperPicker{display:flex;gap:6px;justify-content:center;margin-top:9px;flex-wrap:wrap}
-.wallpaperPicker button{border:1px solid white;border-radius:20px;padding:6px 10px;font-weight:bold;cursor:pointer;font-size:12px;box-shadow:0 3px 0 rgba(0,0,0,0.4)}
-.wallpaperPicker button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,0.4)}
-.trendFilter{display:flex;gap:6px;justify-content:center;margin:9px 0;flex-wrap:wrap}
-.trendFilter button{border:none;padding:7px 10px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px;background:#1e293b;color:white;box-shadow:0 3px 0 black}
-.trendFilter button.active{background:#facc15;color:black}
-.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;width:100%;perspective:800px}
-.catBtn{border-radius:12px;padding:11px 7px;color:white;font-weight:bold;cursor:pointer;border:none;font-size:13px;width:100%;box-shadow:0 5px 0 rgba(0,0,0,0.4),0 8px 15px rgba(0,0,0,0.3);transform:perspective(600px) rotateX(2deg);text-shadow:0 2px 4px black}
-.catBtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,0.4)}
-.vipPic{width:68px;height:68px;border-radius:50%;border:3px solid #facc15;object-fit:cover;box-shadow:0 8px 20px rgba(0,0,0,0.5)}
-.menuSection{background:#f8fafc;border-radius:12px;padding:8px;margin:6px}
-</style>
-</head>
-<body>
-
-<div class="topBar">
-<img class="topPic" src="file_00000000b3c08211a1e7c2920a63deae.png">
-<div class="logo">MD DANISH<small>Official • Multan • 3D</small></div>
-<div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
-<button id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
-</div>
-<div class="trendTop">🧊 FULL 3D TRENDING 🧊 TRENDING #1 🧊</div>
-
-<div id="overlay" onclick="closeMenu()"></div>
-
-<!-- SAB KUCH MENU ME - FULL MENU -->
-<div id="dropMenu">
-<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish</b><br><small style="color:#e9d5ff;font-size:12px">Multan • Owner • 3D Trending #1</small></div></div>
-
-<div class="menuSection">
-<div class="dropLabel">🏠 MAIN - SAB YAHAN</div>
-<div class="dropItem" onclick="goPage('home')"><span>🏠</span> Home - 3D Home <small>MAIN</small></div>
-<div class="dropItem" onclick="goPage('trending')"><span>🌈</span> Trending - Top 10 <small>🔥 HOT</small></div>
-</div>
-
-<div class="menuSection">
-<div class="dropLabel">📦 SERVICES - SAB KUCH</div>
-<div class="dropItem" onclick="goPage('tiktok')"><span>🎵</span> TikTok <small>800/-</small></div>
-<div class="dropItem" onclick="goPage('youtube')"><span>▶️</span> YouTube <small>1500/-</small></div>
-<div class="dropItem" onclick="goPage('insta')"><span>📸</span> 【entity-Instagram¦canonical_name=Instagram】 <small>700/-</small></div>
-<div class="dropItem" onclick="goPage(' whatsapp')"><span>💚</span> WhatsApp <small>600/-</small></div>
-<div class="dropItem" onclick="goPage('bot')"><span>🤖</span> MD BOT <small>1000/-</small></div>
-<div class="dropItem" onclick="goPage('promo')"><span>💸</span> Promotion <small>500/-</small></div>
-</div>
-
-<div class="menuSection">
-<div class="dropLabel">⚙️ SYSTEM - SAB KUCH</div>
-<div class="dropItem" onclick="goPage('command')"><span>⌨️</span> Command System <small>help</small></div>
-<div class="dropItem" onclick="goPage('payment')"><span>💳</span> Payment <small>【entity-JazzCash¦canonical_name=JazzCash】</small></div>
-<div class="dropItem" onclick="goPage('order')"><span>🛒</span> My Order / Track <small>TRACK</small></div>
-<div class="dropItem" onclick="closeMenu(); toggleAI();"><span>🤖</span> Voice AI Assistant <small>🎙️</small></div>
-</div>
-
-<div class="menuSection">
-<div class="dropLabel">🎨 WALLPAPER - 3D</div>
-<div class="dropItem" onclick="changeWallpaper()"><span>🎨</span> Wallpaper Badlo <small>6 Colors</small></div>
-<div class="dropItem" onclick="goPage('home')"><span>✨</span> 3D Effect Dekho <small>3D</small></div>
-</div>
-
-<div class="menuSection">
 <div class="dropLabel">👑 OWNER</div>
-<div class="dropItem" onclick="window.location.href='owner.html'"><span>🔐</span> Owner Login <small>OWNER</small></div>
-<div class="dropItem" onclick="goPage('payment')"><span>💰</span> Payment Check Karo <small>💳</small></div>
+<div class="dropItem" onclick="window.location.href='owner.html'"><span>🔐</span><b>Owner Login</b><small>OWNER</small></div>
 </div>
 </div>
 
 <div id="liveOrderPopup">
 <img src="file_00000000b3c08211a1e7c2920a63deae.png">
-<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small><br><small style="color:#22c55e;font-weight:bold;font-size:11px">● Abhi Abhi • Verified ✅</small></div>
+<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small></div>
 <span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
 </div>
 
@@ -289,471 +154,47 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:11px;padding:10px">
 <small style="color:#64748b;font-size:12px">Order ID:</small><br>
 <b id="newOrderId" style="font-size:21px;color:#0f172a">MD-00000</b><br>
-<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small><br>
-<small style="color:#f59e0b;font-weight:bold;font-size:12px">⏳ Status: Processing</small>
+<small id="newOrderItem" style="color:#334155;font-size:13px">TikTok Followers</small>
 </div>
 <button onclick="copyOrderId()" style="background:#facc15;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:9px;font-size:13px">📋 Order ID Copy Karo</button>
 <button onclick="goToPayment()" style="background:#22c55e;color:white;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">💳 Ab Payment Karo</button>
 <button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:9px;border-radius:20px;font-weight:bold;width:100%;margin-top:7px;font-size:13px">Band Karo</button>
 </div></div>
 
-<!-- HOME - FULL 3D TRENDING -->
+<!-- ===== PAGE 1 - HOME - SIRF HOME, KUCH AUR NAHI ===== -->
 <div id="page-home" class="page active">
 <div class="homeHero">
-<div style="position:absolute;top:7px;left:9px;background:black;color:#facc15;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">🔥 TRENDING #1 • 3D</div>
-<div style="position:absolute;top:7px;right:9px;background:white;color:#ef4444;padding:4px 8px;border-radius:20px;font-size:11px;font-weight:bold;z-index:2">● <span id="homeLive">1,247</span> Watching</div>
 <div class="heroPicWrap"><img src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
-<h1>Muhammad Danish 🔥</h1>
+<h1><span class="char3d">👑</span> Muhammad Danish <span class="char3d">🔥</span></h1>
 </div>
 <div style="display:flex;gap:7px;margin:9px 0;width:100%">
 <a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px" href="https://wa.me/923059424633">💬 WhatsApp</a>
 <a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px;background:#25D366" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join Group</a>
 </div>
-<div class="homeHead">🎯 Kya Chahiye? Select Karo 👇 - Menu Me Bhi Hai</div>
+<div class="homeHead">☰ Menu Dabao - Alag Alag Page Khulega 👆</div>
 <div class="catGrid">
-<button class="catBtn" style="background:linear-gradient(135deg,#000,#ef4444)" onclick="goPage('tiktok')">🎵<br>TikTok</button>
-<button class="catBtn" style="background:linear-gradient(135deg,#7f1d1d,#ff0000)" onclick="goPage('youtube')">▶️<br>YouTube</button>
-<button class="catBtn" style="background:linear-gradient(135deg,#9d174d,#d62976)" onclick="goPage('insta')">📸<br> 【entity-Instagram¦canonical_name=Instagram】</button>
-<button class="catBtn" style="background:linear-gradient(135degisplay:flex;align-items:center;justify-content:center;font-size:30px;cursor:pointer;border:3px solid white;z-index:900}
-#aiBox{position:fixed;bottom:95px;right:15px;left:15px;max-width:380px;margin:auto;background:white;color:black;border-radius:20px;overflow:hidden;z-index:901;display:none;text-align:left}
-#aiHead{background:#0f172a;color:white;padding:15px;display:flex;align-items:center;gap:10px}
-#aiClose{margin-left:auto;background:white;border:none;width:30px;height:30px;border-radius:50%;font-weight:bold}
-#aiChat{height:200px;overflow-y:auto;padding:12px;background:#f1f5f9;display:flex;flex-direction:column;gap:8px}
-.msg{max-width:88%;padding:10px;border-radius:15px;font-size:14px}
-.botMsg{background:white;align-self:flex-start}
-.userMsg{background:#22c55e;color:white;align-self:flex-end}
-#aiInputArea{display:flex;padding:10px;gap:6px;background:white}
-#aiInput{flex:1;padding:11px;border:1px solid #cbd5e1;border-radius:20px}
-#micBtn{background:#ef4444;color:white;border:none;width:45px;height:45px;border-radius:50%;font-size:20px}
-#aiSend{background:#22c55e;color:white;border:none;padding:11px 14px;border-radius:20px;font-weight:bold}
-#enableVoice{background:#facc15;border:none;width:100%;padding:12px;font-weight:bold}
-#enableVoice.on{background:#22c55e;color:white}
-.wallpaperPicker{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.wallpaperPicker button{border:2px solid white;border-radius:20px;padding:8px 12px;font-weight:bold;cursor:pointer;font-size:12px}
-.trendFilter{display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap}
-.trendFilter button{border:none;padding:8px 12px;border-radius:20px;font-weight:bold;cursor:pointer;font-size:12px;background:#1e293b;color:white}
-.trendFilter button.active{background:#facc15;color:black}
-</style>
-</head>
-<body>
-
-<div id="wallpaper">
-<div class="cubeWrap"><div class="cube"><div class="face">MD</div><div class="face">🔥</div><div class="face">🎵</div><div class="face">▶️</div><div class="face">🤖</div><div class="face">💎</div></div></div>
-<div class="ball" style="width:60px;height:60px;top:10%;left:5%"></div>
-<div class="ball" style="width:35px;height:35px;top:65%;left:88%;background:radial-gradient(circle at 30% 30%,#fff,#22c55e,#0f172a);box-shadow:0 0 20px #22c55e"></div>
-<div class="ball" style="width:45px;height:45px;top:80%;left:8%;background:radial-gradient(circle at 30% 30%,#fff,#ec4899,#7e22ce);box-shadow:0 0 20px #ec4899"></div>
-<span class="floatEmoji" style="left:10%;animation-delay:0s">🎵</span>
-<span class="floatEmoji" style="left:30%;animation-delay:2s">▶️</span>
-<span class="floatEmoji" style="left:50%;animation-delay:1s">📸</span>
-<span class="floatEmoji" style="left:70%;animation-delay:3s">🤖</span>
-<span class="floatEmoji" style="left:85%;animation-delay:0.5s">🔥</span>
-<span class="floatEmoji" style="left:20%;animation-delay:4s">💎</span>
-<span class="floatEmoji" style="left:60%;animation-delay:5s">⭐</span>
+<button class="catBtn" style="background:linear-gradient(135deg,#000,#ef4444)" onclick="goPage('tiktok')"><span class="char3d">🎵</span><br>TikTok Page</button>
+<button class="catBtn" style="background:linear-gradient(135deg,#7f1d1d,#ff0000)" onclick="goPage('youtube')"><span class="char3d">▶️</span><br>YouTube Page</button>
+<button class="catBtn" style="background:linear-gradient(135deg,#9d174d,#d62976)" onclick="goPage('insta')"><span class="char3d">📸</span><br> Instagram Page</button>
+<button class="catBtn" style="background:linear-gradient(135deg,#14532d,#25D366)" onclick="goPage(' whatsapp')"><span class="char3d">💚</span><br> WhatsApp Page</button>
+<button class="catBtn" style="background:linear-gradient(135deg,#052e16,#22c55e)" onclick="goPage('bot')"><span class="char3d">🤖</span><br>MD BOT Page</button>
+<button class="catBtn" style="background:linear-gradient(135deg,#3b0764,#7e22ce)" onclick="goPage('promo')"><span class="char3d">💸</span><br>Promo Page</button>
 </div>
-<button class="wallBtn" onclick="changeWallpaper()">🎨 Wallpaper Badlo</button>
-
-<div class="topBar">
-<div class="logo">MD DANISH<small>Official • Multan • Live 3D</small></div>
-<div class="live">🔴 <span id="liveCount">1,247</span> Live</div>
-<button id="dotBtn" onclick="toggleDotMenu()">⋮</button>
-</div>
-<div class="trendTop">🌈 COLORFUL TRENDING 🌈 TRENDING #1 IN PAKISTAN 🌈</div>
-<div class="ticker"><span>🔥 Trending #1 TikTok Followers &nbsp;&nbsp; 💜 Trending #2 MD BOT &nbsp;&nbsp; 💚 Trending #3 Premium Promo &nbsp;&nbsp; 💎 Trending #4 YouTube Subs &nbsp;&nbsp;</span></div>
-<div id="annBar">📢 <span id="annText"></span></div>
-
-<div id="overlay" onclick="closeDotMenu()"></div>
-<div id="dropMenu">
-<div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15">Muhammad Danish</b><br><small style="color:#94a3b8">Multan • Owner • Trending #1</small></div></div>
-<div class="dropLabel">🏠 MAIN</div>
-<div class="dropItem" onclick="goPage('home')"><span>🏠</span> Home - Sab Kuch</div>
-<div class="dropItem" onclick="goPage('trending')"><span>🌈</span> Colorful Trending</div>
-<div class="dropLabel">📦 SERVICES - ALAG ALAG</div>
-<div class="dropItem" onclick="goPage('tiktok')"><span>🎵</span> TikTok Page</div>
-<div class="dropItem" onclick="goPage('youtube')"><span>▶️</span> YouTube Page</div>
-<div class="dropItem" onclick="goPage('insta')"><span>📸</span> 【entity-Instagram¦canonical_name=Instagram】 Page</div>
-<div class="dropItem" onclick="goPage(' 【entity-whatsapp¦canonical_name=WhatsApp】')"><span>💚</span> 【entity-WhatsApp¦canonical_name=WhatsApp】 Page</div>
-<div class="dropItem" onclick="goPage('bot')"><span>🤖</span> MD BOT Page</div>
-<div class="dropItem" onclick="goPage('promo')"><span>💸</span> Promotion Page</div>
-<div class="dropLabel">⚙️ SYSTEM</div>
-<div class="dropItem" onclick="goPage('command')"><span>⌨️</span> Command System</div>
-<div class="dropItem" onclick="goPage('payment')"><span>💳</span> Payment Page</div>
-<div class="dropItem" onclick="goPage('order')"><span>🛒</span> My Order / Track</div>
-<div class="dropLabel">🎨 WALLPAPER</div>
-<div class="dropItem" onclick="changeWallpaper()"><span>🎨</span> Wallpaper Badlo - Live 3D</div>
-<div class="dropLabel">👑 OWNER</div>
-<div class="dropItem" onclick="window.location.href='owner.html'"><span>🔐</span> Owner Login</div>
-<div class="dropItem" onclick="closeDotMenu(); toggleAI();"><span>🤖</span> Voice AI Assistant</div>
+<button class="orderBtn" onclick="toggleMenu()">☰ Menu Kholo - Sab Alag Alag Page Hai</button>
 </div>
 
-<div id="annPopup"><div id="annCard"><h2 style="color:#dc2626;margin:0">📢 Announcement</h2><p id="annPopupText" style="color:#334155;line-height:1.6"></p><button onclick="closeAnn()" style="background:#22c55e;color:white;border:none;padding:12px 25px;border-radius:10px;font-weight:bold">OK ✅</button></div></div>
-
-<div id="liveOrderPopup">
-<img src="file_00000000b3c08211a1e7c2920a63deae.png">
-<div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:14px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b">Ne abhi TikTok Followers order kiya</small><br><small style="color:#22c55e;font-weight:bold">● Abhi Abhi • Verified Order ✅</small></div>
-<span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
-</div>
-
-<div id="orderSuccessPopup"><div id="orderSuccessCard">
-<div style="font-size:50px">✅</div>
-<h2 style="color:#16a34a;margin:5px 0">Order Mil Gaya!</h2>
-<p style="color:#64748b;font-size:14px">Ek baar me pata chal gaya, order save ho gaya.</p>
-<div style="background:#f1f5f9;border:2px dashed #facc15;border-radius:12px;padding:12px">
-<small style="color:#64748b">Tumhara Order ID:</small><br>
-<b id="newOrderId" style="font-size:24px;color:#0f172a">MD-00000</b><br>
-<small id="newOrderItem" style="color:#334155">TikTok Followers</small><br>
-<small style="color:#f59e0b;font-weight:bold">⏳ Status: Processing</small>
-</div>
-<button onclick="copyOrderId()" style="background:#facc15;border:none;padding:11px 20px;border-radius:20px;font-weight:bold;width:100%;margin-top:10px">📋 Order ID Copy Karo</button>
-<button onclick="goToPayment()" style="background:#22c55e;color:white;border:none;padding:12px;border-radius:20px;font-weight:bold;width:100%;margin-top:8px">💳 Ab Payment Karo</button>
-<button onclick="closeOrderSuccess()" style="background:#e2e8f0;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:8px">Band Karo</button>
-</div></div>
-
-<div id="page-home" class="page active">
-<div class="hero"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><h1>Muhammad Danish 🔥</h1><p style="color:#cbd5e1">Dream Big • Work Hard • Be Legend</p></div>
-<a class="btn" href="https://wa.me/923059424633">💬 Chat on 【entity-WhatsApp¦canonical_name=WhatsApp】</a>
-<a class="btn btnGroup" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join My Group</a>
-<div class="card"><h2>🌈 Colorful Trending Dekho</h2><p style="font-size:14px;color:#cbd5e1;line-height:1.7">Ab Trending bilkul <b>Rainbow</b> jesa hai! Har Trending ka alag rang, alag style!</p>
-<div class="trendFilter">
-<button onclick="goPage('trending')" style="background:#ef4444">🔥 Sab</button>
-<button onclick="goPage('trending')" style="background:#7e22ce">💜 BOT</button>
-<button onclick="goPage('trending')" style="background:#22c55e">💚 Promo</button>
-<button onclick="goPage('trending')" style="background:#ff0000">▶️ YouTube</button>
-</div>
-<button class="orderBtn" onclick="goPage('trending')">🌈 Trending Page Kholo</button></div>
-<div class="card"><h2>🎨 Live 3D Wallpaper</h2><p style="font-size:14px;color:#cbd5e1">Dekho peeche! 3D Cube ghoom raha hai!</p>
-<div class="wallpaperPicker">
-<button onclick="setWall(0)" style="background:#020617;color:white">🌑 Dark</button>
-<button onclick="setWall(1)" style="background:#7e22ce;color:white">💜 Purple</button>
-<button onclick="setWall(2)" style="background:#ef4444;color:white">❤️ Red</button>
-<button onclick="setWall(3)" style="background:#22c55e;color:white">💚 Green</button>
-<button onclick="setWall(4)" style="background:#06b6d4;color:white">💙 Blue</button>
-<button onclick="setWall(5)" style="background:#facc15;color:black">💛 Yellow</button>
-</div></div>
-<div class="card"><h2>🔥 Live Orders - Abhi Abhi</h2><p style="color:#cbd5e1;font-size:14px;line-height:1.8" id="liveFeed">⏳ Loading live orders...</p><button class="orderBtn" onclick="showLiveOrderNow()">🔥 Live Order Dekho</button></div>
-</div>
-
-<!-- ===== NAYA COLORFUL TRENDING PAGE - TOP 10 ===== -->
+<!-- ===== PAGE 2 - TRENDING - SIRF TRENDING, ALAG PAGE ===== -->
 <div id="page-trending" class="page">
-<div class="pageBanner" style="background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce);color:white">🌈 COLORFUL TRENDING - TOP 10 🌈</div>
-<p style="color:#cbd5e1;font-size:13px">Har 1 Minute me Trending Update Hota Hai • Live Ranking</p>
+<div class="pageBanner" style="background:linear-gradient(90deg,#ef4444,#f97316,#facc15,#22c55e,#06b6d4,#7e22ce);color:white">🌈 TRENDING PAGE - ALAG PAGE 🌈</div>
 <div class="trendFilter">
-<button class="active" id="filterAll" onclick="filterTrend('all',this)">🌈 Sab</button>
-<button id="filterTik" onclick="filterTrend('tiktok',this)">🎵 TikTok</button>
-<button id="filterYt" onclick="filterTrend('youtube',this)">▶️ YouTube</button>
-<button id="filterBot" onclick="filterTrend('bot',this)">🤖 BOT</button>
+<button class="active" onclick="filterTrend('all',this)">🌈 Sab</button>
+<button onclick="filterTrend('tiktok',this)">🎵 TikTok</button>
+<button onclick="filterTrend('youtube',this)">▶️ YouTube</button>
+<button onclick="filterTrend('bot',this)">🤖 BOT</button>
 </div>
-
 <div id="trendList">
-<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#000,#1f2937,#ef4444)">
-<span class="trendRank">🏆 #1</span>
-<h3 style="margin:0;font-size:19px">🎵 TikTok Followers - 1K</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">1,250 Orders Aaj • 98% Log Isko Le Rahe Hain</p>
-<div class="trendBar"><div class="trendFill" style="width:98%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 800 /-</b> <s style="opacity:0.7">1200</s> <span style="background:#facc15;color:black;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold">-33% OFF</span></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('TikTok Followers 1K - Rs. 800')">🛒 Order Now - Trending #1</button>
-</div>
-
-<div class="trendCard" data-cat="bot" style="background:linear-gradient(135deg,#052e16,#22c55e,#06b6d4)">
-<span class="trendRank">🥈 #2</span>
-<h3 style="margin:0;font-size:19px">🤖 MD BOT Premium</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">2,340 Adds • Sabse Zyada Bikne Wala BOT</p>
-<div class="trendBar"><div class="trendFill" style="width:92%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 1000 /-</b> <span style="background:white;color:#16a34a;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold">Lifetime</span></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('MD BOT Premium - Rs. 1000')">🛒 Order Now - Trending #2</button>
-</div>
-
-<div class="trendCard" data-cat="promo" style="background:linear-gradient(135deg,#3b0764,#7e22ce,#ec4899)">
-<span class="trendRank">🥉 #3</span>
-<h3 style="margin:0;font-size:19px">🚀 Premium Promo</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">340 Orders • Account Viral Karne Ka Best Tareeqa</p>
-<div class="trendBar"><div class="trendFill" style="width:88%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 1000 /-</b> <span style="background:#facc15;color:black;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold">🔥 HOT</span></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('Premium Promo - Rs. 1000')">🛒 Order Now - Trending #3</button>
-</div>
-
-<div class="trendCard" data-cat="youtube" style="background:linear-gradient(135deg,#7f1d1d,#ef4444,#f97316)">
-<span class="trendRank">#4</span>
-<h3 style="margin:0;font-size:19px">▶️ YouTube Subscribers - 1K</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">750 Orders • Monetization Ke Liye Best</p>
-<div class="trendBar"><div class="trendFill" style="width:82%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 1500 /-</b></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500')">🛒 Order Now</button>
-</div>
-
-<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#831843,#ec4899,#f97316)">
-<span class="trendRank">#5</span>
-<h3 style="margin:0;font-size:19px">❤️ TikTok Likes - 1K</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">980 Orders • Video For You Par Jayegi</p>
-<div class="trendBar"><div class="trendFill" style="width:78%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 400 /-</b></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('TikTok Likes 1K - Rs. 400')">🛒 Order Now</button>
-</div>
-
-<div class="trendCard" data-cat="insta" style="background:linear-gradient(135deg,#9d174d,#d62976,#f77737)">
-<span class="trendRank">#6</span>
-<h3 style="margin:0;font-size:19px">📸 【entity-Instagram¦canonical_name=Instagram】 Followers - 1K</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">620 Orders • Insta Grow Karo</p>
-<div class="trendBar"><div class="trendFill" style="width:72%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 700 /-</b></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('【entity-Instagram¦canonical_name=Instagram】 Followers 1K - Rs. 700')">🛒 Order Now</button>
-</div>
-
-<div class="trendCard" data-cat="youtube" style="background:linear-gradient(135deg,#1e3a8a,#2563eb,#06b6d4)">
-<span class="trendRank">#7</span>
-<h3 style="margin:0;font-size:19px">⏰ YouTube Watch Time - 4000 Hours</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">210 Orders • Monetization Complete</p>
-<div class="trendBar"><div class="trendFill" style="width:68%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 5000 /-</b></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('YouTube Watch Time 4000 Hours - Rs. 5000')">🛒 Order Now</button>
-</div>
-
-<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#064e3b,#059669,#34d399)">
-<span class="trendRank">#8</span>
-<h3 style="margin:0;font-size:19px">👁️ TikTok Views - 10K</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">1,100 Orders • Views Se Viral</p>
-<div class="trendBar"><div class="trendFill" style="width:64%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 300 /-</b></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('TikTok Views 10K - Rs. 300')">🛒 Order Now</button>
-</div>
-
-<div class="trendCard" data-cat="【entity-whatsapp¦canonical_name=WhatsApp】" style="background:linear-gradient(135deg,#14532d,#25D366,#a3e635)">
-<span class="trendRank">#9</span>
-<h3 style="margin:0;font-size:19px">💚 【entity-WhatsApp¦canonical_name=WhatsApp】 Group Members - 500</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">430 Orders • Group Full Active</p>
-<div class="trendBar"><div class="trendFill" style="width:58%"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 600 /-</b></p>
-<button class="orderBtn" style="background:white;color:black" onclick="makeOrder('【entity-WhatsApp¦canonical_name=WhatsApp】 Members 500 - Rs. 600')">🛒 Order Now</button>
-</div>
-
-<div class="trendCard" data-cat="promo" style="background:linear-gradient(135deg,#713f12,#eab308,#facc15);color:black">
-<span class="trendRank">💎 #10 VIP</span>
-<h3 style="margin:0;font-size:19px">👑 VIP Promo - Full Viral</h3>
-<p style="margin:5px 0;font-size:14px;opacity:0.9">120 Orders • VIP Logon Ke Liye • Sabse Premium</p>
-<div class="trendBar"><div class="trendFill" style="width:95%;background:black"></div></div>
-<p style="margin:0"><b style="font-size:20px">Rs. 2000 /-</b> <span style="background:black;color:#facc15;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:bold">👑 VIP</span></p>
-<button class="orderBtn" style="background:black;color:#facc15" onclick="makeOrder('VIP Promo - Rs. 2000')">🛒 Order Now - VIP</button>
-</div>
-</div>
-</div>
-
-<div id="page-tiktok" class="page">
-<div class="pageBanner" style="background:#000;color:white">🎵 TIKTOK PAGE - Sirf TikTok 🎵</div>
-<div class="card">
-<div class="srv srvHot"><span class="hotTag">🔥 TRENDING</span><p class="srvTitle">🎵 TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><small>Real + Active • 24 Hours Delivery</small><button class="orderBtn" onclick="makeOrder('TikTok Followers 1K - Rs. 800')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Followers%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">❤️ TikTok Likes</p><p class="srvPrice">1K - Rs. 400 /-</p><button class="orderBtn" onclick="makeOrder('TikTok Likes 1K - Rs. 400')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👁️ TikTok Views</p><p class="srvPrice">10K - Rs. 300 /-</p><button class="orderBtn" onclick="makeOrder('TikTok Views 10K - Rs. 300')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">💬 TikTok Comments</p><p class="srvPrice">100 Comments - Rs. 350 /-</p><button class="orderBtn" onclick="makeOrder('TikTok Comments 100 - Rs. 350')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20TikTok%20Comments%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-</div>
-<button class="btn" onclick="goPage('payment')">💳 Payment Karo</button>
-</div>
-
-<div id="page-youtube" class="page">
-<div class="pageBanner" style="background:#ff0000">▶️ YOUTUBE PAGE - Sirf YouTube ▶️</div>
-<div class="card">
-<div class="srv srvHot"><span class="hotTag">⚡ VIRAL</span><p class="srvTitle">▶️ YouTube Subscribers</p><p class="srvPrice">1K - Rs. 1500 /-</p><button class="orderBtn" style="background:#ff0000" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👁️ YouTube Views</p><p class="srvPrice">1K Views - Rs. 500 /-</p><button class="orderBtn" style="background:#ff0000" onclick="makeOrder('YouTube Views 1K - Rs. 500')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Views%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">⏰ Watch Time - 4000 Hours</p><p class="srvPrice">Full Package - Rs. 5000 /-</p><button class="orderBtn" style="background:#ff0000" onclick="makeOrder('YouTube Watch Time 4000 Hours - Rs. 5000')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Watch%20Time%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">👍 YouTube Likes</p><p class="srvPrice">1K Likes - Rs. 400 /-</p><button class="orderBtn" style="background:#ff0000" onclick="makeOrder('YouTube Likes 1K - Rs. 400')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20YouTube%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-</div>
-<button class="btn" onclick="goPage('payment')">💳 Payment Karo</button>
-</div>
-
-<div id="page-insta" class="page">
-<div class="pageBanner" style="background:linear-gradient(90deg,#d62976,#f77737)">📸 INSTAGRAM PAGE 📸</div>
-<div class="card">
-<div class="srv"><p class="srvTitle">📸 Instagram Followers</p><p class="srvPrice">1K - Rs. 700 /-</p><button class="orderBtn" style="background:#d62976" onclick="makeOrder('Instagram Followers 1K - Rs. 700')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">❤️ Instagram Likes</p><p class="srvPrice">1K - Rs. 350 /-</p><button class="orderBtn" style="background:#d62976" onclick="makeOrder('Instagram Likes 1K - Rs. 350')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Instagram%20Likes%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-</div>
-</div>
-
-<div id="page-【entity-whatsapp¦canonical_name=WhatsApp】" class="page">
-<div class="pageBanner" style="background:#25D366;color:black">💚 【entity-WHATSAPP¦canonical_name=WhatsApp】 PAGE 💚</div>
-<div class="card">
-<div class="srv"><p class="srvTitle">💚 【entity-WhatsApp¦canonical_name=WhatsApp】 Group Members</p><p class="srvPrice">500 - Rs. 600 /-</p><button class="orderBtn" style="background:#25D366" onclick="makeOrder('【entity-WhatsApp¦canonical_name=WhatsApp】 Members 500 - Rs. 600')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20WhatsApp%20Members%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="srv"><p class="srvTitle">📢 WhatsApp Channel Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><button class="orderBtn" style="background:#25D366" onclick="makeOrder('WhatsApp Channel 1K - Rs. 800')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Channel%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-</div>
-</div>
-
-<div id="page-bot" class="page">
-<div class="pageBanner" style="background:#22c55e">🤖 MD BOT PAGE 🤖</div>
-<div class="card"><h2>🤖 MD BOT</h2><p style="color:#cbd5e1;font-size:14px;line-height:1.6">✅ Auto Reply<br>🎮 Games<br>🎨 Sticker Maker<br>🎵 Song Download<br>📥 Video Download<br>🛡️ Anti-Link + Group Manage</p>
-<div class="srv"><p class="srvTitle">🤖 MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><button class="orderBtn" onclick="makeOrder('MD BOT Premium - Rs. 1000')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20MD%20BOT%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-</div>
-</div>
-
-<div id="page-promo" class="page">
-<div class="pageBanner" style="background:linear-gradient(90deg,#7e22ce,#facc15);color:black">💸 PROMOTION PAGE 💸</div>
-<div class="promoBox">
-<div class="pkg"><p style="font-weight:bold;margin:0">⭐ Basic Promo - Rs. 500 /-</p><button class="orderBtn" onclick="makeOrder('Basic Promo - Rs. 500')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Basic%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="pkg" style="background:#fef08a;border:2px solid #ef4444"><p style="font-weight:bold;margin:0">🚀 Premium Promo - Rs. 1000 /- 🔥</p><button class="orderBtn" onclick="makeOrder('Premium Promo - Rs. 1000')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Premium%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-<div class="pkg"><p style="font-weight:bold;margin:0">👑 VIP Promo - Rs. 2000 /-</p><button class="orderBtn" onclick="makeOrder('VIP Promo - Rs. 2000')">🛒 Order Now</button><a class="proofBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20VIP%20Promo%20Ki%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a></div>
-</div>
-</div>
-
-<div id="page-command" class="page">
-<div class="pageBanner" style="background:#0f172a;border:2px solid #22c55e">⌨️ COMMAND SYSTEM</div>
-<div class="cmdBox">
-<input id="cmdInput" class="cmdInput" placeholder="Likho: help / price / payment / bot / promo / trending" onkeypress="if(event.key==='Enter') runCmd()">
-<button class="cmdBtn" onclick="runCmd()">▶️ Run Command</button>
-<div id="cmdOut" class="cmdOut">👋 Command likho: <b>help</b></div>
-</div>
-</div>
-
-<div id="page-payment" class="page">
-<div class="pageBanner" style="background:#facc15;color:black">💳 PAYMENT PAGE 💳</div>
-<div class="card">
-<h2>💳 Payment Kaise Karni Hai?</h2>
-<p style="color:#cbd5e1;font-size:14px;text-align:center;line-height:1.6">Step 1: Method Select Karo<br>Step 2: Number Copy Karo<br>Step 3: Payment Bhejo</p>
-<div style="background:white;border-radius:15px;padding:15px;margin-top:10px">
-<label style="color:black;font-weight:bold;font-size:15px">👇 Payment Method Select Karo:</label>
-<select id="paySelect" onchange="showPayNumber()" class="paySelect">
-<option value="">-- Select Karo --</option>
-<option value="jazz">🟣 【entity-JazzCash¦canonical_name=JazzCash】</option>
-<option value=" 【entity-easypaisa¦canonical_name=Easypaisa】">🟢 【entity-Easypaisa¦canonical_name=Easypaisa】</option>
-<option value="bank">🏦 Bank Transfer</option>
-</select>
-<div id="payNumberBox" style="display:none;margin-top:15px;background:#0f172a;border:2px dashed #facc15;border-radius:12px;padding:15px;text-align:center">
-<p id="payMethodName" style="color:#facc15;font-weight:bold;font-size:17px;margin:0"></p>
-<p id="payNumberText" style="color:white;font-size:24px;font-weight:bold;margin:8px 0"></p>
-<p id="payNameText" style="color:#94a3b8;font-size:14px;margin:0"></p>
-<button onclick="copyPayNumber()" style="background:#facc15;color:black;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;margin-top:10px">📋 Number Copy Karo</button>
-<p id="copyMsg" style="color:#22c55e;font-size:13px;font-weight:bold;margin:8px 0 0;display:none">✅ Copy Ho Gaya!</p>
-</div>
-<div id="payHint" style="text-align:center;color:#64748b;font-size:13px;margin-top:12px">👆 Upar se 【entity-JazzCash¦canonical_name=JazzCash】 ya 【entity-Easypaisa¦canonical_name=Easypaisa】 select karo, Number yahan aa jayega</div>
-</div>
-<a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Maine%20Payment%20Bhej%20Di%20Hai">📸 Payment Screenshot Bhejo</a>
-<a class="proofBtn" onclick="goPage('order')">🛒 Order Track Karo</a>
-</div>
-</div>
-
-<div id="page-order" class="page">
-<div class="pageBanner" style="background:#22c55e">🛒 MY ORDER - TRACK KARO</div>
-<div class="card">
-<input id="orderNum" class="cmdInput" placeholder="Order Number likho - jaise: MD-84721">
-<button class="cmdBtn" onclick="trackOrder()">🔍 Track Karo</button>
-<div id="orderOut" class="cmdOut">Order Number likho aur Track dabao</div>
-<a class="orderBtn" href="https://wa.me/923059424633?text=Hi!%20Mujhe%20Apna%20Order%20Track%20Karna%20Hai">💬 【entity-WhatsApp¦canonical_name=WhatsApp】 par Poocho</a>
-</div>
-<div class="card"><h2>📋 Mere Last Orders</h2><div id="myOrdersList" style="color:#cbd5e1;font-size:14px;line-height:1.8">Abhi koi order nahi hai.</div></div>
-</div>
-
-<div id="aiBtn" onclick="toggleAI()">🤖</div>
-<div id="aiBox">
-<div id="aiHead"><div><b>Danish Voice AI</b><br><small>● Online</small></div><button id="aiClose" onclick="toggleAI()">X</button></div>
-<button id="enableVoice" onclick="enableVoice()">🔊 Awaz ON Karo</button>
-<div id="aiChat"><div class="msg botMsg">Assalam-o-Alaikum! Main Danish AI hoon. Upar 3 Dot dabao, Menu khulega!</div></div>
-<div id="voiceStatus" style="text-align:center;font-size:12px;color:red;background:white"></div>
-<div id="aiInputArea"><button id="micBtn" onclick="startVoice()">🎙️</button><input id="aiInput" placeholder="Bolo ya likho..." onkeypress="if(event.key==='Enter') sendAI()"><button id="aiSend" onclick="sendAI()">Send</button></div>
-</div>
-
-<script>
-var wall=document.getElementById('wallpaper');
-for(var s=0;s<40;s++){ var st=document.createElement('div'); st.className='star'; var sz=Math.random()*4+1; st.style.width=sz+'px'; st.style.height=sz+'px'; st.style.left=Math.random()*100+'%'; st.style.top=Math.random()*100+'%'; st.style.animationDelay=(Math.random()*2)+'s'; wall.appendChild(st); }
-var wallpapers=[
-"linear-gradient(135deg,#020617,#0f172a,#3b0764,#7e22ce,#020617)",
-"linear-gradient(135deg,#2e1065,#7e22ce,#db2777,#f59e0b,#2e1065)",
-"linear-gradient(135deg,#7f1d1d,#ef4444,#f97316,#facc15,#7f1d1d)",
-"linear-gradient(135deg,#052e16,#22c55e,#06b6d4,#0f172a,#052e16)",
-"linear-gradient(135deg,#082f49,#06b6d4,#22c55e,#facc15,#082f49)",
-"linear-gradient(135deg,#713f12,#facc15,#f97316,#ef4444,#713f12)"
-];
-var wallIndex=0;
-function setWall(i){ wallIndex=i; wall.style.background=wallpapers[i]; wall.style.backgroundSize='400% 400%'; }
-function changeWallpaper(){ wallIndex=(wallIndex+1)%wallpapers.length; setWall(wallIndex); }
-// TRENDING FILTER - COLORFUL
-function filterTrend(cat,btn){
-var cards=document.querySelectorAll('#trendList .trendCard');
-for(var i=0;i<cards.length;i++){
-if(cat==='all' || cards[i].getAttribute('data-cat')===cat){ cards[i].style.display='block'; }
-else{ cards[i].style.display='none'; }
-}
-var btns=document.querySelectorAll('.trendFilter button');
-for(var j=0;j<btns.length;j++){ btns[j].classList.remove('active'); }
-if(btn) btn.classList.add('active');
-}
-function toggleDotMenu(){ var m=document.getElementById('dropMenu'); var o=document.getElementById('overlay'); if(m.classList.contains('show')){ m.classList.remove('show'); o.style.display='none'; } else{ m.classList.add('show'); o.style.display='block'; } }
-function closeDotMenu(){ document.getElementById('dropMenu').classList.remove('show'); document.getElementById('overlay').style.display='none'; }
-function goPage(name){ var all=document.querySelectorAll('.page'); for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); } document.getElementById('page-'+name).classList.add('active'); closeDotMenu(); window.scrollTo(0,0); }
-var lastOrderId=""; var lastOrderItem="";
-function makeOrder(item){
-var id="MD-"+Math.floor(10000+Math.random()*89999);
-lastOrderId=id; lastOrderItem=item;
-document.getElementById('newOrderId').innerText=id;
-document.getElementById('newOrderItem').innerText=item;
-document.getElementById('orderSuccessPopup').style.display='flex';
-var old=localStorage.getItem('my_orders')||"";
-localStorage.setItem('my_orders', old+"| "+id+" - "+item+" - Processing");
-localStorage.setItem('last_order_id', id);
-loadMyOrders();
-}
-function copyOrderId(){ if(navigator.clipboard) navigator.clipboard.writeText(lastOrderId); alert("Order ID Copy Ho Gaya: "+lastOrderId); }
-function closeOrderSuccess(){ document.getElementById('orderSuccessPopup').style.display='none'; window.open("https://wa.me/923059424633?text=Hi!%20Mera%20Order%20Hai%20"+encodeURIComponent(lastOrderItem)+" - Order ID: "+lastOrderId, "_blank"); }
-function goToPayment(){ document.getElementById('orderSuccessPopup').style.display='none'; goPage('payment'); }
-function loadMyOrders(){ var list=document.getElementById('myOrdersList'); var saved=localStorage.getItem('my_orders'); if(saved && saved.length>5){ list.innerHTML=saved.split("|").join("<br>✅ "); } }
-loadMyOrders();
-var liveNames=[["Ali - Multan","Ne abhi TikTok Followers order kiya"],["Ayesha - Lahore","Ne abhi YouTube Subs order kiye"],["Usman - Karachi","Ne abhi MD BOT liya"],["Fatima - Multan","Ne abhi Premium Promo liya"],["Bilal - Islamabad","Ne abhi TikTok Likes order kiye"],["Zain - Faisalabad","Ne abhi 【entity-Instagram¦canonical_name=Instagram】 Followers liye"]];
-var liveIndex=0;
-function showLiveOrderNow(){
-var d=liveNames[liveIndex%liveNames.length]; liveIndex++;
-document.getElementById('liveOrderName').innerText=d[0];
-document.getElementById('liveOrderText').innerText=d[1];
-document.getElementById('liveOrderPopup').classList.add('show');
-setTimeout(function(){ document.getElementById('liveOrderPopup').classList.remove('show'); },5000);
-document.getElementById('liveFeed').innerHTML="✅ "+d[0]+" - "+d[1]+"<br>✅ "+liveNames[(liveIndex+1)%liveNames.length][0]+" - "+liveNames[(liveIndex+1)%liveNames.length][1]+"<br>✅ "+liveNames[(liveIndex+2)%liveNames.length][0]+" - "+liveNames[(liveIndex+2)%liveNames.length][1];
-}
-setInterval(showLiveOrderNow,18000);
-setTimeout(showLiveOrderNow,4000);
-function showPayNumber(){
-var val=document.getElementById('paySelect').value;
-var box=document.getElementById('payNumberBox'); var hint=document.getElementById('payHint');
-var mName=document.getElementById('payMethodName'); var mNum=document.getElementById('payNumberText'); var mHolder=document.getElementById('payNameText');
-document.getElementById('copyMsg').style.display='none';
-if(val===""){ box.style.display='none'; hint.style.display='block'; return; }
-box.style.display='block'; hint.style.display='none';
-if(val==="jazz"){ mName.innerText="🟣 【entity-JazzCash¦canonical_name=JazzCash】 Number"; mNum.innerText="0303-6657028"; mHolder.innerText="👤 Name: Muhammad Danish"; }
-else if(val===" 【entity-easypaisa¦canonical_name=Easypaisa】"){ mName.innerText="🟢 【entity-Easypaisa¦canonical_name=Easypaisa】 Number"; mNum.innerText="0324-1843126"; mHolder.innerText="👤 Name: Muhammad Danish"; }
-else if(val==="bank"){ mName.innerText="🏦 Bank Account"; mNum.innerText="0303-6657028"; mHolder.innerText="👤 Name: Muhammad Danish - Bank: Meezan Bank"; }
-}
-function copyPayNumber(){ var num=document.getElementById('payNumberText').innerText; if(navigator.clipboard) navigator.clipboard.writeText(num); document.getElementById('copyMsg').style.display='block'; }
-var live=1247;
-setInterval(function(){ live+=Math.floor(Math.random()*5)-2; document.getElementById('liveCount').innerText=live.toLocaleString(); },2500);
-var ann=localStorage.getItem('danish_ann');
-if(ann){ document.getElementById('annBar').style.display='block'; document.getElementById('annText').innerText=ann; document.getElementById('annPopupText').innerText=ann; if(sessionStorage.getItem('ann_seen')!==ann){ document.getElementById('annPopup').style.display='flex'; } }
-function closeAnn(){ document.getElementById('annPopup').style.display='none'; sessionStorage.setItem('ann_seen', localStorage.getItem('danish_ann')); }
-function runCmd(){
-var inp=document.getElementById('cmdInput'); var c=inp.value.toLowerCase().trim(); var out=document.getElementById('cmdOut');
-if(!c){ out.innerHTML='⚠️ Pehle command likho'; return; }
-if(c==='help'){ out.innerHTML='📋 <b>COMMANDS:</b><br>• trending • price • payment • bot • promo • tiktok • youtube'; }
-else if(c.indexOf('trend')!==-1){ out.innerHTML='🔥 <b>TRENDING:</b><br>1. TikTok Followers<br>2. MD BOT<br>3. Premium Promo'; }
-else if(c.indexOf('price')!==-1){ out.innerHTML='🔥 <b>PRICE:</b><br>🎵 TikTok 1K = 800<br>❤️ Likes 1K = 400<br>👁️ Views 10K = 300<br>▶️ YouTube 1K = 1500'; }
-else if(c.indexOf('payment')!==-1||c.indexOf('jazz')!==-1){ out.innerHTML='💳 <b>PAYMENT:</b><br>🟣 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】: 0324-1843126<br>👤 Muhammad Danish'; }
-else if(c.indexOf('tiktok')!==-1){ out.innerHTML='🎵 TikTok Page khol raha hoon...'; goPage('tiktok'); }
-else if(c.indexOf('youtube')!==-1){ out.innerHTML='▶️ YouTube Page khol raha hoon...'; goPage('youtube'); }
-else if(c.indexOf('bot')!==-1){ out.innerHTML='🤖 <b>MD BOT</b> Premium = 1000'; }
-else if(c.indexOf('promo')!==-1){ out.innerHTML='💸 <b>PROMO:</b> Basic 500, Premium 1000, VIP 2000'; }
-else{ out.innerHTML='❌ Nahi mili. Likho: <b>help</b>'; }
-inp.value='';
-}
-function trackOrder(){
-var n=document.getElementById('orderNum').value.trim();
-var o=document.getElementById('orderOut');
-if(!n){ o.innerHTML='⚠️ Pehle Order Number likho'; return; }
-var saved=localStorage.getItem('my_orders')||"";
-if(saved.indexOf(n)!==-1){ o.innerHTML='✅ Order <b>'+n+'</b> Mil Gaya!<br><br>✅ Payment: Check ho rahi hai<br>⏳ Status: Processing me hai<br>📦 Delivery: 24 Hours me'; }
-else{ o.innerHTML='🔍 Order <b>'+n+'</b><br><br>✅ Payment Received<br>⏳ Order Processing me hai<br>📞 Confirm ke liye WhatsApp karo'; }
-}
-var voiceOn=false, myVoice=null;
-function loadVoices(){ var vs=window.speechSynthesis.getVoices(); if(vs.length>0){ myVoice=vs.find(function(v){return v.lang==='ur-PK'})||vs.find(function(v){return v.lang==='hi-IN'})||vs[0]; } }
-loadVoices(); if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=loadVoices;
-function enableVoice(){ voiceOn=true; var b=document.getElementById('enableVoice'); b.innerText='✅ Awaz ON Hai'; b.classList.add('on'); speak('Awaz on ho gayi hai. Upar 3 dot dabao, menu khulega.'); }
-function toggleAI(){ var b=document.getElementById('aiBox'); b.style.display=b.style.display=='block'?'none':'block'; }
-function speak(t){ if(!voiceOn) return; var c=t.replace(/<[^>]*>/g,' '); try{window.speechSynthesis.cancel();}catch(e){} var u=new SpeechSynthesisUtterance(c); u.lang='ur-PK'; if(myVoice) u.voice=myVoice; window.speechSynthesis.speak(u); }
-function sendAI(){ var inp=document.getElementById('aiInput'); var text=inp.value.trim(); if(!text) return; var chat=document.getElementById('aiChat'); chat.innerHTML+='<div class="msg userMsg">'+text+'</div>'; inp.value=''; var q=text.toLowerCase(); var r='',v='';
-if(q.indexOf('salam')!==-1||q.indexOf('hi')!==-1){ r='Walaikum Salam! Upar 3 Dot dabao!'; v='Walaikum Salam! Upar 3 dot dabao, menu khulega.'; }
-else if(q.indexOf('tiktok')!==-1){ r='🎵 TikTok Page khol raha hoon...'; v='TikTok Page khol raha hoon.'; goPage('tiktok'); }
-else if(q.indexOf('youtube')!==-1){ r='▶️ YouTube Page khol raha hoon...'; v='YouTube Page khol raha hoon.'; goPage('youtube'); }
-else if(q.indexOf('payment')!==-1||q.indexOf('jazz')!==-1){ r='💳 JazzCash: 0303-6657028<br> Easypaisa: 0324-1843126'; v='Payment ke liye, JazzCash number Zero Teen Zero Teen, Chhe Chhe Paanch Saat Zero Do Aath.'; }
-else if(q.indexOf('bot')!==-1){ r='🤖 MD BOT Premium = 1000'; v='MD BOT Premium Sirf Ek Hazar Rupay me.'; }
-else{ r='Upar 3 Dot dabao, Menu khulega, ya bolo TikTok ya YouTube'; v='Upar 3 dot dabao, menu khulega, ya bolo TikTok ya YouTube.'; }
-chat.innerHTML+='<div class="msg botMsg">'+r+'</div>'; chat.scrollTop=chat.scrollHeight; speak(v); }
-function startVoice(){ var st=document.getElementById('voiceStatus'); if(!voiceOn){ st.innerText='⚠️ Pehle 🔊 Awaz ON Karo!'; return; } if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){ alert('Chrome me kholo'); return; } var Rec=window.SpeechRecognition||window.webkitSpeechRecognition; var rec=new Rec(); rec.lang='ur-PK'; st.innerText='🎙️ Sun raha hoon... Bolo...'; try{rec.st
+<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#000,#1f2937,#ef4444)"><span class="trendRank">🏆 #1</span><h3 style="margin:0;font-size:16px"><span class="char3d">🎵</span> TikTok Followers - 1K</h3><div class="trendBar"><div class="trendFill" style="width:98%"></div></div><p><b style="font-size:17px">Rs. 800 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('TikTok Followers 1K - Rs. 800')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
+<div class="trendCard" data-cat="bot" style="background:linear-gradient(135deg,#052e16,#22c55e,#06b6d4)"><span class="trendRank">🥈 #2</span><h3 style="margin:0;font-size:16px"><span class="char3d">🤖</span> MD BOT Premium</h3><div class="trendBar"><div class="trendFill" style="width:92%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('MD BOT Premium - Rs. 1000')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
+<div class="trendCard" data-cat="promo" style="background:linear-gradient(135deg,#3b0764,#7e22ce,#ec4899)"><span class="trendRank">🥉 #3</span><h3 style="margin:0;font-size:16px"><span class="char3d">🚀</span> Premium Promo</h3><div class="trendBar"><div class="trendFill" style="width:88%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('Premium Promo - Rs. 1000')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
+<div class="trendCard" data-cat="youtube" style="background:linear-gradient(135deg,#7f1d1d,#ef4444,#f97316)"><span class="trendRank">#4</span><h3 style="margin:0;font-size:16px"><span class="char3d">▶️</span> YouTube Subs - 1K</h3><div class="trendBar"><div class="trendFill" style="width:82%"></div></div><p><b style="font-size:17px">Rs. 1500 /-</b></p><button class="orderBtn" style="background:white;color:black" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500')">🛒 Order Now</button><img class="cardPic" src="file_00000000b3c08211a1e7c2920a63deae.png"></div>
+<div class="trendCard" data-cat="tiktok" style="background:linear-gradient(135deg,#831843,#ec4899,#f97316)"><span class="trendRank">#5</span><h3 style="margin:0;font-size:16px"><span class="char3d">❤️</span> TikTok Likes - 1K</h3><div class="trendBar"><div cla
