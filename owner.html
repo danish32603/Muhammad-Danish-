@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Owner Panel - Danish</title>
+<style>
+body{margin:0;font-family:Arial;background:#020617;color:white;padding:20px;text-align:center}
+.box{max-width:400px;margin:auto}
+input,textarea{width:92%;padding:13px;border-radius:10px;border:none;margin:8px 0;font-size:15px}
+button{padding:13px 20px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;font-size:15px}
+.login{background:#1e293b;padding:25px;border-radius:15px;border:2px solid #facc15;margin-top:40px}
+.panel{background:#1e293b;padding:20px;border-radius:15px;border:2px solid #22c55e;text-align:left;display:none}
+.annCard{background:white;color:black;padding:15px;border-radius:12px;margin-top:15px}
+.hide{display:none}
+.quickBtn{background:#334155;color:white;padding:8px 10px;border-radius:20px;font-size:12px;margin:3px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2 style="color:#facc15">🔐 OWNER PANEL</h2>
+<p style="color:#94a3b8">Muhammad Danish - Only Owner</p>
+
+<div id="loginBox" class="login">
+<p>Owner Password Dalain</p>
+<input type="password" id="pass" placeholder="Password likho">
+<br><button onclick="login()" style="background:#facc15;width:95%">Login 🔓</button>
+<p style="font-size:12px;color:#94a3b8">Password: danish123</p>
+</div>
+
+<div id="panel" class="panel">
+<h3>👋 Welcome Danish Bhai!</h3>
+
+<h4>📢 Announcement Bhejo</h4>
+<p style="font-size:13px;color:#cbd5e1">Ye sab clients ko website kholte hi dikhega</p>
+<textarea id="annInput" rows="3" placeholder="Yahan Announcement likho... Jaise: Aaj FREE MD BOT mil raha hai! Jaldi Order karo!"></textarea>
+
+<p style="font-size:12px">Quick Announcement:</p>
+<button class="quickBtn" onclick="setQuick('🔥 Aaj FREE MD BOT mil raha hai! Jaldi Order karo!')">🔥 FREE BOT</button>
+<button class="quickBtn" onclick="setQuick('💸 Aaj TikTok Followers par 50% OFF hai! Sirf Aaj ke liye!')">💸 50% OFF</button>
+<button class="quickBtn" onclick="setQuick('🎉 NEW OFFER! YouTube Subs par Discount! WhatsApp karo!')">🎉 NEW OFFER</button>
+<button class="quickBtn" onclick="setQuick('⚡ Aaj Raat 12 Baje Tak Sab Packages par Discount hai!')">⚡ Discount</button>
+
+<br><br>
+<button onclick="sendAnn()" style="background:#22c55e;color:white;width:100%">📢 Announcement SEND Karo</button>
+<button onclick="deleteAnn()" style="background:#ef4444;color:white;width:100%;margin-top:10px">🗑️ Announcement Band Karo</button>
+
+<div id="currentAnn" class="annCard" style="display:none">
+<b>Current Announcement:</b><br><span id="curText"></span><br><small style="color:green">✅ Ye ab sab ko dikh raha hai</small>
+</div>
+
+<hr style="border:1px solid #334155;margin:20px 0">
+
+<h4>📥 Payment Approve</h4>
+<input id="cname" placeholder="Customer Ka Naam">
+<input id="cservice" placeholder="Konsi Service? TikTok / YouTube">
+<input id="camount" placeholder="Kitne Paise? 800 / 1000">
+<button onclick="addOrder()" style="background:#facc15;width:100%">+ Order Add Karo</button>
+<div id="list"></div>
+
+<br>
+<a href="index.html" style="color:#facc15">⬅️ Website Dekho</a>
+</div>
+</div>
+
+<script>
+let MY_PASS = "danish123";
+function login(){
+if(document.getElementById('pass').value===MY_PASS){
+document.getElementById('loginBox').style.display='none';
+document.getElementById('panel').style.display='block';
+showCurrent();
+}else{ alert('❌ Wrong Password!'); }
+}
+function setQuick(t){ document.getElementById('annInput').value=t; }
+function sendAnn(){
+let t=document.getElementById('annInput').value.trim();
+if(!t) return alert('Pehle Announcement likho!');
+localStorage.setItem('danish_ann', t);
+alert('✅ Announcement Send Ho Gaya! Ab sab clients ko dikhega.');
+showCurrent();
+}
+function deleteAnn(){
+localStorage.removeItem('danish_ann');
+document.getElementById('annInput').value='';
+document.getElementById('currentAnn').style.display='none';
+alert('Announcement Band Kar Diya');
+}
+function showCurrent(){
+let a=localStorage.getItem('danish_ann');
+if(a){ document.getElementById('currentAnn').style.display='block'; document.getElementById('curText').innerText=a; }
+}
+function addOrder(){
+let n=document.getElementById('cname').value;
+let s=document.getElementById('cservice').value;
+let a=document.getElementById('camount').value;
+if(!n) return alert('Naam likho');
+let d=document.createElement('div');
+d.className='annCard';
+d.innerHTML='<b>'+n+'</b><br>Service: '+s+'<br>Amount: Rs.'+a+'<br>Status: <b>Pending ⏳</b><br><br><button onclick="this.parentElement.querySelector(\'b:last-child\').innerText=\'Approved ✅\'" style="background:#22c55e;color:white">✅ Approve</button> <button onclick="this.parentElement.querySelector(\'b:last-child\').innerText=\'Rejected ❌\'" style="background:#ef4444;color:white">❌ Reject</button>';
+document.getElementById('list').appendChild(d);
+}
+</script>
+</body>
+</html>
