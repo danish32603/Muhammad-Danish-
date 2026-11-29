@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MD Danish - Official 🔥 Original Photo Button</title>
+<title>MD Danish - Official 🔥 Fixed Photo</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;overflow-x:hidden}
@@ -20,26 +20,23 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 @keyframes fireUp{0%{transform:translateY(0) scale(0.5);opacity:1}100%{transform:translateY(-180px) scale(1.4);opacity:0}}
 @keyframes fireGlow{0%{box-shadow:0 0 10px #ef4444}50%{box-shadow:0 0 25px #f97316,0 0 40px #facc15}100%{box-shadow:0 0 10px #ef4444}}
 .fireBox{animation:fireGlow 2s infinite;border:2px solid #f97316!important}
-/* ===== 🖼️ BUTTON PAR ORIGINAL PHOTO + 3D - JAISE INSAN NE BANAYA HO ===== */
+/* ===== ✅ FIX - BUTTON ME KOI <img> NAHI - SIRF BACKGROUND PHOTO - KABHI NAHI TOOTEGI ===== */
 .btn3d,.orderBtn,.btn,.loginBtn,.cmdBtn,.proofBtn{position:relative;transform:perspective(600px) rotateX(6deg);box-shadow:0 8px 0 rgba(0,0,0,0.4),0 12px 20px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.6),inset 0 -4px 0 rgba(0,0,0,0.25)!important;transition:all 0.12s ease!important;text-shadow:0 2px 4px black,0 0 10px black!important;overflow:hidden}
 .btn3d::after,.orderBtn::after,.btn::after,.loginBtn::after{content:"";position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,0.5),transparent);border-radius:12px 12px 30px 30px;pointer-events:none}
 .btn3d:active,.orderBtn:active,.btn:active,.loginBtn:active,.cmdBtn:active,.proofBtn:active{transform:perspective(600px) rotateX(0deg) translateY(6px)!important;box-shadow:0 2px 0 rgba(0,0,0,0.4),0 4px 8px rgba(0,0,0,0.4)!important}
-.orderBtn,.btn,.loginBtn{background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center!important;color:white!important;border:2px solid #facc15!important}
-.btnPic{width:34px;height:34px;border-radius:50%;border:2px solid #facc15;object-fit:cover;vertical-align:middle;margin-right:8px;box-shadow:0 3px 0 rgba(0,0,0,0.4)}
-.catBtn{transform:perspective(600px) rotateX(10deg) rotateY(-5deg);box-shadow:0 8px 0 rgba(0,0,0,0.5),0 12px 20px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.5)!important;transition:all 0.12s ease!important;background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center!important;border:2px solid white!important;color:white!important;text-shadow:0 2px 4px black!important}
+.orderBtn,.btn,.loginBtn{background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center top!important;color:white!important;border:2px solid #facc15!important}
+.catBtn{transform:perspective(600px) rotateX(10deg) rotateY(-5deg);box-shadow:0 8px 0 rgba(0,0,0,0.5),0 12px 20px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.5)!important;transition:all 0.12s ease!important;background:linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.7)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center top!important;border:2px solid white!important;color:white!important;text-shadow:0 2px 4px black!important}
 .catBtn:active{transform:perspective(600px) rotateX(0deg) translateY(6px)!important;box-shadow:0 2px 0 rgba(0,0,0,0.5)!important}
-.catBtn img{width:38px;height:38px;border-radius:50%;border:2px solid #facc15;object-fit:cover;margin-bottom:4px}
 #menuBtn{transform:perspective(500px) rotateX(8deg);box-shadow:0 6px 0 #a16207,0 10px 15px rgba(0,0,0,0.5),inset 0 2px 0 rgba(255,255,255,0.7)!important}
 #menuBtn:active{transform:translateY(5px)!important;box-shadow:0 1px 0 #a16207!important}
 .dropItem{transform:perspective(500px) rotateX(4deg);box-shadow:0 4px 0 #cbd5e1,0 6px 10px rgba(0,0,0,0.15),inset 0 1px 0 white!important;transition:all 0.12s ease!important}
 .dropItem:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #cbd5e1!important}
-.dropItem img{width:32px;height:32px;border-radius:50%;border:2px solid #facc15;object-fit:cover}
 .trendFilter button{transform:perspective(500px) rotateX(8deg);box-shadow:0 5px 0 rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.4)!important}
 .trendFilter button:active{transform:translateY(4px)!important;box-shadow:0 1px 0 rgba(0,0,0,0.5)!important}
 #aiBtn{transform:perspective(500px) rotateX(10deg);box-shadow:0 8px 0 #14532d,0 12px 20px rgba(0,0,0,0.6),inset 0 2px 0 rgba(255,255,255,0.5)!important}
 #aiBtn:active{transform:translateY(6px)!important;box-shadow:0 2px 0 #14532d!important}
-.ownerBtn{background:linear-gradient(rgba(126,34,206,0.6),rgba(239,68,68,0.7)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center!important;border:2px solid #facc15!important;animation:fireGlow 2s infinite}
-.proofBtn{background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center!important;color:white!important;border:2px solid #facc15!important}
+.ownerBtn{background:linear-gradient(rgba(126,34,206,0.6),rgba(239,68,68,0.7)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center top!important;border:2px solid #facc15!important;animation:fireGlow 2s infinite}
+.proofBtn{background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center top!important;color:white!important;border:2px solid #facc15!important}
 .topBar{background:rgba(15,23,42,0.95);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:500;border-bottom:3px solid #facc15}
 .topPic{width:32px;height:32px;border-radius:50%;border:2px solid #facc15;object-fit:cover;cursor:pointer}
 .logo{font-size:16px;font-weight:bold;color:#facc15;line-height:1.1;cursor:pointer}
@@ -74,7 +71,7 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 .heroPicWrap::before{content:"";position:absolute;top:-6px;left:-6px;right:-6px;bottom:-6px;border-radius:50%;background:conic-gradient(#ef4444,#facc15,#22c55e,#06b6d4,#7e22ce,#ec4899,#ef4444);animation:spin 4s linear infinite}
 .heroPicWrap img{position:relative;z-index:1;width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid white}
 .homeHero h1{font-size:20px;margin:7px 0 0;text-shadow:0 2px 5px black}
-.trendCard{border-radius:17px;padding:13px;margin:14px 0;color:white;position:relative;overflow:hidden;border:2px solid #facc15;animation:rb 4s linear infinite;width:100%;transform:perspective(800px) rotateX(3deg);box-shadow:0 15px 30px rgba(0,0,0,0.5);background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center!important}
+.trendCard{border-radius:17px;padding:13px;margin:14px 0;color:white;position:relative;overflow:hidden;border:2px solid #facc15;animation:rb 4s linear infinite;width:100%;transform:perspective(800px) rotateX(3deg);box-shadow:0 15px 30px rgba(0,0,0,0.5);background:linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.75)),url('wallpaper.jpg')!important;background-size:cover!important;background-position:center top!important}
 .trendCard::after{content:"";position:absolute;top:0;left:0;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);animation:shine 2.5s infinite}
 .trendRank{position:absolute;top:8px;right:10px;background:white;color:black;font-weight:bold;padding:3px 8px;border-radius:20px;font-size:11px;box-shadow:0 4px 0 rgba(0,0,0,0.3)}
 .trendBar{height:7px;background:rgba(255,255,255,0.3);border-radius:20px;margin:7px 0;overflow:hidden}
@@ -89,14 +86,14 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 .hotTag{position:absolute;top:-8px;right:10px;background:#ef4444;color:white;font-size:10px;padding:3px 7px;border-radius:20px;font-weight:bold;box-shadow:0 3px 0 #7f1d1d}
 .srvTitle{font-size:15px;font-weight:bold;margin:0}
 .srvPrice{font-size:17px;font-weight:bold;color:#16a34a;margin:4px 0}
-.orderBtn{display:block;background:linear-gradient(180deg,#4ade80,#22c55e,#16a34a);color:white;text-decoration:none;text-align:center;padding:13px;border-radius:14px;font-weight:bold;margin-top:10px;border:none;width:100%;font-size:14px;cursor:pointer}
-.proofBtn{display:block;background:linear-gradient(180deg,#fde047,#facc15,#eab308);color:black;text-decoration:none;text-align:center;padding:11px;border-radius:12px;font-weight:bold;margin-top:9px;font-size:13px;width:100%}
-.btn{display:block;background:linear-gradient(180deg,#4ade80,#22c55e,#16a34a);color:white;text-decoration:none;padding:13px;margin:12px auto;max-width:360px;width:100%;border-radius:14px;font-weight:bold;font-size:14px}
+.orderBtn{display:block;text-decoration:none;text-align:center;padding:13px;border-radius:14px;font-weight:bold;margin-top:10px;border:none;width:100%;font-size:14px;cursor:pointer}
+.proofBtn{display:block;text-decoration:none;text-align:center;padding:11px;border-radius:12px;font-weight:bold;margin-top:9px;font-size:13px;width:100%}
+.btn{display:block;text-decoration:none;padding:13px;margin:12px auto;max-width:360px;width:100%;border-radius:14px;font-weight:bold;font-size:14px}
 .promoBox{background:linear-gradient(135deg,#3b0764,#7e22ce);border:1px solid #facc15;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
 .pkg{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;width:100%;box-shadow:0 5px 0 #cbd5e1}
 .cmdBox{background:rgba(15,23,42,0.92);border:1px solid #22c55e;border-radius:16px;padding:12px;margin:10px 0;text-align:left;width:100%}
 .cmdInput{width:100%;padding:10px;border-radius:9px;border:none;font-size:13px;box-sizing:border-box;box-shadow:inset 0 3px 6px rgba(0,0,0,0.2)}
-.cmdBtn{background:linear-gradient(180deg,#4ade80,#22c55e,#16a34a);color:white;border:none;padding:11px;width:100%;border-radius:12px;font-weight:bold;margin-top:9px;font-size:13px}
+.cmdBtn{color:white;border:none;padding:11px;width:100%;border-radius:12px;font-weight:bold;margin-top:9px;font-size:13px}
 .cmdOut{background:#020617;padding:10px;border-radius:9px;margin-top:9px;font-size:13px;line-height:1.6;min-height:35px;color:#bbf7d0;width:100%}
 .pageBanner{border-radius:12px;padding:13px;margin:10px 0;font-weight:bold;font-size:16px;width:100%;transform:perspective(600px) rotateX(5deg);box-shadow:0 8px 0 rgba(0,0,0,0.4);background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),url('wallpaper.jpg');background-size:cover;background-position:center}
 .paySelect{width:100%;padding:11px;border-radius:9px;border:2px solid #facc15;font-size:14px;font-weight:bold;margin-top:7px;background:#fefce8}
@@ -152,20 +149,17 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 </head>
 <body>
 <div id="wallpaper">
-<img id="liveWallImg" src="wallpaper.jpg" onerror="this.style.display='none';document.getElementById('wallpaper').style.background='linear-gradient(135deg,#020617,#0f172a,#3b0764,#7e22ce,#020617)'">
+<img id="liveWallImg" src="wallpaper.jpg" onerror="this.style.display='none'">
 <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(180deg,rgba(2,6,23,0.3),transparent,rgba(2,6,23,0.8))"></div>
 <div class="ball3d" style="width:45px;height:45px;top:10%;left:5%"></div>
 <div class="ball3d" style="width:30px;height:30px;top:65%;left:88%;background:radial-gradient(circle at 30% 30%,#fff,#22c55e,#0f172a)"></div>
-<span class="floatChar" style="left:10%;top:30%">🐺</span>
-<span class="floatChar" style="left:85%;top:25%">👑</span>
-<span class="floatChar" style="left:15%;top:70%">🌙</span>
-<span class="floatChar" style="left:80%;top:75%">🔥</span>
+<span class="floatChar" style="left:10%;top:30%">🐺</span><span class="floatChar" style="left:85%;top:25%">👑</span><span class="floatChar" style="left:15%;top:70%">🌙</span><span class="floatChar" style="left:80%;top:75%">🔥</span>
 </div>
 <div class="fireBar"></div>
 <span class="fireEmoji" style="left:5%;animation-delay:0s">🔥</span><span class="fireEmoji" style="left:20%;animation-delay:0.5s">🔥</span><span class="fireEmoji" style="left:40%;animation-delay:1s">🔥</span><span class="fireEmoji" style="left:60%;animation-delay:0.3s">🔥</span><span class="fireEmoji" style="left:80%;animation-delay:1.2s">🔥</span><span class="fireEmoji" style="left:90%;animation-delay:0.7s">🔥</span>
 <div id="loginOverlay" class="loginOverlay">
 <div class="loginCard">
-<img class="loginLogo" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'">
+<img class="loginLogo" src="wallpaper.jpg" onerror="this.style.display='none'">
 <h2 style="margin:8px 0 0">MD DANISH 🔥</h2>
 <p style="color:#94a3b8;font-size:13px;margin:4px 0 12px">Official • TikTok • YouTube • BOT • Promo</p>
 <div id="loginForm">
@@ -173,7 +167,7 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <p style="color:#94a3b8;font-size:12px;margin:4px 0 10px">Apni Gmail Se Login Karo</p>
 <input id="loginEmail" class="loginInput" type="email" placeholder="📧 Gmail - ali@gmail.com">
 <input id="loginPass" class="loginInput" type="password" placeholder="🔐 Password">
-<button class="loginBtn btn3d" onclick="doLogin()"><img class="btnPic" src="wallpaper.jpg"> 🔓 Login Karo</button>
+<button class="loginBtn btn3d" onclick="doLogin()">🔓 Login Karo</button>
 <button class="loginBtn loginBtnGoogle btn3d" onclick="doGoogleLogin()">G Gmail Se Login Karo</button>
 <p class="loginSwitch">Account Nahi Hai? <b onclick="showRegister()">Register Karo →</b></p>
 <p id="loginError" style="color:#ef4444;font-size:13px;display:none;font-weight:bold"></p>
@@ -186,74 +180,74 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <input id="regPhone" class="loginInput" placeholder="📱 WhatsApp Number">
 <input id="regPass" class="loginInput" type="password" placeholder="🔐 Password - 6 Lafz">
 <input id="regPass2" class="loginInput" type="password" placeholder="🔐 Password Dobara">
-<button class="loginBtn loginBtnPurple btn3d" onclick="doRegister()"><img class="btnPic" src="wallpaper.jpg"> ✨ Register Karo - Free</button>
+<button class="loginBtn loginBtnPurple btn3d" onclick="doRegister()">✨ Register Karo - Free</button>
 <p class="loginSwitch">Pehle Se Account Hai? <b onclick="showLogin()">Login Karo →</b></p>
 <p id="regError" style="color:#ef4444;font-size:13px;display:none;font-weight:bold"></p>
 <p id="regSuccess" style="color:#16a34a;font-size:13px;display:none;font-weight:bold"></p>
 </div>
-<button class="loginBtn ownerBtn btn3d" onclick="openOwnerLogin()"><img class="btnPic" src="wallpaper.jpg"> 👑 Owner Hoon - Owner Login Karo</button>
+<button class="loginBtn ownerBtn btn3d" onclick="openOwnerLogin()">👑 Owner Hoon - Owner Login Karo</button>
 <p style="font-size:11px;color:#94a3b8;margin-top:14px">🔒 Data Safe Hai<br>© 2026 MD Danish - Multan 🔥</p>
 </div>
 </div>
 <div id="ownerLoginOverlay" class="loginOverlay" style="display:none;z-index:6000">
 <div class="loginCard fireBox">
-<img class="loginLogo" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'">
+<img class="loginLogo" src="wallpaper.jpg" onerror="this.style.display='none'">
 <h2 style="margin:8px 0 0">👑 OWNER LOGIN 🔥</h2>
 <p style="color:#94a3b8;font-size:13px;margin:4px 0 12px">Muhammad Danish - Only Owner</p>
 <input id="ownerEmail" class="loginInput" type="email" placeholder="📧 Owner Gmail - mddanish@gmail.com">
 <input id="ownerPass" class="loginInput" type="password" placeholder="🔐 Owner Password - danish123">
-<button class="loginBtn loginBtnPurple btn3d" onclick="doOwnerLogin()"><img class="btnPic" src="wallpaper.jpg"> 🔓 Owner Dashboard Kholo</button>
-<button class="loginBtn btn3d" style="background:#0f172a" onclick="closeOwnerLogin()">❌ Band Karo</button>
+<button class="loginBtn loginBtnPurple btn3d" onclick="doOwnerLogin()">🔓 Owner Dashboard Kholo</button>
+<button class="loginBtn btn3d" onclick="closeOwnerLogin()">❌ Band Karo</button>
 <p id="ownerError" style="color:#ef4444;font-size:13px;display:none;font-weight:bold"></p>
 </div>
 </div>
 <div class="topBar">
-<img class="topPic" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'" onclick="secretTap()">
+<img class="topPic" src="wallpaper.jpg" onerror="this.style.display='none'" onclick="secretTap()">
 <div class="logo" onclick="secretTap()">MD DANISH 🔥<small>Official • Multan • 3D</small></div>
-<div class="live">🔴 <span id="liveCount">1,247</span> Live • <span id="totalOrdersTop">0</span> Orders</div>
+<div class="live">🔴 <span id="liveCount">1,248</span> Live • <span id="totalOrdersTop">0</span> Orders</div>
 <button id="menuBtn" onclick="toggleMenu()"><span></span><span></span><span></span></button>
 </div>
 <div id="overlay" onclick="closeMenu()"></div>
 <div id="dropMenu">
-<div class="dropHead"><img src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"><div><b style="color:#facc15;font-size:15px;text-shadow:0 2px 4px black">Muhammad Danish 🔥</b><br><small style="color:#e9d5ff;font-size:12px">Aaj: <span id="menuTodayOrders">0</span> Orders • <span id="menuTodayPay">0</span>/- Payment</small></div></div>
+<div class="dropHead"><img src="wallpaper.jpg" onerror="this.style.display='none'"><div><b style="color:#facc15;font-size:15px;text-shadow:0 2px 4px black">Muhammad Danish 🔥</b><br><small style="color:#e9d5ff;font-size:12px">Aaj: <span id="menuTodayOrders">0</span> Orders • <span id="menuTodayPay">0</span>/- Payment</small></div></div>
 <div class="menuSec" style="background:linear-gradient(135deg,#fef08a,#facc15);border:2px solid #ef4444">
 <div class="dropLabel" style="color:#7f1d1d">👑 OWNER OPTION - SIRF OWNER KE LIYE</div>
-<div class="dropItem ownerBtn" onclick="openOwnerLogin()"><img src="wallpaper.jpg"><span>👑</span><b>Owner Dashboard</b><small style="background:white;color:#7e22ce">🔐 OWNER</small></div>
-<div class="dropItem" onclick="openOwnerLogin()" style="background:#0f172a;color:white"><img src="wallpaper.jpg"><span>💰</span><b style="color:white">Daily Payment Dekho</b><small style="background:#facc15;color:black">DAILY</small></div>
-<div class="dropItem" onclick="openOwnerLogin()" style="background:#7e22ce;color:white"><img src="wallpaper.jpg"><span>📋</span><b style="color:white">Daily Orders Dekho</b><small style="background:white;color:#7e22ce">DAILY</small></div>
+<div class="dropItem ownerBtn" onclick="openOwnerLogin()" style="color:white"><span>👑</span><b style="color:white">Owner Dashboard</b><small style="background:white;color:#7e22ce">🔐 OWNER</small></div>
+<div class="dropItem" onclick="openOwnerLogin()" style="background:#0f172a;color:white"><span>💰</span><b style="color:white">Daily Payment Dekho</b><small style="background:#facc15;color:black">DAILY</small></div>
+<div class="dropItem" onclick="openOwnerLogin()" style="background:#7e22ce;color:white"><span>📋</span><b style="color:white">Daily Orders Dekho</b><small style="background:white;color:#7e22ce">DAILY</small></div>
 </div>
 <div class="menuSec">
 <div class="dropLabel">🏠 MAIN</div>
-<div class="dropItem" onclick="goPage('home')"><img src="wallpaper.jpg"><span>🏠</span><b>Home</b><small>MAIN</small></div>
-<div class="dropItem" onclick="goPage('profile')"><img src="wallpaper.jpg"><span>👤</span><b>My Profile - Password Change</b><small>SETTING</small></div>
-<div class="dropItem" onclick="goPage('wallpaperPage')"><img src="wallpaper.jpg"><span>🔥</span><b>16D Live Wallpaper</b><small>NEW</small></div>
-<div class="dropItem" onclick="goPage('trending')"><img src="wallpaper.jpg"><span>🌈</span><b>Trending Page</b><small>🔥 HOT</small></div>
-<div class="dropItem" onclick="goPage('order')"><img src="wallpaper.jpg"><span>🛒</span><b>My Order</b><small id="menuOrderBadge">0 Orders</small></div>
+<div class="dropItem" onclick="goPage('home')"><span>🏠</span><b>Home</b><small>MAIN</small></div>
+<div class="dropItem" onclick="goPage('profile')"><span>👤</span><b>My Profile - Password Change</b><small>SETTING</small></div>
+<div class="dropItem" onclick="goPage('wallpaperPage')"><span>🔥</span><b>16D Live Wallpaper</b><small>NEW</small></div>
+<div class="dropItem" onclick="goPage('trending')"><span>🌈</span><b>Trending Page</b><small>🔥 HOT</small></div>
+<div class="dropItem" onclick="goPage('order')"><span>🛒</span><b>My Order</b><small id="menuOrderBadge">0 Orders</small></div>
 </div>
 <div class="menuSec">
 <div class="dropLabel">📦 ALAG SYSTEM</div>
-<div class="dropItem" onclick="goPage('tiktok')"><img src="wallpaper.jpg"><span>🎵</span><b>TikTok System</b><small>ALAG</small></div>
-<div class="dropItem" onclick="goPage('youtube')"><img src="wallpaper.jpg"><span>▶️</span><b>YouTube System</b><small>ALAG</small></div>
-<div class="dropItem" onclick="goPage(' insta')"><img src="wallpaper.jpg"><span>📸</span><b>【entity-Instagram¦canonical_name=Instagram】 System</b><small>ALAG</small></div>
-<div class="dropItem" onclick="goPage(' whatsapp')"><img src="wallpaper.jpg"><span>💚</span><b> WhatsApp System</b><small>ALAG</small></div>
-<div class="dropItem" onclick="goPage('bot')"><img src="wallpaper.jpg"><span>🤖</span><b>MD BOT System</b><small>ALAG</small></div>
-<div class="dropItem" onclick="goPage('promo')"><img src="wallpaper.jpg"><span>💸</span><b>Promo System</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('tiktok')"><span>🎵</span><b>TikTok System</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('youtube')"><span>▶️</span><b>YouTube System</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage(' insta')"><span>📸</span><b> Instagram System</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage(' whatsapp')"><span>💚</span><b> WhatsApp System</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('bot')"><span>🤖</span><b>MD BOT System</b><small>ALAG</small></div>
+<div class="dropItem" onclick="goPage('promo')"><span>💸</span><b>Promo System</b><small>ALAG</small></div>
 </div>
 <div class="menuSec">
 <div class="dropLabel">⚙️ AUR SYSTEM</div>
-<div class="dropItem" onclick="goPage('command')"><img src="wallpaper.jpg"><span>⌨️</span><b>Command System</b><small>help</small></div>
-<div class="dropItem" onclick="goPage('payment')"><img src="wallpaper.jpg"><span>💳</span><b>Payment System</b><small> 【entity-JazzCash¦canonical_name=JazzCash】</small></div>
-<div class="dropItem" onclick="goPage('screenshot')"><img src="wallpaper.jpg"><span>📸</span><b>Screenshot System</b><small>NEW</small></div>
-<div class="dropItem" onclick="closeMenu(); toggleAI();"><img src="wallpaper.jpg"><span>🤖</span><b>Voice AI System</b><small>🎙️</small></div>
+<div class="dropItem" onclick="goPage('command')"><span>⌨️</span><b>Command System</b><small>help</small></div>
+<div class="dropItem" onclick="goPage('payment')"><span>💳</span><b>Payment System</b><small> 【entity-JazzCash¦canonical_name=JazzCash】</small></div>
+<div class="dropItem" onclick="goPage('screenshot')"><span>📸</span><b>Screenshot System</b><small>NEW</small></div>
+<div class="dropItem" onclick="closeMenu(); toggleAI();"><span>🤖</span><b>Voice AI System</b><small>🎙️</small></div>
 </div>
 <div class="menuSec" style="background:#fee2e2">
 <div class="dropLabel" style="color:#dc2626">🚪 LOGOUT / ACCOUNT</div>
-<div class="dropItem" style="background:#ef4444;color:white" onclick="doLogout()"><img src="wallpaper.jpg"><span>🚪</span><b style="color:white">Logout Karo</b><small style="background:white;color:#dc2626">LOGOUT</small></div>
-<div class="dropItem" onclick="goPage('profile')"><img src="wallpaper.jpg"><span>🔐</span><b>Password Change Karo</b><small>CHANGE</small></div>
+<div class="dropItem" style="background:#ef4444;color:white" onclick="doLogout()"><span>🚪</span><b style="color:white">Logout Karo</b><small style="background:white;color:#dc2626">LOGOUT</small></div>
+<div class="dropItem" onclick="goPage('profile')"><span>🔐</span><b>Password Change Karo</b><small>CHANGE</small></div>
 </div>
 </div>
 <div id="liveOrderPopup">
-<img src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'">
+<img src="wallpaper.jpg" onerror="this.style.display='none'">
 <div style="text-align:left;flex:1"><b id="liveOrderName" style="font-size:13px">Ali - Multan</b><br><small id="liveOrderText" style="color:#64748b;font-size:12px">Ne abhi TikTok Followers order kiya</small></div>
 <span onclick="document.getElementById('liveOrderPopup').classList.remove('show')" style="font-weight:bold;cursor:pointer;padding:5px">X</span>
 </div>
@@ -275,12 +269,12 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 </div></div>
 <div id="page-home" class="page active">
 <div class="homeHero">
-<div class="heroPicWrap" onclick="secretTap()"><img src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"></div>
+<div class="heroPicWrap" onclick="secretTap()"><img src="wallpaper.jpg" onerror="this.style.display='none'"></div>
 <h1><span class="char3d">👑</span> Muhammad Danish <span class="char3d">🔥</span></h1>
 <div style="display:flex;justify-content:center;gap:8px;margin-top:8px"><span class="charBounce">🔥</span><span class="charBounce">🎵</span><span class="charBounce">▶️</span><span class="charBounce">📸</span><span class="charBounce">🤖</span><span class="charBounce">🔥</span></div>
 </div>
 <div id="userBarTop" class="userBar" style="display:none">
-<img src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'">
+<img src="wallpaper.jpg" onerror="this.style.display='none'">
 <div style="text-align:left;flex:1"><b id="userBarName">User</b><br><small id="userBarEmail" style="color:#64748b">email@gmail.com</small><br><small style="color:#22c55e;font-weight:bold">● Online • Verified ✅</small></div>
 <button onclick="goPage('profile')" class="btn3d" style="background:#7e22ce;color:white;border:none;padding:9px 12px;border-radius:14px;font-weight:bold;font-size:12px;width:auto;margin:0">⚙️ Profile</button>
 <button onclick="doLogout()" class="btn3d" style="background:#ef4444;color:white;border:none;padding:9px 12px;border-radius:14px;font-weight:bold;font-size:12px;width:auto;margin:0;margin-left:5px">🚪 Logout</button>
@@ -289,33 +283,33 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <b>🔥 AAJ KE ORDERS: <span id="homeTodayOrders">0</span> • AAJ KI PAYMENT: <span id="homeTodayPay">0</span>/- 🔥</b><br>
 <small id="homeLastOrder" style="color:#fecaca">Abhi koi order nahi</small>
 </div>
-<button class="orderBtn ownerBtn btn3d" onclick="openOwnerLogin()"><img class="btnPic" src="wallpaper.jpg"> 👑 Owner Dashboard - Owner Option 🔐</button>
-<button class="orderBtn btn3d" onclick="goPage('wallpaperPage')"><img class="btnPic" src="wallpaper.jpg"> 🔥 16D Live Wallpaper Dekho - Download Karo</button>
+<button class="orderBtn ownerBtn btn3d" onclick="openOwnerLogin()">👑 Owner Dashboard - Owner Option 🔐</button>
+<button class="orderBtn btn3d" onclick="goPage('wallpaperPage')">🔥 16D Live Wallpaper Dekho - Download Karo</button>
 <div style="display:flex;gap:7px;margin:9px 0;width:100%">
-<a class="btn btn3d" style="margin:0;flex:1;padding:11px;font-size:13px" href="https://wa.me/923059424633"><img class="btnPic" src="wallpaper.jpg"> 💬 WhatsApp</a>
-<a class="btn btn3d" style="margin:0;flex:1;padding:11px;font-size:13px" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2"><img class="btnPic" src="wallpaper.jpg"> 👥 Join Group</a>
+<a class="btn btn3d" style="margin:0;flex:1;padding:11px;font-size:13px" href="https://wa.me/923059424633">💬 WhatsApp</a>
+<a class="btn btn3d" style="margin:0;flex:1;padding:11px;font-size:13px" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join Group</a>
 </div>
 <div class="homeHead">☰ Menu Dabao → Alag System Khulega 👆 🔥</div>
 <div class="catGrid">
-<button class="catBtn" onclick="goPage('tiktok')"><img src="wallpaper.jpg"><br>🎵<br>TikTok System</button>
-<button class="catBtn" onclick="goPage('youtube')"><img src="wallpaper.jpg"><br>▶️<br>YouTube System</button>
-<button class="catBtn" onclick="goPage(' insta')"><img src="wallpaper.jpg"><br>📸<br> 【entity-Instagram¦canonical_name=Instagram】 System</button>
-<button class="catBtn" onclick="goPage(' whatsapp')"><img src="wallpaper.jpg"><br>💚<br> WhatsApp System</button>
-<button class="catBtn" onclick="goPage('bot')"><img src="wallpaper.jpg"><br>🤖<br>MD BOT System</button>
-<button class="catBtn" onclick="goPage('promo')"><img src="wallpaper.jpg"><br>💸<br>Promo System</button>
+<button class="catBtn" onclick="goPage('tiktok')">🎵<br>TikTok System</button>
+<button class="catBtn" onclick="goPage('youtube')">▶️<br>YouTube System</button>
+<button class="catBtn" onclick="goPage(' insta')">📸<br> Instagram System</button>
+<button class="catBtn" onclick="goPage(' whatsapp')">💚<br> WhatsApp System</button>
+<button class="catBtn" onclick="goPage('bot')">🤖<br>MD BOT System</button>
+<button class="catBtn" onclick="goPage('promo')">💸<br>Promo System</button>
 </div>
-<div class="card fireBox" style="text-align:center"><h2>🔥 16D LIVE WALLPAPER 🔥</h2><img src="wallpaper.jpg" onerror="this.style.display='none'" style="width:100%;border-radius:14px;border:2px solid #facc15;margin-top:8px;box-shadow:0 10px 0 rgba(0,0,0,0.3)"><p style="color:#cbd5e1;font-size:13px;text-align:center">🐺 Blue Wolf + 👑 King Crown + 🌙 Moon<br>Muhammad Danish - 16D Live Wallpaper</p><button class="orderBtn btn3d" onclick="setLiveWallpaper()"><img class="btnPic" src="wallpaper.jpg"> 🔥 Live Wallpaper Lagao - Background Banao</button><button class="orderBtn btn3d" onclick="downloadWallpaper()"><img class="btnPic" src="wallpaper.jpg"> 📥 Wallpaper Download Karo - iPhone Me Lagao</button><button class="orderBtn btn3d" onclick="toggleFire()"><img class="btnPic" src="wallpaper.jpg"> 🔥 Aag ON / OFF Karo</button></div>
+<div class="card fireBox" style="text-align:center"><h2>🔥 16D LIVE WALLPAPER 🔥</h2><img src="wallpaper.jpg" onerror="this.style.display='none'" style="width:100%;border-radius:14px;border:2px solid #facc15;margin-top:8px;box-shadow:0 10px 0 rgba(0,0,0,0.3)"><p style="color:#cbd5e1;font-size:13px;text-align:center">🐺 Blue Wolf + 👑 King Crown + 🌙 Moon<br>Muhammad Danish - 16D Live Wallpaper</p><button class="orderBtn btn3d" onclick="setLiveWallpaper()">🔥 Live Wallpaper Lagao - Background Banao</button><button class="orderBtn btn3d" onclick="downloadWallpaper()">📥 Wallpaper Download Karo - iPhone Me Lagao</button><button class="orderBtn btn3d" onclick="toggleFire()">🔥 Aag ON / OFF Karo</button></div>
 </div>
 <div id="page-wallpaperPage" class="page">
 <div class="pageBanner">🔥 16D LIVE WALLPAPER - iPHONE 🔥</div>
-<div class="card" style="text-align:center"><h2>🐺 16D Wallpaper</h2><img src="wallpaper.jpg" style="width:100%;border-radius:14px;border:2px solid #facc15;margin-top:8px"><p style="color:#cbd5e1;font-size:13px;text-align:center">Muhammad Danish - J.D King<br>Blue Wolf • Crown • Moon • Blue Fire</p><button class="orderBtn btn3d" onclick="setLiveWallpaper()"><img class="btnPic" src="wallpaper.jpg"> 🔥 Website Ka Background Banao</button><button class="orderBtn btn3d" onclick="downloadWallpaper()"><img class="btnPic" src="wallpaper.jpg"> 📥 iPhone Ke Liye Download Karo</button><p style="color:#94a3b8;font-size:12px;text-align:center">iPhone Me: Photos → Share → Use as Wallpaper → Live Photo ON Karo!</p></div>
-<button class="btn btn3d" onclick="goPage('home')"><img class="btnPic" src="wallpaper.jpg"> 🏠 Home Wapas</button>
+<div class="card" style="text-align:center"><h2>🐺 16D Wallpaper</h2><img src="wallpaper.jpg" onerror="this.style.display='none'" style="width:100%;border-radius:14px;border:2px solid #facc15;margin-top:8px"><p style="color:#cbd5e1;font-size:13px;text-align:center">Muhammad Danish - J.D King<br>Blue Wolf • Crown • Moon • Blue Fire</p><button class="orderBtn btn3d" onclick="setLiveWallpaper()">🔥 Website Ka Background Banao</button><button class="orderBtn btn3d" onclick="downloadWallpaper()">📥 iPhone Ke Liye Download Karo</button><p style="color:#94a3b8;font-size:12px;text-align:center">iPhone Me: Photos → Share → Use as Wallpaper → Live Photo ON Karo!</p></div>
+<button class="btn btn3d" onclick="goPage('home')">🏠 Home Wapas</button>
 </div>
 <div id="page-profile" class="page">
 <div class="pageBanner">👤 MY PROFILE - PASSWORD CHANGE 🔐</div>
 <div class="card"><h2>👤 Meri Profile</h2>
 <div class="profileBox">
-<img src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'" style="width:70px;height:70px;border-radius:50%;border:3px solid #facc15;object-fit:cover">
+<img src="wallpaper.jpg" onerror="this.style.display='none'" style="width:70px;height:70px;border-radius:50%;border:3px solid #facc15;object-fit:cover">
 <p style="margin:8px 0 0"><b>Naam:</b> <span id="profileName">-</span></p>
 <p style="margin:4px 0"><b>Gmail:</b> <span id="profileEmail">-</span></p>
 <p style="margin:4px 0"><b>Phone:</b> <span id="profilePhone">-</span></p>
@@ -330,7 +324,7 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <input id="newPass" type="password" class="loginInput" placeholder="Naya Password - 6 Lafz">
 <label style="font-size:12px;font-weight:bold;color:#64748b">✨ Naya Password Dobara:</label>
 <input id="newPass2" type="password" class="loginInput" placeholder="Naya Password Dobara">
-<button class="orderBtn btn3d" onclick="changeMyPassword()"><img class="btnPic" src="wallpaper.jpg"> 🔐 Password Change Karo</button>
+<button class="orderBtn btn3d" onclick="changeMyPassword()">🔐 Password Change Karo</button>
 <p id="passChangeMsg" style="font-size:13px;font-weight:bold;display:none"></p>
 </div></div>
 <div class="card"><h2>👤 Naam / Number Change Karo</h2>
@@ -339,11 +333,11 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <input id="editName" class="loginInput" placeholder="Naya Naam">
 <label style="font-size:12px;font-weight:bold;color:#64748b">📱 Naya Number:</label>
 <input id="editPhone" class="loginInput" placeholder="Naya Number">
-<button class="orderBtn btn3d" onclick="updateMyProfile()"><img class="btnPic" src="wallpaper.jpg"> ✅ Profile Update Karo</button>
+<button class="orderBtn btn3d" onclick="updateMyProfile()">✅ Profile Update Karo</button>
 </div></div>
-<button class="orderBtn ownerBtn btn3d" onclick="openOwnerLogin()"><img class="btnPic" src="wallpaper.jpg"> 👑 Owner Hoon - Owner Dashboard Kholo</button>
-<button class="btn btn3d" onclick="doLogout()"><img class="btnPic" src="wallpaper.jpg"> 🚪 Logout Karo</button>
-<button class="btn btn3d" onclick="goPage('home')"><img class="btnPic" src="wallpaper.jpg"> 🏠 Home Wapas</button>
+<button class="orderBtn ownerBtn btn3d" onclick="openOwnerLogin()">👑 Owner Hoon - Owner Dashboard Kholo</button>
+<button class="btn btn3d" onclick="doLogout()">🚪 Logout Karo</button>
+<button class="btn btn3d" onclick="goPage('home')">🏠 Home Wapas</button>
 </div>
 <div id="page-owner" class="page">
 <div class="pageBanner">📊 OWNER DASHBOARD 👑 🔥</div>
@@ -366,14 +360,14 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <input id="ownerOldPass" type="password" class="loginInput" placeholder="Purana - danish123">
 <label style="font-size:12px;font-weight:bold;color:#64748b">✨ Naya Owner Password:</label>
 <input id="ownerNewPass" type="password" class="loginInput" placeholder="Naya Password">
-<button class="orderBtn btn3d" onclick="changeOwnerPassword()"><img class="btnPic" src="wallpaper.jpg"> 🔐 Owner Password Change Karo</button>
+<button class="orderBtn btn3d" onclick="changeOwnerPassword()">🔐 Owner Password Change Karo</button>
 <p id="ownerPassMsg" style="font-size:13px;font-weight:bold;display:none"></p>
 </div></div>
 <div class="card"><h2>📋 Sare Orders</h2><div id="dashAllOrders" style="color:#cbd5e1;font-size:13px;line-height:1.7">Koi order nahi.</div></div>
 <div class="card"><h2>💰 Sari Payment</h2><div id="dashAllPays" style="color:#cbd5e1;font-size:13px;line-height:1.7">Koi payment nahi.</div></div>
-<button class="btn btn3d" onclick="shareDailyReport()"><img class="btnPic" src="wallpaper.jpg"> 📱 Daily Report WhatsApp Par Bhejo</button>
-<button class="btn btn3d" onclick="ownerLogout()"><img class="btnPic" src="wallpaper.jpg"> 🚪 Owner Logout Karo</button>
-<button class="btn btn3d" onclick="goPage('home')"><img class="btnPic" src="wallpaper.jpg"> 🏠 Home Wapas</button>
+<button class="btn btn3d" onclick="shareDailyReport()">📱 Daily Report WhatsApp Par Bhejo</button>
+<button class="btn btn3d" onclick="ownerLogout()">🚪 Owner Logout Karo</button>
+<button class="btn btn3d" onclick="goPage('home')">🏠 Home Wapas</button>
 </div>
 <div id="page-trending" class="page">
 <div class="pageBanner">🌈 TRENDING SYSTEM 🔥</div>
@@ -384,84 +378,84 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <button onclick="filterTrend('bot',this)">🤖 BOT</button>
 </div>
 <div id="trendList">
-<div class="trendCard" data-cat="tiktok"><span class="trendRank">🏆 #1 🔥</span><h3 style="margin:0;font-size:16px"><span class="char3d">🎵</span> TikTok Followers - 1K 🔥</h3><div class="trendBar"><div class="trendFill" style="width:98%"></div></div><p><b style="font-size:17px">Rs. 800 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Followers 1K - Rs. 800','1K',800)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now 🔥</button><img class="cardPic" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"></div>
-<div class="trendCard" data-cat="bot"><span class="trendRank">🥈 #2</span><h3 style="margin:0;font-size:16px"><span class="char3d">🤖</span> MD BOT Premium 🔥</h3><div class="trendBar"><div class="trendFill" style="width:92%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('MD BOT Premium - Rs. 1000','Lifetime',1000)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button><img class="cardPic" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"></div>
-<div class="trendCard" data-cat="promo"><span class="trendRank">🥉 #3</span><h3 style="margin:0;font-size:16px"><span class="char3d">🚀</span> Premium Promo 🔥</h3><div class="trendBar"><div class="trendFill" style="width:88%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('Premium Promo - Rs. 1000','Premium',1000)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button><img class="cardPic" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"></div>
-<div class="trendCard" data-cat="youtube"><span class="trendRank">#4</span><h3 style="margin:0;font-size:16px"><span class="char3d">▶️</span> YouTube Subs - 1K 🔥</h3><div class="trendBar"><div class="trendFill" style="width:82%"></div></div><p><b style="font-size:17px">Rs. 1500 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500','1K',1500)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button><img class="cardPic" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"></div>
-<div class="trendCard" data-cat="tiktok"><span class="trendRank">#5</span><h3 style="margin:0;font-size:16px"><span class="char3d">❤️</span> TikTok Likes - 1K</h3><div class="trendBar"><div class="trendFill" style="width:78%"></div></div><p><b style="font-size:17px">Rs. 400 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Likes 1K - Rs. 400','1K',400)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button><img class="cardPic" src="wallpaper.jpg" onerror="this.src='file_00000000b3c08211a1e7c2920a63deae.png'"></div>
+<div class="trendCard" data-cat="tiktok"><span class="trendRank">🏆 #1 🔥</span><h3 style="margin:0;font-size:16px"><span class="char3d">🎵</span> TikTok Followers - 1K 🔥</h3><div class="trendBar"><div class="trendFill" style="width:98%"></div></div><p><b style="font-size:17px">Rs. 800 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Followers 1K - Rs. 800','1K',800)">🛒 Order Now 🔥</button></div>
+<div class="trendCard" data-cat="bot"><span class="trendRank">🥈 #2</span><h3 style="margin:0;font-size:16px"><span class="char3d">🤖</span> MD BOT Premium 🔥</h3><div class="trendBar"><div class="trendFill" style="width:92%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('MD BOT Premium - Rs. 1000','Lifetime',1000)">🛒 Order Now</button></div>
+<div class="trendCard" data-cat="promo"><span class="trendRank">🥉 #3</span><h3 style="margin:0;font-size:16px"><span class="char3d">🚀</span> Premium Promo 🔥</h3><div class="trendBar"><div class="trendFill" style="width:88%"></div></div><p><b style="font-size:17px">Rs. 1000 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('Premium Promo - Rs. 1000','Premium',1000)">🛒 Order Now</button></div>
+<div class="trendCard" data-cat="youtube"><span class="trendRank">#4</span><h3 style="margin:0;font-size:16px"><span class="char3d">▶️</span> YouTube Subs - 1K 🔥</h3><div class="trendBar"><div class="trendFill" style="width:82%"></div></div><p><b style="font-size:17px">Rs. 1500 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500','1K',1500)">🛒 Order Now</button></div>
+<div class="trendCard" data-cat="tiktok"><span class="trendRank">#5</span><h3 style="margin:0;font-size:16px"><span class="char3d">❤️</span> TikTok Likes - 1K</h3><div class="trendBar"><div class="trendFill" style="width:78%"></div></div><p><b style="font-size:17px">Rs. 400 /-</b></p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Likes 1K - Rs. 400','1K',400)">🛒 Order Now</button></div>
 </div>
 </div>
 <div id="page-youtube" class="page">
 <div class="pageBanner"><span class="charBounce">▶️</span> YOUTUBE SYSTEM 🔥 <span class="charBounce">▶️</span></div>
 <div class="card"><h2>▶️ YouTube System</h2>
-<div class="sysBox"><label>👇 Service:</label><select id="ytSelect" class="sysSelect" onchange="updateYT()"><option value="YouTube Subscribers 1K - Rs. 1500|1K|1500">▶️ Subscribers 1K - 1500/-</option><option value="YouTube Views 1K - Rs. 500|1K|500">👁️ Views 1K - 500/-</option><option value="YouTube Watch Time 4000 Hours - Rs. 5000|4000 Hours|5000">⏰ Watch Time - 5000/-</option><option value="YouTube Likes 1K - Rs. 400|1K|400">👍 Likes 1K - 400/-</option></select><p id="ytInfo" style="font-size:13px;color:#16a34a;font-weight:bold;margin:5px 0">Selected: Subscribers 1K - 1500/-</p><label>🔗 YouTube Link:</label><input id="ytLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="https://youtube.com/@tumhara-channel"><button class="orderBtn btn3d" onclick="orderFromSystem('youtube')"><img class="btnPic" src="wallpaper.jpg"> 🛒 YouTube Order Lagao 🔥</button><a class="proofBtn btn3d" onclick="shareScreenshot('YouTube')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot Share Karo</a></div>
-<div class="srv srvHot"><span class="hotTag">⚡ VIRAL 🔥</span><p class="srvTitle"><span class="char3d">▶️</span> YouTube Subscribers</p><p class="srvPrice">1K - Rs. 1500 /-</p><button class="orderBtn btn3d" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500','1K',1500)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
-<div class="srv"><p class="srvTitle"><span class="char3d">👁️</span> YouTube Views</p><p class="srvPrice">1K - Rs. 500 /-</p><button class="orderBtn btn3d" onclick="makeOrder('YouTube Views 1K - Rs. 500','1K',500)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
+<div class="sysBox"><label>👇 Service:</label><select id="ytSelect" class="sysSelect" onchange="updateYT()"><option value="YouTube Subscribers 1K - Rs. 1500|1K|1500">▶️ Subscribers 1K - 1500/-</option><option value="YouTube Views 1K - Rs. 500|1K|500">👁️ Views 1K - 500/-</option><option value="YouTube Watch Time 4000 Hours - Rs. 5000|4000 Hours|5000">⏰ Watch Time - 5000/-</option><option value="YouTube Likes 1K - Rs. 400|1K|400">👍 Likes 1K - 400/-</option></select><p id="ytInfo" style="font-size:13px;color:#16a34a;font-weight:bold;margin:5px 0">Selected: Subscribers 1K - 1500/-</p><label>🔗 YouTube Link:</label><input id="ytLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="https://youtube.com/@tumhara-channel"><button class="orderBtn btn3d" onclick="orderFromSystem('youtube')">🛒 YouTube Order Lagao 🔥</button><a class="proofBtn btn3d" onclick="shareScreenshot('YouTube')">📸 Screenshot Share Karo</a></div>
+<div class="srv srvHot"><span class="hotTag">⚡ VIRAL 🔥</span><p class="srvTitle"><span class="char3d">▶️</span> YouTube Subscribers</p><p class="srvPrice">1K - Rs. 1500 /-</p><button class="orderBtn btn3d" onclick="makeOrder('YouTube Subscribers 1K - Rs. 1500','1K',1500)">🛒 Order Now</button></div>
+<div class="srv"><p class="srvTitle"><span class="char3d">👁️</span> YouTube Views</p><p class="srvPrice">1K - Rs. 500 /-</p><button class="orderBtn btn3d" onclick="makeOrder('YouTube Views 1K - Rs. 500','1K',500)">🛒 Order Now</button></div>
 </div>
-<button class="btn btn3d" onclick="goPage('payment')"><img class="btnPic" src="wallpaper.jpg"> 💳 Payment System</button>
-<button class="btn btn3d" onclick="goPage('screenshot')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot System</button>
+<button class="btn btn3d" onclick="goPage('payment')">💳 Payment System</button>
+<button class="btn btn3d" onclick="goPage('screenshot')">📸 Screenshot System</button>
 </div>
 <div id="page-tiktok" class="page">
 <div class="pageBanner"><span class="charBounce">🎵</span> TIKTOK SYSTEM 🔥 <span class="charBounce">🎵</span></div>
 <div class="card"><h2>🎵 TikTok System</h2>
-<div class="sysBox"><label>👇 Service:</label><select id="ttSelect" class="sysSelect" onchange="updateTT()"><option value="TikTok Followers 1K - Rs. 800|1K|800">🎵 Followers 1K - 800/-</option><option value="TikTok Likes 1K - Rs. 400|1K|400">❤️ Likes 1K - 400/-</option><option value="TikTok Views 10K - Rs. 300|10K|300">👁️ Views 10K - 300/-</option><option value="TikTok Comments 100 - Rs. 350|100|350">💬 Comments 100 - 350/-</option></select><p id="ttInfo" style="font-size:13px;color:#16a34a;font-weight:bold;margin:5px 0">Selected: Followers 1K - 800/-</p><label>🔗 TikTok Username:</label><input id="ttLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="@tumhara-tiktok"><button class="orderBtn btn3d" onclick="orderFromSystem('tiktok')"><img class="btnPic" src="wallpaper.jpg"> 🛒 TikTok Order Lagao 🔥</button><a class="proofBtn btn3d" onclick="shareScreenshot('TikTok')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot Share Karo</a></div>
-<div class="srv srvHot"><span class="hotTag">🔥 TRENDING</span><p class="srvTitle"><span class="char3d">🎵</span> TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Followers 1K - Rs. 800','1K',800)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now 🔥</button></div>
-<div class="srv"><p class="srvTitle"><span class="char3d">❤️</span> TikTok Likes</p><p class="srvPrice">1K - Rs. 400 /-</p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Likes 1K - Rs. 400','1K',400)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
-<div class="srv"><p class="srvTitle"><span class="char3d">👁️</span> TikTok Views</p><p class="srvPrice">10K - Rs. 300 /-</p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Views 10K - Rs. 300','10K',300)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
+<div class="sysBox"><label>👇 Service:</label><select id="ttSelect" class="sysSelect" onchange="updateTT()"><option value="TikTok Followers 1K - Rs. 800|1K|800">🎵 Followers 1K - 800/-</option><option value="TikTok Likes 1K - Rs. 400|1K|400">❤️ Likes 1K - 400/-</option><option value="TikTok Views 10K - Rs. 300|10K|300">👁️ Views 10K - 300/-</option><option value="TikTok Comments 100 - Rs. 350|100|350">💬 Comments 100 - 350/-</option></select><p id="ttInfo" style="font-size:13px;color:#16a34a;font-weight:bold;margin:5px 0">Selected: Followers 1K - 800/-</p><label>🔗 TikTok Username:</label><input id="ttLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="@tumhara-tiktok"><button class="orderBtn btn3d" onclick="orderFromSystem('tiktok')">🛒 TikTok Order Lagao 🔥</button><a class="proofBtn btn3d" onclick="shareScreenshot('TikTok')">📸 Screenshot Share Karo</a></div>
+<div class="srv srvHot"><span class="hotTag">🔥 TRENDING</span><p class="srvTitle"><span class="char3d">🎵</span> TikTok Followers</p><p class="srvPrice">1K - Rs. 800 /-</p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Followers 1K - Rs. 800','1K',800)">🛒 Order Now 🔥</button></div>
+<div class="srv"><p class="srvTitle"><span class="char3d">❤️</span> TikTok Likes</p><p class="srvPrice">1K - Rs. 400 /-</p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Likes 1K - Rs. 400','1K',400)">🛒 Order Now</button></div>
+<div class="srv"><p class="srvTitle"><span class="char3d">👁️</span> TikTok Views</p><p class="srvPrice">10K - Rs. 300 /-</p><button class="orderBtn btn3d" onclick="makeOrder('TikTok Views 10K - Rs. 300','10K',300)">🛒 Order Now</button></div>
 </div>
-<button class="btn btn3d" onclick="goPage('payment')"><img class="btnPic" src="wallpaper.jpg"> 💳 Payment System</button>
-<button class="btn btn3d" onclick="goPage('screenshot')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot System</button>
+<button class="btn btn3d" onclick="goPage('payment')">💳 Payment System</button>
+<button class="btn btn3d" onclick="goPage('screenshot')">📸 Screenshot System</button>
 </div>
 <div id="page- insta" class="page">
 <div class="pageBanner"><span class="charBounce">📸</span> INSTAGRAM SYSTEM 🔥 <span class="charBounce">📸</span></div>
 <div class="card"><h2>📸 Instagram System</h2>
-<div class="sysBox"><label>👇 Service:</label><select id="igSelect" class="sysSelect"><option value=" Instagram Followers 1K - Rs. 700|1K|700">📸 Followers 1K - 700/-</option><option value=" Instagram Likes 1K - Rs. 350|1K|350">❤️ Likes 1K - 350/-</option></select><label>🔗 Insta Username:</label><input id="igLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="@tumhara- insta"><button class="orderBtn btn3d" onclick="orderFromSystem(' insta')"><img class="btnPic" src="wallpaper.jpg"> 🛒 Instagram Order Lagao</button></div>
-<div class="srv"><p class="srvTitle"><span class="char3d">📸</span> Instagram Followers</p><p class="srvPrice">1K - Rs. 700 /-</p><button class="orderBtn btn3d" onclick="makeOrder(' Instagram Followers 1K - Rs. 700','1K',700)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
+<div class="sysBox"><label>👇 Service:</label><select id="igSelect" class="sysSelect"><option value=" Instagram Followers 1K - Rs. 700|1K|700">📸 Followers 1K - 700/-</option><option value=" Instagram Likes 1K - Rs. 350|1K|350">❤️ Likes 1K - 350/-</option></select><label>🔗 Insta Username:</label><input id="igLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="@tumhara- insta"><button class="orderBtn btn3d" onclick="orderFromSystem(' insta')">🛒 Instagram Order Lagao</button></div>
+<div class="srv"><p class="srvTitle"><span class="char3d">📸</span> Instagram Followers</p><p class="srvPrice">1K - Rs. 700 /-</p><button class="orderBtn btn3d" onclick="makeOrder(' Instagram Followers 1K - Rs. 700','1K',700)">🛒 Order Now</button></div>
 </div>
-<button class="btn btn3d" onclick="goPage('screenshot')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot System</button>
+<button class="btn btn3d" onclick="goPage('screenshot')">📸 Screenshot System</button>
 </div>
 <div id="page- whatsapp" class="page">
 <div class="pageBanner"><span class="charBounce">💚</span> WHATSAPP SYSTEM 🔥 <span class="charBounce">💚</span></div>
 <div class="card"><h2>💚 WhatsApp System</h2>
-<div class="sysBox"><label>👇 Service:</label><select id="waSelect" class="sysSelect"><option value=" WhatsApp Members 500 - Rs. 600|500|600">💚 Members 500 - 600/-</option><option value="WhatsApp Channel 1K - Rs. 800|1K|800">📢 Channel 1K - 800/-</option></select><label>🔗 Group Link:</label><input id="waLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="https://chat.whatsapp.com/..."><button class="orderBtn btn3d" onclick="orderFromSystem(' whatsapp')"><img class="btnPic" src="wallpaper.jpg"> 🛒 WhatsApp Order Lagao</button></div>
-<div class="srv"><p class="srvTitle"><span class="char3d">💚</span> WhatsApp Members</p><p class="srvPrice">500 - Rs. 600 /-</p><button class="orderBtn btn3d" onclick="makeOrder(' WhatsApp Members 500 - Rs. 600','500',600)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
+<div class="sysBox"><label>👇 Service:</label><select id="waSelect" class="sysSelect"><option value=" WhatsApp Members 500 - Rs. 600|500|600">💚 Members 500 - 600/-</option><option value="WhatsApp Channel 1K - Rs. 800|1K|800">📢 Channel 1K - 800/-</option></select><label>🔗 Group Link:</label><input id="waLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="https://chat.whatsapp.com/..."><button class="orderBtn btn3d" onclick="orderFromSystem(' whatsapp')">🛒 WhatsApp Order Lagao</button></div>
+<div class="srv"><p class="srvTitle"><span class="char3d">💚</span> WhatsApp Members</p><p class="srvPrice">500 - Rs. 600 /-</p><button class="orderBtn btn3d" onclick="makeOrder(' WhatsApp Members 500 - Rs. 600','500',600)">🛒 Order Now</button></div>
 </div>
-<button class="btn btn3d" onclick="goPage('screenshot')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot System</button>
+<button class="btn btn3d" onclick="goPage('screenshot')">📸 Screenshot System</button>
 </div>
 <div id="page-bot" class="page">
 <div class="pageBanner"><span class="charBounce">🤖</span> MD BOT SYSTEM 🔥 <span class="charBounce">🤖</span></div>
 <div class="card"><h2><span class="char3d">🤖</span> MD BOT System</h2>
-<div class="sysBox"><label>👇 Package:</label><select id="botSelect" class="sysSelect"><option value="MD BOT Premium - Rs. 1000|Lifetime|1000">🤖 BOT Premium Lifetime - 1000/-</option></select><label>📱 WhatsApp Number:</label><input id="botLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="0300-1234567"><button class="orderBtn btn3d" onclick="orderFromSystem('bot')"><img class="btnPic" src="wallpaper.jpg"> 🛒 BOT Order Lagao</button></div>
-<div class="srv"><p class="srvTitle"><span class="char3d">🤖</span> MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><button class="orderBtn btn3d" onclick="makeOrder('MD BOT Premium - Rs. 1000','Lifetime',1000)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
+<div class="sysBox"><label>👇 Package:</label><select id="botSelect" class="sysSelect"><option value="MD BOT Premium - Rs. 1000|Lifetime|1000">🤖 BOT Premium Lifetime - 1000/-</option></select><label>📱 WhatsApp Number:</label><input id="botLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="0300-1234567"><button class="orderBtn btn3d" onclick="orderFromSystem('bot')">🛒 BOT Order Lagao</button></div>
+<div class="srv"><p class="srvTitle"><span class="char3d">🤖</span> MD BOT Premium</p><p class="srvPrice">Lifetime - Rs. 1000 /-</p><button class="orderBtn btn3d" onclick="makeOrder('MD BOT Premium - Rs. 1000','Lifetime',1000)">🛒 Order Now</button></div>
 </div>
-<button class="btn btn3d" onclick="goPage('screenshot')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot System</button>
+<button class="btn btn3d" onclick="goPage('screenshot')">📸 Screenshot System</button>
 </div>
 <div id="page-promo" class="page">
 <div class="pageBanner"><span class="charBounce">💸</span> PROMO SYSTEM 🔥 <span class="charBounce">💸</span></div>
 <div class="promoBox">
-<div class="sysBox"><label>👇 Promo:</label><select id="promoSelect" class="sysSelect"><option value="Basic Promo - Rs. 500|Basic|500">⭐ Basic Promo - 500/-</option><option value="Premium Promo - Rs. 1000|Premium|1000">🚀 Premium Promo - 1000/-</option><option value="VIP Promo - Rs. 2000|VIP|2000">👑 VIP Promo - 2000/-</option></select><label>🔗 Account Link:</label><input id="promoLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="Apna Link"><button class="orderBtn btn3d" onclick="orderFromSystem('promo')"><img class="btnPic" src="wallpaper.jpg"> 🛒 Promo Order Lagao</button></div>
-<div class="pkg"><p style="font-weight:bold;margin:0;font-size:13px"><span class="char3d">⭐</span> Basic Promo - Rs. 500 /-</p><button class="orderBtn btn3d" onclick="makeOrder('Basic Promo - Rs. 500','Basic',500)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
-<div class="pkg" style="background:#fef08a;border:2px solid #ef4444"><p style="font-weight:bold;margin:0;font-size:13px"><span class="char3d">🚀</span> Premium Promo - Rs. 1000 /- 🔥</p><button class="orderBtn btn3d" onclick="makeOrder('Premium Promo - Rs. 1000','Premium',1000)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
-<div class="pkg"><p style="font-weight:bold;margin:0;font-size:13px"><span class="char3d">👑</span> VIP Promo - Rs. 2000 /-</p><button class="orderBtn btn3d" onclick="makeOrder('VIP Promo - Rs. 2000','VIP',2000)"><img class="btnPic" src="wallpaper.jpg"> 🛒 Order Now</button></div>
+<div class="sysBox"><label>👇 Promo:</label><select id="promoSelect" class="sysSelect"><option value="Basic Promo - Rs. 500|Basic|500">⭐ Basic Promo - 500/-</option><option value="Premium Promo - Rs. 1000|Premium|1000">🚀 Premium Promo - 1000/-</option><option value="VIP Promo - Rs. 2000|VIP|2000">👑 VIP Promo - 2000/-</option></select><label>🔗 Account Link:</label><input id="promoLink" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="Apna Link"><button class="orderBtn btn3d" onclick="orderFromSystem('promo')">🛒 Promo Order Lagao</button></div>
+<div class="pkg"><p style="font-weight:bold;margin:0;font-size:13px"><span class="char3d">⭐</span> Basic Promo - Rs. 500 /-</p><button class="orderBtn btn3d" onclick="makeOrder('Basic Promo - Rs. 500','Basic',500)">🛒 Order Now</button></div>
+<div class="pkg" style="background:#fef08a;border:2px solid #ef4444"><p style="font-weight:bold;margin:0;font-size:13px"><span class="char3d">🚀</span> Premium Promo - Rs. 1000 /- 🔥</p><button class="orderBtn btn3d" onclick="makeOrder('Premium Promo - Rs. 1000','Premium',1000)">🛒 Order Now</button></div>
+<div class="pkg"><p style="font-weight:bold;margin:0;font-size:13px"><span class="char3d">👑</span> VIP Promo - Rs. 2000 /-</p><button class="orderBtn btn3d" onclick="makeOrder('VIP Promo - Rs. 2000','VIP',2000)">🛒 Order Now</button></div>
 </div>
-<button class="btn btn3d" onclick="goPage('screenshot')"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot System</button>
+<button class="btn btn3d" onclick="goPage('screenshot')">📸 Screenshot System</button>
 </div>
 <div id="page-screenshot" class="page">
 <div class="pageBanner"><span class="charBounce">📸</span> SCREENSHOT SYSTEM 🔥 <span class="charBounce">📸</span></div>
 <div class="card"><h2>📸 Screenshot Share System</h2>
 <div class="sysBox"><p style="font-size:13px;line-height:1.7;margin:0"><b>Step 1:</b> Payment Karo<br><b>Step 2:</b> Screenshot Lo<br><b>Step 3:</b> Button Dabao → WhatsApp Khulega<br><b>Step 4:</b> Screenshot Bhej Do - Done! ✅</p><p style="font-size:13px;color:#16a34a;font-weight:bold">Last Order: <span id="ssLastOrder">Abhi koi order nahi</span></p>
 <label>📝 Order ID:</label><input id="ssOrderId" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="MD-84721">
-<label style="display:block;margin-top:10px">💳 Payment Method:</label><select id="ssPay" class="sysSelect"><option>🟣 JazzCash - 0303-6657028</option><option>🟢 Easypaisa - 0324-1843126</option><option>🏦 Bank Transfer</option></select>
+<label style="display:block;margin-top:10px">💳 Payment Method:</label><select id="ssPay" class="sysSelect"><option>🟣 【entity-JazzCash¦canonical_name=JazzCash】 - 0303-6657028</option><option>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】 - 0324-1843126</option><option>🏦 Bank Transfer</option></select>
 <label>💰 Kitni Payment Bheji?</label><input id="ssAmount" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="Jaise: 800">
-<button class="orderBtn btn3d" onclick="shareScreenshotFull()"><img class="btnPic" src="wallpaper.jpg"> 📸 WhatsApp Par Screenshot Bhejo + Payment Add Karo</button>
-<button class="orderBtn btn3d" onclick="addPaymentManually()"><img class="btnPic" src="wallpaper.jpg"> 💰 Sirf Payment Add Karo</button>
+<button class="orderBtn btn3d" onclick="shareScreenshotFull()">📸 WhatsApp Par Screenshot Bhejo + Payment Add Karo</button>
+<button class="orderBtn btn3d" onclick="addPaymentManually()">💰 Sirf Payment Add Karo</button>
 </div></div>
 </div>
 <div id="page-command" class="page">
 <div class="pageBanner"><span class="char3d">⌨️</span> COMMAND SYSTEM 🔥</div>
 <div class="cmdBox">
 <input id="cmdInput" class="cmdInput" placeholder="Likho: help / price / payment / bot / promo / orders / daily / logout / owner / wallpaper" onkeypress="if(event.key==='Enter') runCmd()">
-<button class="cmdBtn btn3d" onclick="runCmd()"><img class="btnPic" src="wallpaper.jpg"> ▶️ Run Command</button>
+<button class="cmdBtn btn3d" onclick="runCmd()">▶️ Run Command</button>
 <div id="cmdOut" class="cmdOut">👋 Command likho: <b>help</b> - owner likho to Owner Login khulega! wallpaper likho to Wallpaper khulega!</div>
 </div>
 </div>
@@ -473,8 +467,8 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <label style="color:black;font-weight:bold;font-size:13px">👇 Method Select Karo:</label>
 <select id="paySelect" onchange="showPayNumber()" class="paySelect">
 <option value="">-- Select Karo --</option>
-<option value="jazz">🟣 JazzCash</option>
-<option value=" easypaisa">🟢 Easypaisa</option>
+<option value="jazz">🟣 【entity-JazzCash¦canonical_name=JazzCash】</option>
+<option value=" 【entity-easypaisa¦canonical_name=Easypaisa】">🟢 【entity-Easypaisa¦canonical_name=Easypaisa】</option>
 <option value="bank">🏦 Bank Transfer</option>
 </select>
 <div id="payNumberBox" style="display:none;margin-top:11px;background:#0f172a;border:2px dashed #facc15;border-radius:11px;padding:11px;text-align:center">
@@ -490,8 +484,8 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <label style="color:black;font-weight:bold;font-size:13px;display:block;margin-top:10px">📝 Order ID:</label>
 <input id="payOrderId" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="MD-84721">
 </div>
-<a class="orderBtn btn3d" onclick="confirmPayment()"><img class="btnPic" src="wallpaper.jpg"> ✅ Maine Payment Bhej Di</a>
-<a class="orderBtn btn3d" onclick="shareScreenshotFull()"><img class="btnPic" src="wallpaper.jpg"> 📸 Screenshot Bhejo</a>
+<a class="orderBtn btn3d" onclick="confirmPayment()">✅ Maine Payment Bhej Di</a>
+<a class="orderBtn btn3d" onclick="shareScreenshotFull()">📸 Screenshot Bhejo</a>
 </div>
 </div>
 <div id="page-order" class="page">
@@ -503,12 +497,12 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div class="card">
 <h2>🔍 Order Track Karo</h2>
 <input id="orderNum" class="cmdInput" placeholder="Order Number - MD-84721">
-<button class="cmdBtn btn3d" onclick="trackOrder()"><img class="btnPic" src="wallpaper.jpg"> 🔍 Track Karo</button>
+<button class="cmdBtn btn3d" onclick="trackOrder()">🔍 Track Karo</button>
 <div id="orderOut" class="cmdOut">Order Number likho aur Track dabao!</div>
 </div>
 <div class="card"><h2>📋 SARE ORDERS</h2><div id="myOrdersList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Abhi koi order nahi.</div></div>
 <div class="card"><h2>💰 SARI PAYMENT</h2><div id="myPaysList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Abhi koi payment nahi.</div></div>
-<button class="btn btn3d" onclick="goPage('home')"><img class="btnPic" src="wallpaper.jpg"> 🏠 Home Wapas</button>
+<button class="btn btn3d" onclick="goPage('home')">🏠 Home Wapas</button>
 </div>
 <div id="aiBtn" onclick="toggleAI()"><span class="char3d">🤖</span></div>
 <div id="aiBox">
@@ -581,9 +575,9 @@ function showLiveOrderNow(){ var arr=getOrders(); if(arr.length>0 && liveIndex%2
 setInterval(showLiveOrderNow,18000); setTimeout(showLiveOrderNow,4000);
 function showPayNumber(){ var val=document.getElementById('paySelect').value; var box=document.getElementById('payNumberBox'); var hint=document.getElementById('payHint'); var mName=document.getElementById('payMethodName'); var mNum=document.getElementById('payNumberText'); var mHolder=document.getElementById('payNameText'); document.getElementById('copyMsg').style.display='none'; if(val===""){ box.style.display='none'; hint.style.display='block'; return; } box.style.display='block'; hint.style.display='none'; if(val==="jazz"){ mName.innerText="🟣 JazzCash Number"; mNum.innerText="0303-6657028"; mHolder.innerText="👤 Name: Muhammad Danish"; } else if(val===" easypaisa"){ mName.innerText="🟢 Easypaisa Number"; mNum.innerText="0324-1843126"; mHolder.innerText="👤 Name: Muhammad Danish"; } else if(val==="bank"){ mName.innerText="🏦 Bank Account"; mNum.innerText="0303-6657028"; mHolder.innerText="👤 Name: Muhammad Danish - Bank: Meezan Bank"; } }
 function copyPayNumber(){ var num=document.getElementById('payNumberText').innerText; if(navigator.clipboard) navigator.clipboard.writeText(num); document.getElementById('copyMsg').style.display='block'; }
-var live=1247;
+var live=1248;
 setInterval(function(){ live+=Math.floor(Math.random()*5)-2; document.getElementById('liveCount').innerText=live.toLocaleString(); },2500);
-function runCmd(){ var inp=document.getElementById('cmdInput'); var c=inp.value.toLowerCase().trim(); var out=document.getElementById('cmdOut'); if(!c){ out.innerHTML='⚠️ Pehle command likho'; return; } if(c==='help'){ out.innerHTML='📋 <b>COMMANDS:</b><br>• trending • price • payment • bot • promo • tiktok • youtube • orders • daily • owner • logout • wallpaper'; } else if(c==='owner'){ out.innerHTML='👑 Owner Login khol raha hoon...'; openOwnerLogin(); } else if(c==='wallpaper'){ out.innerHTML='🔥 Wallpaper khol raha hoon...'; goPage('wallpaperPage'); } else if(c==='logout'){ out.innerHTML='🚪 Logout kar raha hoon...'; doLogout(); } else if(c==='daily' || c.indexOf('daily')!==-1){ var orders=getOrders(); var pays=getPays(); var tk=todayKey(); var to=orders.filter(function(o){return o.dateKey===tk}); var tp=pays.filter(function(p){return p.dateKey===tk}); var tot=0; for(var i=0;i<tp.length;i++){ tot+=parseInt(tp[i].amount||0); } out.innerHTML='📊 <b>DAILY:</b><br>📦 Aaj Orders: '+to.length+'<br>💰 Aaj Payment: '+tot+'/-<br>'+to.map(function(o){return o.name+" - "+o.item}).join("<br>"); } else if(c.indexOf('order')!==-1){ var arr=getOrders(); out.innerHTML='🛒 <b>TOTAL: '+arr.length+'</b><br>'+(arr.length?arr.slice(0,3).map(function(o){return o.name+" - "+o.id}).join("<br>"):"Koi order nahi"); } else if(c.indexOf('payment')!==-1||c.indexOf('jazz')!==-1){ out.innerHTML='💳 <b>PAYMENT:</b><br>🟣 JazzCash: 0303-6657028<br>🟢 Easypaisa: 0324-1843126'; } else if(c.indexOf('tiktok')!==-1){ out.innerHTML='🎵 TikTok khol raha hoon...'; goPage('tiktok'); } else if(c.indexOf('youtube')!==-1){ out.innerHTML='▶️ YouTube khol raha hoon...'; goPage('youtube'); } else if(c.indexOf('bot')!==-1){ out.innerHTML='🤖 <b>MD BOT</b> Premium = 1000'; } else if(c.indexOf('promo')!==-1){ out.innerHTML='💸 <b>PROMO:</b> Basic 500, Premium 1000, VIP 2000'; } else{ out.innerHTML='❌ Nahi mili. Likho: <b>help</b>'; } inp.value=''; }
+function runCmd(){ var inp=document.getElementById('cmdInput'); var c=inp.value.toLowerCase().trim(); var out=document.getElementById('cmdOut'); if(!c){ out.innerHTML='⚠️ Pehle command likho'; return; } if(c==='help'){ out.innerHTML='📋 <b>COMMANDS:</b><br>• trending • price • payment • bot • promo • tiktok • youtube • orders • daily • owner • logout • wallpaper'; } else if(c==='owner'){ out.innerHTML='👑 Owner Login khol raha hoon...'; openOwnerLogin(); } else if(c==='wallpaper'){ out.innerHTML='🔥 Wallpaper khol raha hoon...'; goPage('wallpaperPage'); } else if(c==='logout'){ out.innerHTML='🚪 Logout kar raha hoon...'; doLogout(); } else if(c==='daily' || c.indexOf('daily')!==-1){ var orders=getOrders(); var pays=getPays(); var tk=todayKey(); var to=orders.filter(function(o){return o.dateKey===tk}); var tp=pays.filter(function(p){return p.dateKey===tk}); var tot=0; for(var i=0;i<tp.length;i++){ tot+=parseInt(tp[i].amount||0); } out.innerHTML='📊 <b>DAILY:</b><br>📦 Aaj Orders: '+to.length+'<br>💰 Aaj Payment: '+tot+'/-<br>'+to.map(function(o){return o.name+" - "+o.item}).join("<br>"); } else if(c.indexOf('order')!==-1){ var arr=getOrders(); out.innerHTML='🛒 <b>TOTAL: '+arr.length+'</b><br>'+(arr.length?arr.slice(0,3).map(function(o){return o.name+" - "+o.id}).join("<br>"):"Koi order nahi"); } else if(c.indexOf('payment')!==-1||c.indexOf('jazz')!==-1){ out.innerHTML='💳 <b>PAYMENT:</b><br>🟣 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】: 0324-1843126'; } else if(c.indexOf('tiktok')!==-1){ out.innerHTML='🎵 TikTok khol raha hoon...'; goPage('tiktok'); } else if(c.indexOf('youtube')!==-1){ out.innerHTML='▶️ YouTube khol raha hoon...'; goPage('youtube'); } else if(c.indexOf('bot')!==-1){ out.innerHTML='🤖 <b>MD BOT</b> Premium = 1000'; } else if(c.indexOf('promo')!==-1){ out.innerHTML='💸 <b>PROMO:</b> Basic 500, Premium 1000, VIP 2000'; } else{ out.innerHTML='❌ Nahi mili. Likho: <b>help</b>'; } inp.value=''; }
 function trackOrder(){ var n=document.getElementById('orderNum').value.trim(); var o=document.getElementById('orderOut'); if(!n){ o.innerHTML='⚠️ Pehle Order Number likho'; return; } var arr=getOrders(); var found=null; for(var i=0;i<arr.length;i++){ if(arr[i].id===n){ found=arr[i]; break; } } if(found){ o.innerHTML='✅ Order <b>'+found.id+'</b> Mil Gaya!<br>👤 Naam: '+found.name+'<br>📦 Item: '+found.item+'<br>💰 Price: '+found.price+'/-<br>⏳ '+(found.paid?"✅ Paid":"⏳ Payment Baaki"); } else{ o.innerHTML='🔍 Order <b>'+n+'</b> Save Nahi Hai.'; } }
 var voiceOn=false, myVoice=null;
 function loadVoices(){ var vs=window.speechSynthesis.getVoices(); if(vs.length>0){ myVoice=vs.find(function(v){return v.lang==='ur-PK'})||vs.find(function(v){return v.lang==='hi-IN'})||vs[0]; } }
