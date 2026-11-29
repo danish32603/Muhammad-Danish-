@@ -13,11 +13,10 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 @keyframes ballF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px) scale(1.1)}}
 .floatChar{position:absolute;font-size:26px;animation:charFloat 6s ease-in-out infinite}
 @keyframes charFloat{0%,100%{transform:translateY(0) rotateY(-15deg)}50%{transform:translateY(-18px) rotateY(15deg) scale(1.2)}}
-/* 🔥 AAG WALA EFFECT */
-.fireBar{position:fixed;bottom:0;left:0;width:100%;height:18px;z-index:2000;pointer-events:none;background:linear-gradient(0deg,transparent,#ef4444,#f97316,#facc15,transparent);filter:blur(1px);opacity:0.9;animation:fireWave 1s ease-in-out infinite}
+.fireBar{position:fixed;bottom:0;left:0;width:100%;height:18px;z-index:2000;pointer-events:none;background:linear-gradient(0deg,transparent,#ef4444,#f97316,#facc15,transparent);animation:fireWave 1s ease-in-out infinite}
 @keyframes fireWave{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.4)}}
 .fireEmoji{position:fixed;bottom:0;z-index:2000;pointer-events:none;font-size:22px;animation:fireUp 3s linear infinite;opacity:0}
-@keyframes fireUp{0%{transform:translateY(0) scale(0.5);opacity:1}100%{transform:translateY(-180px) scale(1.4) rotate(20deg);opacity:0}}
+@keyframes fireUp{0%{transform:translateY(0) scale(0.5);opacity:1}100%{transform:translateY(-180px) scale(1.4);opacity:0}}
 @keyframes fireGlow{0%{box-shadow:0 0 10px #ef4444}50%{box-shadow:0 0 25px #f97316,0 0 40px #facc15}100%{box-shadow:0 0 10px #ef4444}}
 .fireBox{animation:fireGlow 2s infinite;border:2px solid #f97316!important}
 .topBar{background:rgba(15,23,42,0.95);padding:8px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:500;border-bottom:3px solid #facc15}
@@ -132,6 +131,7 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 .userBar{background:white;color:black;border-radius:12px;padding:10px;display:flex;align-items:center;gap:10px;margin:10px 0}
 .userBar img{width:38px;height:38px;border-radius:50%;border:2px solid #facc15;object-fit:cover}
 .profileBox{background:white;color:black;border-radius:16px;padding:14px;margin-top:10px}
+.ownerBtn{background:linear-gradient(135deg,#0f172a,#7e22ce,#ef4444)!important;color:white!important;border:2px solid #facc15!important;animation:fireGlow 2s infinite}
 </style>
 </head>
 <body>
@@ -145,7 +145,6 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <span class="floatChar" style="left:80%;top:75%">🤖</span>
 </div>
 
-<!-- 🔥 AAG - BOTTOM ME AAG LAGI HUI -->
 <div class="fireBar"></div>
 <span class="fireEmoji" style="left:5%;animation-delay:0s">🔥</span>
 <span class="fireEmoji" style="left:20%;animation-delay:0.5s">🔥</span>
@@ -183,22 +182,23 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <p id="regError" style="color:#ef4444;font-size:13px;display:none;font-weight:bold"></p>
 <p id="regSuccess" style="color:#16a34a;font-size:13px;display:none;font-weight:bold"></p>
 </div>
+<button class="loginBtn ownerBtn" onclick="openOwnerLogin()">👑 Owner Hoon - Owner Login Karo</button>
 <p style="font-size:11px;color:#94a3b8;margin-top:14px">🔒 Data Safe Hai<br>© 2026 MD Danish - Multan 🔥</p>
 </div>
 </div>
 
-<!-- OWNER LOGIN - SECRET - 5 BAR LOGO TAP KARO -->
+<!-- OWNER LOGIN - AB MENU SE BHI KHULEGA -->
 <div id="ownerLoginOverlay" class="loginOverlay" style="display:none;z-index:6000">
 <div class="loginCard fireBox">
 <img class="loginLogo" src="file_00000000b3c08211a1e7c2920a63deae.png">
-<h2 style="margin:8px 0 0">👑 OWNER 🔥</h2>
-<p style="color:#94a3b8;font-size:13px;margin:4px 0 12px">Sirf Tum - Secret Login</p>
+<h2 style="margin:8px 0 0">👑 OWNER LOGIN 🔥</h2>
+<p style="color:#94a3b8;font-size:13px;margin:4px 0 12px">Muhammad Danish - Only Owner</p>
 <input id="ownerEmail" class="loginInput" type="email" placeholder="📧 Owner Gmail">
 <input id="ownerPass" class="loginInput" type="password" placeholder="🔐 Owner Password - danish123">
 <button class="loginBtn loginBtnPurple" onclick="doOwnerLogin()">🔓 Owner Dashboard Kholo</button>
-<button class="loginBtn" style="background:#0f172a" onclick="closeOwnerLogin()">❌ Band Karo</button>
+<button class="loginBtn" style="background:#0f172a" onclick="closeOwnerLogin()">❌ Band Karo - Wapas Jao</button>
 <p id="ownerError" style="color:#ef4444;font-size:13px;display:none;font-weight:bold"></p>
-<p style="font-size:12px;color:#64748b">Owner Password Change Karne Ke Liye Dashboard Me <b>Password Change</b> Wala Option Hai!</p>
+<p style="font-size:12px;color:#64748b">Owner Password Change Dashboard Me Hoga!</p>
 </div>
 </div>
 
@@ -213,6 +213,15 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 
 <div id="dropMenu">
 <div class="dropHead"><img src="file_00000000b3c08211a1e7c2920a63deae.png"><div><b style="color:#facc15;font-size:15px">Muhammad Danish 🔥</b><br><small style="color:#e9d5ff;font-size:12px">Aaj: <span id="menuTodayOrders">0</span> Orders • <span id="menuTodayPay">0</span>/- Payment</small></div></div>
+
+<!-- 👑 OWNER OPTION - MENU ME SAB SE UPAR -->
+<div class="menuSec" style="background:linear-gradient(135deg,#fef08a,#facc15);border:2px solid #ef4444">
+<div class="dropLabel" style="color:#7f1d1d">👑 OWNER OPTION - SIRF OWNER KE LIYE</div>
+<div class="dropItem ownerBtn" onclick="openOwnerLogin()"><span>👑</span><b>Owner Dashboard</b><small style="background:white;color:#7e22ce">🔐 OWNER</small></div>
+<div class="dropItem" onclick="openOwnerLogin()" style="background:#0f172a;color:white"><span>💰</span><b style="color:white">Daily Payment Dekho</b><small style="background:#facc15;color:black">DAILY</small></div>
+<div class="dropItem" onclick="openOwnerLogin()" style="background:#7e22ce;color:white"><span>📋</span><b style="color:white">Daily Orders Dekho</b><small style="background:white;color:#7e22ce">DAILY</small></div>
+</div>
+
 <div class="menuSec">
 <div class="dropLabel">🏠 MAIN</div>
 <div class="dropItem" onclick="goPage('home')"><span>🏠</span><b>Home</b><small>MAIN</small></div>
@@ -282,6 +291,8 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <b>🔥 AAJ KE ORDERS: <span id="homeTodayOrders">0</span> • AAJ KI PAYMENT: <span id="homeTodayPay">0</span>/- 🔥</b><br>
 <small id="homeLastOrder" style="color:#fecaca">Abhi koi order nahi</small>
 </div>
+<!-- 👑 OWNER OPTION - HOME PAR BHI -->
+<button class="orderBtn ownerBtn" onclick="openOwnerLogin()">👑 Owner Dashboard - Owner Option 🔐</button>
 <div style="display:flex;gap:7px;margin:9px 0;width:100%">
 <a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px" href="https://wa.me/923059424633">💬 WhatsApp</a>
 <a class="btn" style="margin:0;flex:1;padding:10px;font-size:13px;background:#25D366" href="https://chat.whatsapp.com/Iq2z3YbyQCyBrjmQxzYPUE?s=cl&p=a&iam=2">👥 Join Group</a>
@@ -295,10 +306,9 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <button class="catBtn" style="background:linear-gradient(135deg,#052e16,#22c55e)" onclick="goPage('bot')"><span class="char3d">🤖</span><br>MD BOT System</button>
 <button class="catBtn" style="background:linear-gradient(135deg,#3b0764,#7e22ce)" onclick="goPage('promo')"><span class="char3d">💸</span><br>Promo System</button>
 </div>
-<div class="card fireBox"><h2>🔥 Aag Wala System 🔥</h2><p style="color:#cbd5e1;font-size:13px;text-align:center">Neeche Aag Lagi Hui Hai! 🔥<br>Upar Bhi Fire Glow Hai! 🔥<br><button class="orderBtn" onclick="toggleFire()">🔥 Aag ON / OFF Karo</button></p></div>
+<div class="card fireBox"><h2>🔥 Aag Wala System 🔥</h2><p style="color:#cbd5e1;font-size:13px;text-align:center">Neeche Aag Lagi Hui Hai! 🔥<br><button class="orderBtn" onclick="toggleFire()">🔥 Aag ON / OFF Karo</button></p></div>
 </div>
 
-<!-- 👤 MY PROFILE + PASSWORD CHANGE -->
 <div id="page-profile" class="page">
 <div class="pageBanner" style="background:#7e22ce">👤 MY PROFILE - PASSWORD CHANGE 🔐</div>
 <div class="card"><h2>👤 Meri Profile</h2>
@@ -320,7 +330,6 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <input id="newPass2" type="password" class="loginInput" placeholder="Naya Password Dobara">
 <button class="orderBtn" onclick="changeMyPassword()">🔐 Password Change Karo</button>
 <p id="passChangeMsg" style="font-size:13px;font-weight:bold;display:none"></p>
-<p style="font-size:12px;color:#64748b">Password Change Karne Ke Baad Dobara Login Karna Hoga!</p>
 </div></div>
 <div class="card"><h2>👤 Naam / Number Change Karo</h2>
 <div class="profileBox">
@@ -330,20 +339,26 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <input id="editPhone" class="loginInput" placeholder="Naya Number">
 <button class="orderBtn" style="background:#7e22ce" onclick="updateMyProfile()">✅ Profile Update Karo</button>
 </div></div>
-<button class="btn" style="background:#ef4444" onclick="doLogout()">🚪 Logout Karo - Account Se Bahar Niklo</button>
+<button class="orderBtn ownerBtn" onclick="openOwnerLogin()">👑 Owner Hoon - Owner Dashboard Kholo</button>
+<button class="btn" style="background:#ef4444" onclick="doLogout()">🚪 Logout Karo</button>
 <button class="btn" style="background:#0f172a" onclick="goPage('home')">🏠 Home Wapas</button>
 </div>
 
-<!-- OWNER DASHBOARD - SECRET -->
 <div id="page-owner" class="page">
-<div class="pageBanner" style="background:linear-gradient(90deg,#0f172a,#7e22ce,#ef4444)">📊 OWNER DASHBOARD - SECRET 🔐 🔥</div>
-<div style="background:#fef08a;color:black;border-radius:12px;padding:10px;margin:10px 0;font-weight:bold;font-size:13px">📅 Aaj Ki Date: <span id="ownerDate"></span></div>
+<div class="pageBanner" style="background:linear-gradient(90deg,#0f172a,#7e22ce,#ef4444)">📊 OWNER DASHBOARD 👑 🔥</div>
+<div style="background:#fef08a;color:black;border-radius:12px;padding:10px;margin:10px 0;font-weight:bold;font-size:13px">📅 Aaj Ki Date: <span id="ownerDate"></span><br><small>Welcome Owner! 👑 Tum Hi Owner Ho!</small></div>
 <div class="dashGrid">
 <div class="dashCard" style="background:linear-gradient(135deg,#ef4444,#f97316)"><small>📦 AAJ KE ORDERS</small><b id="dashTodayOrders">0</b><small>Aaj Kitne</small></div>
 <div class="dashCard" style="background:linear-gradient(135deg,#22c55e,#059669)"><small>💰 AAJ KI PAYMENT</small><b id="dashTodayPay">0/-</b><small>Aaj Kitni</small></div>
 <div class="dashCard" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><small>📦 TOTAL ORDERS</small><b id="dashTotalOrders">0</b><small>Total</small></div>
 <div class="dashCard" style="background:linear-gradient(135deg,#7e22ce,#ec4899)"><small>💸 TOTAL PAYMENT</small><b id="dashTotalPay">0/-</b><small>Total</small></div>
 </div>
+<div class="dashGrid">
+<div class="dashCard" style="background:#facc15;color:black"><small>⏳ PENDING</small><b id="dashPending">0</b><small>Baaki</small></div>
+<div class="dashCard" style="background:#111827;color:white"><small>✅ PAID</small><b id="dashPaid">0</b><small>Paid</small></div>
+</div>
+<div class="card"><h2>👥 Kis Kis Ne Order Lagaya? - Aaj</h2><div id="dashTodayList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Aaj koi order nahi.</div></div>
+<div class="card"><h2>💰 Kis Kis Ne Payment Ki? - Aaj</h2><div id="dashTodayPayList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Aaj koi payment nahi.</div></div>
 <div class="card"><h2>🔐 Owner Password Change Karo</h2>
 <div class="profileBox">
 <label style="font-size:12px;font-weight:bold;color:#64748b">🔐 Purana Owner Password:</label>
@@ -353,8 +368,6 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <button class="orderBtn" style="background:#7e22ce" onclick="changeOwnerPassword()">🔐 Owner Password Change Karo</button>
 <p id="ownerPassMsg" style="font-size:13px;font-weight:bold;display:none"></p>
 </div></div>
-<div class="card"><h2>👥 Kis Kis Ne Order Lagaya? - Aaj</h2><div id="dashTodayList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Aaj koi order nahi.</div></div>
-<div class="card"><h2>💰 Kis Kis Ne Payment Ki? - Aaj</h2><div id="dashTodayPayList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Aaj koi payment nahi.</div></div>
 <div class="card"><h2>📋 Sare Orders</h2><div id="dashAllOrders" style="color:#cbd5e1;font-size:13px;line-height:1.7">Koi order nahi.</div></div>
 <div class="card"><h2>💰 Sari Payment</h2><div id="dashAllPays" style="color:#cbd5e1;font-size:13px;line-height:1.7">Koi payment nahi.</div></div>
 <button class="btn" style="background:#25D366" onclick="shareDailyReport()">📱 Daily Report WhatsApp Par Bhejo</button>
@@ -445,7 +458,7 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div class="card"><h2>📸 Screenshot Share System</h2>
 <div class="sysBox"><p style="font-size:13px;line-height:1.7;margin:0"><b>Step 1:</b> Payment Karo<br><b>Step 2:</b> Screenshot Lo<br><b>Step 3:</b> Button Dabao → WhatsApp Khulega<br><b>Step 4:</b> Screenshot Bhej Do - Done! ✅</p><p style="font-size:13px;color:#16a34a;font-weight:bold">Last Order: <span id="ssLastOrder">Abhi koi order nahi</span></p>
 <label>📝 Order ID:</label><input id="ssOrderId" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="MD-84721">
-<label style="display:block;margin-top:10px">💳 Payment Method:</label><select id="ssPay" class="sysSelect"><option>🟣 【entity-JazzCash¦canonical_name=JazzCash】 - 0303-6657028</option><option>🟢 【entity-Easypaisa¦canonical_name=Easypaisa】 - 0324-1843126</option><option>🏦 Bank Transfer</option></select>
+<label style="display:block;margin-top:10px">💳 Payment Method:</label><select id="ssPay" class="sysSelect"><option>🟣 JazzCash - 0303-6657028</option><option>🟢 Easypaisa - 0324-1843126</option><option>🏦 Bank Transfer</option></select>
 <label>💰 Kitni Payment Bheji?</label><input id="ssAmount" class="cmdInput" style="border:1px solid #e2e8f0;margin-top:5px" placeholder="Jaise: 800">
 <button class="orderBtn" style="background:#25D366" onclick="shareScreenshotFull()">📸 WhatsApp Par Screenshot Bhejo + Payment Add Karo</button>
 <button class="orderBtn" style="background:#facc15;color:black" onclick="addPaymentManually()">💰 Sirf Payment Add Karo</button>
@@ -455,9 +468,9 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div id="page-command" class="page">
 <div class="pageBanner" style="background:#0f172a;border:1px solid #22c55e"><span class="char3d">⌨️</span> COMMAND SYSTEM 🔥</div>
 <div class="cmdBox">
-<input id="cmdInput" class="cmdInput" placeholder="Likho: help / price / payment / bot / promo / orders / daily / logout" onkeypress="if(event.key==='Enter') runCmd()">
+<input id="cmdInput" class="cmdInput" placeholder="Likho: help / price / payment / bot / promo / orders / daily / logout / owner" onkeypress="if(event.key==='Enter') runCmd()">
 <button class="cmdBtn" onclick="runCmd()">▶️ Run Command</button>
-<div id="cmdOut" class="cmdOut">👋 Command likho: <b>help</b> - logout likho to Logout ho jayega!</div>
+<div id="cmdOut" class="cmdOut">👋 Command likho: <b>help</b> - owner likho to Owner Login khulega!</div>
 </div>
 </div>
 
@@ -469,8 +482,8 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <label style="color:black;font-weight:bold;font-size:13px">👇 Method Select Karo:</label>
 <select id="paySelect" onchange="showPayNumber()" class="paySelect">
 <option value="">-- Select Karo --</option>
-<option value="jazz">🟣 【entity-JazzCash¦canonical_name=JazzCash】</option>
-<option value=" 【entity-easypaisa¦canonical_name=Easypaisa】">🟢 【entity-Easypaisa¦canonical_name=Easypaisa】</option>
+<option value="jazz">🟣 JazzCash</option>
+<option value=" easypaisa">🟢 Easypaisa</option>
 <option value="bank">🏦 Bank Transfer</option>
 </select>
 <div id="payNumberBox" style="display:none;margin-top:11px;background:#0f172a;border:2px dashed #facc15;border-radius:11px;padding:11px;text-align:center">
@@ -512,27 +525,17 @@ body{margin:0;font-family:Arial;color:white;background:#020617;font-size:14px;ov
 <div id="aiBox">
 <div id="aiHead"><div><b>Danish Voice AI - 3D 🔥</b><br><small>● Online</small></div><button id="aiClose" onclick="toggleAI()">X</button></div>
 <button id="enableVoice" onclick="enableVoice()">🔊 Awaz ON Karo</button>
-<div id="aiChat"><div class="msg botMsg">Assalam-o-Alaikum! Order lagao, Payment karo, Logout bhi kar sakte ho!</div></div>
+<div id="aiChat"><div class="msg botMsg">Assalam-o-Alaikum! Order lagao, Payment karo, Owner Dashboard bhi hai!</div></div>
 <div id="voiceStatus" style="text-align:center;font-size:12px;color:red;background:white"></div>
-<div id="aiInputArea"><button id="micBtn" onclick="startVoice()">🎙️</button><input id="aiInput" placeholder="Bolo ya likho... logout / password change" onkeypress="if(event.key==='Enter') sendAI()"><button id="aiSend" onclick="sendAI()">Send</button></div>
+<div id="aiInputArea"><button id="micBtn" onclick="startVoice()">🎙️</button><input id="aiInput" placeholder="Bolo ya likho... logout / owner / password" onkeypress="if(event.key==='Enter') sendAI()"><button id="aiSend" onclick="sendAI()">Send</button></div>
 </div>
 
 <script>
 function todayKey(){ var d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
-// 🔥 AAG ON / OFF
 var fireOn=true;
-function toggleFire(){
-fireOn=!fireOn;
-var bars=document.querySelectorAll('.fireBar, .fireEmoji');
-for(var i=0;i<bars.length;i++){ bars[i].style.display=fireOn?'block':'none'; }
-alert(fireOn?"🔥 Aag ON Ho Gayi!":"Aag OFF Ho Gayi!");
-}
-// SECRET OWNER - LOGO PAR 5 BAR TAP
-var tapCount=0, tapTimer=null;
-function secretTap(){
-tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(function(){ tapCount=0; },1500);
-if(tapCount>=5){ tapCount=0; document.getElementById('ownerLoginOverlay').style.display='flex'; }
-}
+function toggleFire(){ fireOn=!fireOn; var bars=document.querySelectorAll('.fireBar, .fireEmoji'); for(var i=0;i<bars.length;i++){ bars[i].style.display=fireOn?'block':'none'; } alert(fireOn?"🔥 Aag ON Ho Gayi!":"Aag OFF Ho Gayi!"); }
+// 👑 OWNER OPTION - MENU / HOME / LOGIN SE KHULEGA
+function openOwnerLogin(){ closeMenu(); document.getElementById('ownerLoginOverlay').style.display='flex'; }
 function closeOwnerLogin(){ document.getElementById('ownerLoginOverlay').style.display='none'; }
 function getOwnerPass(){ return localStorage.getItem('md_owner_pass')||"danish123"; }
 function doOwnerLogin(){
@@ -541,27 +544,23 @@ if(p===getOwnerPass() || p==="1234"){
 document.getElementById('ownerLoginOverlay').style.display='none';
 localStorage.setItem('md_owner_logged','yes');
 goPage('owner');
+alert("Welcome Owner! 👑🔥 Dashboard Khul Gaya!");
 } else { var e=document.getElementById('ownerError'); e.innerText="❌ Galat Password!"; e.style.display='block'; }
 }
-function ownerLogout(){
-if(confirm("Owner Logout Kar Doon?")){
-localStorage.removeItem('md_owner_logged');
-goPage('home');
-alert("✅ Owner Logout Ho Gaya!");
-}
-}
+function ownerLogout(){ if(confirm("Owner Logout Kar Doon?")){ localStorage.removeItem('md_owner_logged'); goPage('home'); alert("✅ Owner Logout Ho Gaya!"); } }
 function changeOwnerPassword(){
 var oldP=document.getElementById('ownerOldPass').value;
 var newP=document.getElementById('ownerNewPass').value;
 var msg=document.getElementById('ownerPassMsg'); msg.style.display='block';
 if(oldP!==getOwnerPass()){ msg.style.color="#ef4444"; msg.innerText="❌ Purana Password Galat Hai!"; return; }
-if(newP.length<4){ msg.style.color="#ef4444"; msg.innerText="❌ Naya Password Kam Se Kam 4 Lafz Ka Ho!"; return; }
+if(newP.length<4){ msg.style.color="#ef4444"; msg.innerText="❌ Naya Password 4 Lafz Ka Ho!"; return; }
 localStorage.setItem('md_owner_pass', newP);
-msg.style.color="#16a34a"; msg.innerText="✅ Owner Password Change Ho Gaya! Naya Password: "+newP+" - Yaad Rakhna!";
+msg.style.color="#16a34a"; msg.innerText="✅ Owner Password Change Ho Gaya! Naya: "+newP;
 document.getElementById('ownerOldPass').value=""; document.getElementById('ownerNewPass').value="";
-alert("✅ Owner Password Change Ho Gaya! Naya Password: "+newP);
+alert("✅ Owner Password Change Ho Gaya! Naya: "+newP);
 }
-// CLIENT LOGIN / LOGOUT / PASSWORD CHANGE
+var tapCount=0, tapTimer=null;
+function secretTap(){ tapCount++; clearTimeout(tapTimer); tapTimer=setTimeout(function(){ tapCount=0; },1500); if(tapCount>=5){ tapCount=0; openOwnerLogin(); } }
 function getUsers(){ try{ return JSON.parse(localStorage.getItem('md_users')||"[]"); }catch(e){ return []; } }
 function showRegister(){ document.getElementById('loginForm').classList.add('loginHide'); document.getElementById('registerForm').classList.remove('loginHide'); }
 function showLogin(){ document.getElementById('registerForm').classList.add('loginHide'); document.getElementById('loginForm').classList.remove('loginHide'); }
@@ -623,8 +622,7 @@ document.getElementById('loginOverlay').style.display='flex';
 document.getElementById('loginForm').classList.remove('loginHide');
 document.getElementById('registerForm').classList.add('loginHide');
 document.getElementById('userBarTop').style.display='none';
-closeMenu();
-goPage('home');
+closeMenu(); goPage('home');
 alert("✅ Logout Ho Gaya! Phir Se Login Karo!");
 }
 }
@@ -651,9 +649,9 @@ if(newP.length<6){ msg.style.color="#ef4444"; msg.innerText="❌ Naya Password 6
 if(newP!==newP2){ msg.style.color="#ef4444"; msg.innerText="❌ Dono Naye Password Same Nahi!"; return; }
 users[idx].pass=newP;
 localStorage.setItem('md_users', JSON.stringify(users));
-msg.style.color="#16a34a"; msg.innerText="✅ Password Change Ho Gaya! Ab Naya Password Yaad Rakhna: "+newP;
+msg.style.color="#16a34a"; msg.innerText="✅ Password Change Ho Gaya! Naya: "+newP;
 document.getElementById('oldPass').value=""; document.getElementById('newPass').value=""; document.getElementById('newPass2').value="";
-alert("✅ Password Change Ho Gaya! Naya Password: "+newP+" - Ab Is Se Login Hoga!");
+alert("✅ Password Change Ho Gaya! Naya Password: "+newP);
 }
 function updateMyProfile(){
 var cur=null; try{ cur=JSON.parse(localStorage.getItem('md_current_user')||"null"); }catch(e){}
@@ -730,8 +728,8 @@ function copyOrderId(){ if(navigator.clipboard) navigator.clipboard.writeText(la
 function goToMyOrders(){ document.getElementById('orderSuccessPopup').style.display='none'; goPage('order'); }
 function goToScreenshot(){ document.getElementById('orderSuccessPopup').style.display='none'; goPage('screenshot'); }
 function goToPayment(){ document.getElementById('orderSuccessPopup').style.display='none'; goPage('payment'); }
-var cur0=null; try{ cur0=JSON.parse(localStorage.getItem('md_current_user')||"null"); }catch(e){}
-if(cur0){ document.getElementById('loginOverlay').style.display='none'; showUserBar(); loadProfile(); }
+var cur=null; try{ cur=JSON.parse(localStorage.getItem('md_current_user')||"null"); }catch(e){}
+if(cur){ document.getElementById('loginOverlay').style.display='none'; showUserBar(); loadProfile(); }
 updateAllCounts();
 var liveNames=[["Ali - Multan","Ne abhi TikTok Followers order kiya"],["Ayesha - Lahore","Ne abhi YouTube Subs order kiye"],["Usman - Karachi","Ne abhi MD BOT liya"]];
 var liveIndex=0;
@@ -741,7 +739,7 @@ function showPayNumber(){ var val=document.getElementById('paySelect').value; va
 function copyPayNumber(){ var num=document.getElementById('payNumberText').innerText; if(navigator.clipboard) navigator.clipboard.writeText(num); document.getElementById('copyMsg').style.display='block'; }
 var live=1247;
 setInterval(function(){ live+=Math.floor(Math.random()*5)-2; document.getElementById('liveCount').innerText=live.toLocaleString(); },2500);
-function runCmd(){ var inp=document.getElementById('cmdInput'); var c=inp.value.toLowerCase().trim(); var out=document.getElementById('cmdOut'); if(!c){ out.innerHTML='⚠️ Pehle command likho'; return; } if(c==='help'){ out.innerHTML='📋 <b>COMMANDS:</b><br>• trending • price • payment • bot • promo • tiktok • youtube • orders • daily • logout • password'; } else if(c==='logout' || c.indexOf('logout')!==-1){ out.innerHTML='🚪 Logout kar raha hoon...'; doLogout(); } else if(c.indexOf('password')!==-1){ out.innerHTML='🔐 Password Change khol raha hoon...'; goPage('profile'); } else if(c==='daily' || c.indexOf('daily')!==-1){ var orders=getOrders(); var pays=getPays(); var tk=todayKey(); var to=orders.filter(function(o){return o.dateKey===tk}); var tp=pays.filter(function(p){return p.dateKey===tk}); var tot=0; for(var i=0;i<tp.length;i++){ tot+=parseInt(tp[i].amount||0); } out.innerHTML='📊 <b>DAILY:</b><br>📦 Aaj Orders: '+to.length+'<br>💰 Aaj Payment: '+tot+'/-<br>'+to.map(function(o){return o.name+" - "+o.item}).join("<br>"); } else if(c.indexOf('order')!==-1){ var arr=getOrders(); out.innerHTML='🛒 <b>TOTAL: '+arr.length+'</b><br>'+(arr.length?arr.slice(0,3).map(function(o){return o.name+" - "+o.id}).join("<br>"):"Koi order nahi"); } else if(c.indexOf('payment')!==-1||c.indexOf('jazz')!==-1){ out.innerHTML='💳 <b>PAYMENT:</b><br>🟣 JazzCash: 0303-6657028<br>🟢 Easypaisa: 0324-1843126'; } else if(c.indexOf('tiktok')!==-1){ out.innerHTML='🎵 TikTok khol raha hoon...'; goPage('tiktok'); } else if(c.indexOf('youtube')!==-1){ out.innerHTML='▶️ YouTube khol raha hoon...'; goPage('youtube'); } else if(c.indexOf('bot')!==-1){ out.innerHTML='🤖 <b>MD BOT</b> Premium = 1000'; } else if(c.indexOf('promo')!==-1){ out.innerHTML='💸 <b>PROMO:</b> Basic 500, Premium 1000, VIP 2000'; } else{ out.innerHTML='❌ Nahi mili. Likho: <b>help</b>'; } inp.value=''; }
+function runCmd(){ var inp=document.getElementById('cmdInput'); var c=inp.value.toLowerCase().trim(); var out=document.getElementById('cmdOut'); if(!c){ out.innerHTML='⚠️ Pehle command likho'; return; } if(c==='help'){ out.innerHTML='📋 <b>COMMANDS:</b><br>• trending • price • payment • bot • promo • tiktok • youtube • orders • daily • owner • logout'; } else if(c==='owner'){ out.innerHTML='👑 Owner Login khol raha hoon...'; openOwnerLogin(); } else if(c==='logout'){ out.innerHTML='🚪 Logout kar raha hoon...'; doLogout(); } else if(c==='daily' || c.indexOf('daily')!==-1){ var orders=getOrders(); var pays=getPays(); var tk=todayKey(); var to=orders.filter(function(o){return o.dateKey===tk}); var tp=pays.filter(function(p){return p.dateKey===tk}); var tot=0; for(var i=0;i<tp.length;i++){ tot+=parseInt(tp[i].amount||0); } out.innerHTML='📊 <b>DAILY:</b><br>📦 Aaj Orders: '+to.length+'<br>💰 Aaj Payment: '+tot+'/-<br>'+to.map(function(o){return o.name+" - "+o.item}).join("<br>"); } else if(c.indexOf('order')!==-1){ var arr=getOrders(); out.innerHTML='🛒 <b>TOTAL: '+arr.length+'</b><br>'+(arr.length?arr.slice(0,3).map(function(o){return o.name+" - "+o.id}).join("<br>"):"Koi order nahi"); } else if(c.indexOf('payment')!==-1||c.indexOf('jazz')!==-1){ out.innerHTML='💳 <b>PAYMENT:</b><br>🟣 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028<br>🟢 Easypaisa: 0324-1843126'; } else if(c.indexOf('tiktok')!==-1){ out.innerHTML='🎵 TikTok khol raha hoon...'; goPage('tiktok'); } else if(c.indexOf('youtube')!==-1){ out.innerHTML='▶️ YouTube khol raha hoon...'; goPage('youtube'); } else if(c.indexOf('bot')!==-1){ out.innerHTML='🤖 <b>MD BOT</b> Premium = 1000'; } else if(c.indexOf('promo')!==-1){ out.innerHTML='💸 <b>PROMO:</b> Basic 500, Premium 1000, VIP 2000'; } else{ out.innerHTML='❌ Nahi mili. Likho: <b>help</b>'; } inp.value=''; }
 function trackOrder(){ var n=document.getElementById('orderNum').value.trim(); var o=document.getElementById('orderOut'); if(!n){ o.innerHTML='⚠️ Pehle Order Number likho'; return; } var arr=getOrders(); var found=null; for(var i=0;i<arr.length;i++){ if(arr[i].id===n){ found=arr[i]; break; } } if(found){ o.innerHTML='✅ Order <b>'+found.id+'</b> Mil Gaya!<br>👤 Naam: '+found.name+'<br>📦 Item: '+found.item+'<br>💰 Price: '+found.price+'/-<br>⏳ '+(found.paid?"✅ Paid":"⏳ Payment Baaki"); } else{ o.innerHTML='🔍 Order <b>'+n+'</b> Save Nahi Hai.'; } }
 var voiceOn=false, myVoice=null;
 function loadVoices(){ var vs=window.speechSynthesis.getVoices(); if(vs.length>0){ myVoice=vs.find(function(v){return v.lang==='ur-PK'})||vs.find(function(v){return v.lang==='hi-IN'})||vs[0]; } }
@@ -749,7 +747,7 @@ loadVoices(); if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged=
 function enableVoice(){ voiceOn=true; var b=document.getElementById('enableVoice'); b.innerText='✅ Awaz ON Hai'; b.classList.add('on'); speak('Awaz on ho gayi hai.'); }
 function toggleAI(){ var b=document.getElementById('aiBox'); b.style.display=b.style.display=='block'?'none':'block'; }
 function speak(t){ if(!voiceOn) return; try{window.speechSynthesis.cancel();}catch(e){} var u=new SpeechSynthesisUtterance(t); u.lang='ur-PK'; if(myVoice) u.voice=myVoice; window.speechSynthesis.speak(u); }
-function sendAI(){ var inp=document.getElementById('aiInput'); var text=inp.value.trim(); if(!text) return; var chat=document.getElementById('aiChat'); chat.innerHTML+='<div class="msg userMsg">'+text+'</div>'; inp.value=''; var q=text.toLowerCase(); var r='',v=''; if(q.indexOf('logout')!==-1){ r='🚪 Logout kar raha hoon...'; v='Logout kar raha hoon.'; doLogout(); } else if(q.indexOf('password')!==-1){ r='🔐 Password Change khol raha hoon...'; v='Password change khol raha hoon.'; goPage('profile'); } else if(q.indexOf('order')!==-1){ var arr=getOrders(); r='🛒 Total Orders: '+arr.length; v='Total Orders '+arr.length+' hain.'; goPage('order'); } else if(q.indexOf('tiktok')!==-1){ r='🎵 TikTok khol raha hoon...'; v='TikTok khol raha hoon.'; goPage('tiktok'); } else if(q.indexOf('youtube')!==-1){ r='▶️ YouTube khol raha hoon...'; v='YouTube khol raha hoon.'; goPage('youtube'); } else if(q.indexOf('payment')!==-1){ r='💳 【entity-JazzCash¦canonical_name=JazzCash】: 0303-6657028'; v='【entity-JazzCash¦canonical_name=JazzCash】 number Zero Teen Zero Teen.'; } else{ r='Order lagao, Payment karo!'; v='Order lagao, payment karo.'; } chat.innerHTML+='<div class="msg botMsg">'+r+'</div>'; chat.scrollTop=chat.scrollHeight; speak(v); }
+function sendAI(){ var inp=document.getElementById('aiInput'); var text=inp.value.trim(); if(!text) return; var chat=document.getElementById('aiChat'); chat.innerHTML+='<div class="msg userMsg">'+text+'</div>'; inp.value=''; var q=text.toLowerCase(); var r='',v=''; if(q.indexOf('owner')!==-1){ r='👑 Owner Login khol raha hoon...'; v='Owner Login khol raha hoon.'; openOwnerLogin(); } else if(q.indexOf('logout')!==-1){ r='🚪 Logout kar raha hoon...'; v='Logout kar raha hoon.'; doLogout(); } else if(q.indexOf('order')!==-1){ var arr=getOrders(); r='🛒 Total Orders: '+arr.length; v='Total Orders '+arr.length+' hain.'; goPage('order'); } else if(q.indexOf('tiktok')!==-1){ r='🎵 TikTok khol raha hoon...'; v='TikTok khol raha hoon.'; goPage('tiktok'); } else if(q.indexOf('youtube')!==-1){ r='▶️ YouTube khol raha hoon...'; v='YouTube khol raha hoon.'; goPage('youtube'); } else if(q.indexOf('payment')!==-1){ r='💳 JazzCash: 0303-6657028'; v='JazzCash number Zero Teen Zero Teen.'; } else{ r='Order lagao, Payment karo!'; v='Order lagao, payment karo.'; } chat.innerHTML+='<div class="msg botMsg">'+r+'</div>'; chat.scrollTop=chat.scrollHeight; speak(v); }
 function startVoice(){ var st=document.getElementById('voiceStatus'); if(!voiceOn){ st.innerText='⚠️ Pehle Awaz ON Karo!'; return; } if(!('webkitSpeechRecognition' in window)&&!('SpeechRecognition' in window)){ alert('Chrome me kholo'); return; } var Rec=window.SpeechRecognition||window.webkitSpeechRecognition; var rec=new Rec(); rec.lang='ur-PK'; st.innerText='🎙️ Sun raha hoon... Bolo...'; try{rec.start();}catch(e){} rec.onresult=function(e){ var s=e.results[0][0].transcript; document.getElementById('aiInput').value=s; st.innerText='Tumne bola: '+s; sendAI(); }; }
 </script>
 </body>
