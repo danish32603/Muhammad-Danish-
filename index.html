@@ -1,78 +1,173 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Owner Panel - Danish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Toolkit</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#020617;color:white;font-size:14px}
-.box{max-width:400px;margin:auto;padding:12px;padding-bottom:90px}
-input,textarea,select{width:100%;padding:13px;border-radius:10px;border:2px solid #facc15;font-size:14px;font-weight:bold;margin:6px 0;background:#fefce8;box-sizing:border-box}
-button{padding:13px 20px;border:none;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;width:100%;margin-top:8px}
-.login{background:#1e293b;padding:25px;border-radius:16px;border:2px solid #facc15;text-align:center}
-.panel{background:#1e293b;padding:20px;border-radius:16px;border:1px solid #2563eb;margin-top:12px}
-.annCard{background:white;color:black;padding:15px;border-radius:12px;margin-top:10px}
-.hide{display:none}
-.quickBtn{background:#334155;color:white;padding:8px 12px;border-radius:20px;font-size:12px;width:auto;margin:4px 4px 0 0}
-.dashGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;width:100%}
-.dashCard{border-radius:14px;padding:12px;text-align:center}
-.dashCard b{font-size:22px;display:block}
-.dashCard small{font-size:11px;opacity:0.9}
-.orderItem{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;border-left:5px solid #22c55e}
-.payItem{background:white;color:black;border-radius:12px;padding:11px;margin-top:10px;border-left:5px solid #facc15}
-.btnGreen{background:linear-gradient(180deg,#22c55e,#16a34a);color:white}
-.btnYellow{background:#facc15;color:black}
-.btnRed{background:#ef4444;color:white}
-.btnDark{background:#0f172a;color:white}
-.btnPurple{background:#7e22ce;color:white}
+body{
+ margin:0;background:#0b1020;color:white;
+ font-family:Arial,sans-serif;
+}
+header{text-align:center;padding:30px 15px;
+ background:linear-gradient(120deg,#833ab4,#fd1d1d,#fcb045)}
+header h1{margin:0;font-size:32px}
+main{max-width:900px;margin:25px auto;padding:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+button{
+ padding:12px 16px;border:0;border-radius:9px;
+ background:linear-gradient(120deg,#833ab4,#fd1d1d);
+ color:white;font-weight:bold;cursor:pointer
+}
+.tabs button{background:#202b43}
+.tabs button.active{background:#a52cff}
+.card{
+ display:none;background:#151d33;padding:20px;
+ border-radius:15px;margin-top:15px
+}
+.card.active{display:block}
+input{
+ width:100%;padding:13px;margin:8px 0;
+ background:#0b1020;color:white;
+ border:1px solid #394762;border-radius:8px
+}
+.result{background:#0b1020;padding:14px;
+ margin-top:12px;border-radius:8px;overflow-wrap:anywhere}
+img{max-width:220px;display:block;margin-top:12px}
+small{color:#aaa}
 </style>
 </head>
 <body>
-<div class="box">
-<h2 style="color:#facc15">🔐 OWNER PANEL</h2>
-<p style="color:#94a3b8">Muhammad Danish - Only Owner Dekh Sakta Hai</p>
 
-<div id="loginBox" class="login">
-<h3 style="margin:0">🔐 Owner Login</h3>
-<p style="color:#94a3b8;font-size:13px">Password Likho - Sirf Tumhe Pata Hai</p>
-<input type="password" id="passInput" placeholder="Password Likho - danish123" onkeypress="if(event.key==='Enter') checkPass()">
-<button class="btnYellow" onclick="checkPass()">🔓 Login Karo</button>
-<p id="passMsg" style="color:#f87171;font-size:13px;display:none">❌ Galat Password!</p>
-<button class="btnDark" onclick="window.location.href='index.html'">🏠 Home Wapas Jao</button>
+<header>
+<h1>Instagram Toolkit</h1>
+<p>Instagram Profile Tools & Analytics</p>
+</header>
+
+<main>
+
+<div class="tabs">
+<button class="active" data-tab="profile">Profile</button>
+<button data-tab="username">Username Checker</button>
+<button data-tab="picture">Picture Viewer</button>
+<button data-tab="analytics">Analytics</button>
 </div>
 
-<div id="mainPanel" class="hide">
-<div style="background:#fef08a;color:black;border-radius:12px;padding:10px;font-weight:bold;font-size:13px">📅 Aaj Ki Date: <span id="ownerDate"></span><br><small>Ye Dashboard Sirf Tum Dekh Sakte Ho!</small></div>
+<section id="profile" class="card active">
+<h2>Instagram Profile</h2>
+<input id="profileName" placeholder="Enter Instagram Username">
+<button onclick="openProfile()">Open Profile</button>
+<div class="result" id="profileResult"></div>
+</section>
 
-<div class="dashGrid">
-<div class="dashCard" style="background:linear-gradient(135deg,#ef4444,#f97316)"><small>📦 AAJ KE ORDERS</small><b id="dashTodayOrders">0</b><small>Aaj Kitne Aaye</small></div>
-<div class="dashCard" style="background:linear-gradient(135deg,#22c55e,#059669)"><small>💰 AAJ KI PAYMENT</small><b id="dashTodayPay">0/-</b><small>Aaj Kitni Aayi</small></div>
-<div class="dashCard" style="background:linear-gradient(135deg,#2563eb,#06b6d4)"><small>📦 TOTAL ORDERS</small><b id="dashTotalOrders">0</b><small>Ab Tak Total</small></div>
-<div class="dashCard" style="background:linear-gradient(135deg,#7e22ce,#ec4899)"><small>💸 TOTAL PAYMENT</small><b id="dashTotalPay">0/-</b><small>Ab Tak Total</small></div>
-</div>
-<div class="dashGrid">
-<div class="dashCard" style="background:#facc15;color:black"><small>⏳ PENDING</small><b id="dashPending">0</b><small>Payment Baaki</small></div>
-<div class="dashCard" style="background:#111827;color:white;border:1px solid #334155"><small>✅ PAID</small><b id="dashPaid">0</b><small>Payment Aa Gayi</small></div>
-</div>
+<section id="username" class="card">
+<h2>Username Checker</h2>
+<input id="checkName" placeholder="Enter Username">
+<button onclick="checkUsername()">Check Username</button>
+<div class="result" id="usernameResult"></div>
+</section>
 
-<div class="panel">
-<h3 style="color:#facc15;margin:0">📣 Announcement Bhejo</h3>
-<p style="color:#94a3b8;font-size:12px">Ye Announcement Home Page Par Sab Ko Show Hoga!</p>
-<textarea id="annText" rows="3" placeholder="Announcement Likho - Jaise: Aaj 20% Discount Hai!"></textarea>
-<button class="btnGreen" onclick="saveAnn()">📣 Announcement Save Karo</button>
-<button class="quickBtn" onclick="quickAnn('🔥 Aaj 20% OFF Hai! Jaldi Order Karo!')">🔥 20% OFF</button>
-<button class="quickBtn" onclick="quickAnn('✅ Aaj Sab Orders 24 Hours Me Done Honge!')">✅ Fast Delivery</button>
-<button class="quickBtn" onclick="quickAnn('💰 JazzCash: 0303-6657028 | Easypaisa: 0324-1843126')">💰 Payment Number</button>
-<div id="annList"></div>
-<button class="btnRed" onclick="clearAnn()">🗑️ Announcement Delete Karo</button>
-</div>
+<section id="picture" class="card">
+<h2>Profile Picture Viewer</h2>
+<input id="imageUrl" placeholder="Paste Image URL">
+<button onclick="showPicture()">View Picture</button>
+<div class="result" id="pictureResult"></div>
+</section>
 
-<div class="panel">
-<h3 style="color:#facc15;margin:0">👥 Kis Kis Ne Order Lagaya? - Aaj Ki List</h3>
-<div id="dashTodayList" style="color:#cbd5e1;font-size:13px;line-height:1.7">Aaj abhi koi order nahi aaya.</div>
-</div>
+<section id="analytics" class="card">
+<h2>Instagram Analytics</h2>
+<input type="number" id="followers" placeholder="Followers">
+<input type="number" id="reach" placeholder="Reach">
+<input type="number" id="likes" placeholder="Likes">
+<input type="number" id="comments" placeholder="Comments">
+<input type="number" id="saves" placeholder="Saves">
+<input type="number" id="shares" placeholder="Shares">
+<button onclick="calculate()">Calculate</button>
+<div class="result" id="analyticsResult"></div>
+</section>
 
-<div class="panel">
-<h3 style="color:#facc15;margin:0">💰 Kis Kis Ne Payment Ki? - Aaj Ki List</h3>
-<div id="dashTodayPayList" style="c
+</main>
+
+<script>
+document.querySelectorAll("[data-tab]").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".tabs button")
+   .forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".card")
+   .forEach(c=>c.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.tab)
+   .classList.add("active");
+ };
+});
+
+function cleanName(value){
+ return value.trim().replace(/^@/,"");
+}
+
+function validName(name){
+ return /^[A-Za-z0-9._]{1,30}$/.test(name)
+ && !name.startsWith(".")
+ && !name.endsWith(".")
+ && !name.includes("..");
+}
+
+function openProfile(){
+ let name=cleanName(
+  document.getElementById("profileName").value
+ );
+ if(!validName(name)){
+  profileResult.textContent="Invalid username";
+  return;
+ }
+ window.open(
+  "https://www.instagram.com/"+encodeURIComponent(name)+"/",
+  "_blank","noopener"
+ );
+ profileResult.textContent="Profile opened.";
+}
+
+function checkUsername(){
+ let name=cleanName(checkName.value);
+ usernameResult.textContent=validName(name)
+ ? "Username format is valid. Availability is not verified."
+ : "Invalid username format.";
+}
+
+function showPicture(){
+ let url=imageUrl.value.trim();
+ pictureResult.replaceChildren();
+ try{
+  let parsed=new URL(url);
+  if(!["https:","http:"].includes(parsed.protocol))throw 0;
+  let img=document.createElement("img");
+  img.src=parsed.href;
+  img.alt="Profile image";
+  img.onerror=()=>pictureResult.textContent="Image could not load.";
+  pictureResult.appendChild(img);
+ }catch(e){
+  pictureResult.textContent="Enter a valid image URL.";
+ }
+}
+
+function calculate(){
+ let followers=Math.max(0,Number(document.getElementById("followers").value)||0);
+ let reach=Math.max(0,Number(document.getElementById("reach").value)||0);
+ let likes=Math.max(0,Number(document.getElementById("likes").value)||0);
+ let comments=Math.max(0,Number(document.getElementById("comments").value)||0);
+ let saves=Math.max(0,Number(document.getElementById("saves").value)||0);
+ let shares=Math.max(0,Number(document.getElementById("shares").value)||0);
+
+ let total=likes+comments+saves+shares;
+ let rate=reach>0?(total/reach)*100:0;
+
+ analyticsResult.textContent=
+ "Followers: "+followers+
+ "\nTotal Interactions: "+total+
+ "\nEngagement by Reach: "+rate.toFixed(2)+"%";
+}
+</script>
+</body>
+</html>
