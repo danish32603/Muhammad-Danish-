@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Owner Panel</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;background:#0b1020;
+ color:white;font-family:Arial,sans-serif
+}
+.container{
+ max-width:650px;margin:40px auto;
+ background:#151d33;padding:25px;
+ border-radius:15px
+}
+h1{color:#d18cff}
+input,textarea{
+ width:100%;padding:13px;margin:10px 0;
+ background:#0b1020;color:white;
+ border:1px solid #394762;border-radius:8px
+}
+button{
+ padding:12px 18px;margin:8px 5px 8px 0;
+ border:0;border-radius:8px;
+ background:linear-gradient(120deg,#833ab4,#fd1d1d);
+ color:white;font-weight:bold
+}
+.result{background:#0b1020;padding:15px;border-radius:8px}
+a{color:#d18cff}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>OWNER PANEL</h1>
+<p>Instagram Toolkit Settings</p>
+
+<label>Website Name</label>
+<input id="siteTitle" placeholder="Website Name">
+
+<label>Announcement</label>
+<textarea id="announcement" rows="4"
+placeholder="Write announcement"></textarea>
+
+<button onclick="saveSettings()">Save Settings</button>
+<button onclick="clearSettings()">Clear Settings</button>
+
+<div class="result" id="status">
+Owner Panel Ready
+</div>
+
+<p><a href="index.html">Open Main Website</a></p>
+</div>
+
+<script>
+const storageKey="instagram_tool_settings";
+
+function saveSettings(){
+ const settings={
+  title:document.getElementById("siteTitle").value,
+  announcement:document.getElementById("announcement").value
+ };
+
+ localStorage.setItem(storageKey,JSON.stringify(settings));
+
+ document.getElementById("status").textContent=
+ "Settings saved in this browser.";
+}
+
+function clearSettings(){
+ localStorage.removeItem(storageKey);
+ document.getElementById("siteTitle").value="";
+ document.getElementById("announcement").value="";
+ document.getElementById("status").textContent=
+ "Settings cleared.";
+}
+
+function loadSettings(){
+ try{
+  const settings=JSON.parse(
+   localStorage.getItem(storageKey)||"{}"
+  );
+  document.getElementById("siteTitle").value=
+   settings.title||"";
+  document.getElementById("announcement").value=
+   settings.announcement||"";
+ }catch(e){}
+}
+
+loadSettings();
+</script>
+
+</body>
+</html>
+
