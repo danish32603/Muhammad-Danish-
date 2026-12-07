@@ -4,91 +4,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JAM DANISH ADMIN</title>
+<title>WEB SB</title>
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  background: #080d18;
-  color: white;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    background: #0b0f19;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.container {
-  width: 90%;
-  max-width: 420px;
-  background: #111827;
-  padding: 30px;
-  border-radius: 15px;
-  text-align: center;
-  border: 1px solid #263449;
+.box {
+    background: #111827;
+    border: 1px solid #1f2937;
+    border-radius: 10px;
+    padding: 28px 24px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
 }
 
-h2 {
-  color: #38bdf8;
-  margin-bottom: 12px;
+.title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-p {
-  color: #aab6c8;
-  margin-bottom: 25px;
+.desc {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 20px;
 }
 
-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 8px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #1d4ed8;
-}
-
-.footer {
-  margin-top: 20px;
-  font-size: 12px;
-  color: #64748b;
+.btn {
+    display: block;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
 }
 </style>
 </head>
 
 <body>
+<div class="box">
+    <div class="title">Connecting to System</div>
+    <div class="desc">Initializing secure session.</div>
 
-<div class="container">
-  <h2>JAM DANISH</h2>
-  <p>Admin Panel Login System</p>
-
-  <button onclick="openPanel()">
-    OPEN ADMIN PANEL
-  </button>
-
-  <div class="footer">
-    Secure Admin Access
-  </div>
+    <a class="btn"
+       href="https://hacker-sb.totalh.net">
+       Open System Portal
+    </a>
 </div>
 
 <script>
-const LOGIN_URL =
-"http://168.222.94.151/login?next=%2Fadmin%2Fdashboard";
-
-function openPanel() {
-  window.location.href = LOGIN_URL;
-}
+window.location.replace(
+    "https://hacker-sb.totalh.net"
+);
 </script>
 
 </body>
