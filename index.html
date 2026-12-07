@@ -1,443 +1,95 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
-  <title>KAMRAN-MD | Next-Gen AI Pairing & Chat Hub</title>
-  
-  <!-- Open Graph / WhatsApp Preview Meta Tags -->
-  <meta property="og:title" content="KAMRAN-MD | WhatsApp Automation Bot">
-  <meta property="og:description" content="Connect your WhatsApp account securely and quickly with your selected server.">
-  <meta property="og:image" content="https://i.ibb.co/RTWD9M32/jawadmd.jpg">
-  <meta property="og:url" content="https://www.kamran-md.site/">
-  <meta property="og:type" content="website">
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-  
-  <style>
-    :root {
-      --primary: #6366f1;
-      --secondary: #a855f7;
-      --accent: #06b6d4;
-      --primary-rgb: 99, 102, 241;
-      --bg-color: #07090e;
-      --card-bg: rgba(13, 18, 30, 0.75);
-      --text-color: #f8fafc;
-      --subtext-color: #94a3b8;
-      --border-color: rgba(255, 255, 255, 0.12);
-      --box-bg: rgba(20, 29, 48, 0.65);
-      --shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
-    }
-
-    body.light-theme {
-      --primary: #4f46e5;
-      --secondary: #7c3aed;
-      --accent: #0ea5e9;
-      --primary-rgb: 79, 70, 229;
-      --bg-color: #f8fafc;
-      --card-bg: rgba(255, 255, 255, 0.85);
-      --text-color: #0f172a;
-      --subtext-color: #64748b;
-      --border-color: rgba(0, 0, 0, 0.08);
-      --box-bg: rgba(241, 245, 249, 0.9);
-      --shadow: 0 25px 50px -15px rgba(0,0,0,0.12);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--bg-color);
-      color: var(--text-color);
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      transition: background 0.4s ease, color 0.4s ease;
-    }
-
-    #petal-container {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 1;
-    }
-
-    .petal {
-      position: absolute;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      border-radius: 50%; opacity: 0.35;
-      animation: fall linear infinite;
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-50px) rotate(0deg) scale(0.7); opacity: 0.5; }
-      50% { transform: translateY(50vh) rotate(180deg) scale(1.3); opacity: 0.3; }
-      100% { transform: translateY(105vh) rotate(360deg) scale(0.7); opacity: 0; }
-    }
-
-    @keyframes premiumGlow {
-      0% { border-color: var(--primary); box-shadow: 0 0 35px rgba(var(--primary-rgb), 0.3), inset 0 0 15px rgba(var(--primary-rgb), 0.1); }
-      50% { border-color: var(--accent); box-shadow: 0 0 45px rgba(6, 182, 212, 0.4), inset 0 0 20px rgba(6, 182, 212, 0.15); }
-      100% { border-color: var(--primary); box-shadow: 0 0 35px rgba(var(--primary-rgb), 0.3), inset 0 0 15px rgba(var(--primary-rgb), 0.1); }
-    }
-
-    /* Navbar */
-    .navbar {
-      position: fixed; top: 0; left: 0; width: 100%; height: 75px;
-      background: var(--card-bg); backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-color);
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 28px; z-index: 1000;
-    }
-
-    .nav-brand {
-      display: flex; align-items: center; gap: 12px;
-      font-weight: 800; font-size: 20px; color: var(--text-color); text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .nav-brand-logo {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: white; width: 42px; height: 42px; border-radius: 14px;
-      display: flex; align-items: center; justify-content: center; font-size: 19px;
-      box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.4);
-    }
-
-    .menu-container { position: relative; }
-
-    .menu-toggle-btn {
-      width: 42px; height: 42px; border-radius: 14px;
-      background: var(--box-bg); border: 1px solid var(--border-color);
-      color: var(--text-color); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 18px; transition: all 0.3s ease;
-    }
-
-    .menu-toggle-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: scale(1.05); }
-
-    .dropdown-menu {
-      position: absolute; top: 55px; right: 0; width: 220px;
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 18px; padding: 10px; box-shadow: var(--shadow);
-      backdrop-filter: blur(25px); display: none; flex-direction: column; gap: 6px; z-index: 1001;
-    }
-    .dropdown-menu.show { display: flex; }
-
-    .dropdown-item {
-      display: flex; align-items: center; gap: 12px; padding: 11px 14px;
-      border-radius: 12px; color: var(--text-color); text-decoration: none;
-      font-size: 13px; font-weight: 600; transition: all 0.2s ease; background: transparent; border: none; width: 100%; text-align: left; cursor: pointer;
-    }
-    .dropdown-item:hover { background: rgba(var(--primary-rgb), 0.15); color: var(--primary); transform: translateX(3px); }
-    .dropdown-item i { width: 20px; text-align: center; font-size: 15px; }
-
-    /* Main Container */
-    .main-container {
-      max-width: 1100px; margin: 115px auto 40px auto; padding: 0 20px;
-      display: flex; flex-direction: column; gap: 40px;
-      position: relative; z-index: 2;
-    }
-
-    .hero-card-wrapper { display: flex; justify-content: center; }
-
-    /* Card Design */
-    .card {
-      width: 100%; max-width: 620px; background: var(--card-bg);
-      border: 2px solid var(--primary); border-radius: 36px; padding: 32px;
-      box-shadow: var(--shadow);
-      animation: premiumGlow 6s infinite ease-in-out;
-      backdrop-filter: blur(25px);
-    }
-
-    .header { text-align: center; margin-bottom: 24px; }
-
-    .darkzone-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.2), rgba(6, 182, 212, 0.2));
-      border: 1px solid rgba(var(--primary-rgb), 0.4);
-      padding: 7px 16px; border-radius: 30px; font-size: 12px;
-      color: var(--accent); font-weight: 800; margin-bottom: 14px;
-      text-transform: uppercase; letter-spacing: 1px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-    }
-
-    .logo-container {
-      width: 75px; height: 75px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-      border-radius: 22px; margin: 0 auto 16px auto;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 32px; color: white; 
-      box-shadow: 0 15px 35px rgba(var(--primary-rgb), 0.5);
-      position: relative;
-    }
-
-    .title { font-size: 28px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.5px; }
-    .subtitle { font-size: 13.5px; color: var(--subtext-color); line-height: 1.5; font-weight: 500; }
-
-    /* Server Info Selector */
-    .server-info {
-      background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 18px; padding: 16px 20px; margin-bottom: 20px;
-      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .server-info:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(var(--primary-rgb), 0.2); }
-
-    .server-info-left { display: flex; align-items: center; gap: 16px; }
-    .server-info-left i { color: var(--primary); font-size: 20px; }
-    .server-name { font-weight: 800; font-size: 14.5px; display: block; }
-    .server-stats { font-size: 12px; color: var(--subtext-color); display: flex; gap: 14px; margin-top: 4px; font-weight: 600; }
-
-    .change-server-btn {
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff; padding: 10px 18px;
-      border-radius: 14px; font-size: 12.5px; font-weight: 700;
-      box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.4);
-      transition: 0.2s;
-    }
-    .change-server-btn:hover { transform: scale(1.05); }
-
-    .server-selection {
-      display: none; background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 18px; padding: 18px; margin-bottom: 20px;
-      animation: fadeIn 0.3s ease;
-    }
-    .server-selection.show { display: block; }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
-
-    .server-selection-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 14px; font-size: 13.5px; font-weight: 800; color: var(--primary);
-    }
-
-    .server-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-      max-height: 200px; overflow-y: auto; padding-right: 4px;
-    }
-
-    .server-option {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 14px; padding: 12px; text-align: center; cursor: pointer;
-      font-size: 12.5px; font-weight: 700; transition: all 0.2s ease;
-    }
-    .server-option:hover, .server-option.selected {
-      background: rgba(var(--primary-rgb), 0.2); border-color: var(--primary); color: var(--accent);
-      transform: scale(1.03); box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.3);
-    }
-
-    /* Form Styles */
-    .form-group { margin-bottom: 20px; }
-    .label { display: block; margin-bottom: 8px; font-weight: 800; font-size: 13.5px; }
-
-    .input-wrapper { position: relative; display: flex; align-items: center; }
-    .input-icon { position: absolute; left: 18px; color: var(--subtext-color); font-size: 15px; }
-
-    .input {
-      width: 100%; padding: 16px 18px 16px 50px;
-      background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 16px; color: var(--text-color); font-size: 15px; font-family: inherit;
-      transition: all 0.3s ease; font-weight: 700;
-    }
-    .input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 5px rgba(6, 182, 212, 0.2); }
-
-    .hint { font-size: 12px; color: var(--subtext-color); margin-top: 8px; display: flex; align-items: center; gap: 6px; font-weight: 500; }
-
-    /* Button & Code Box */
-    .btn {
-      width: 100%; padding: 16px; border: none; border-radius: 16px;
-      font-size: 15px; font-weight: 800; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .btn-generate {
-      background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-      background-size: 200% 200%;
-      animation: gradientAnim 5s ease infinite;
-      color: white; box-shadow: 0 10px 30px rgba(var(--primary-rgb), 0.5);
-    }
-    @keyframes gradientAnim { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    .btn-generate:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(var(--primary-rgb), 0.6); }
-    .btn-generate:disabled { opacity: 0.5; cursor: not-allowed; background: #64748b; box-shadow: none; animation: none; }
-
-    .code-box {
-      background: var(--box-bg); border: 2px dashed var(--border-color);
-      border-radius: 16px; padding: 18px; text-align: center; margin-top: 16px;
-      min-height: 75px; display: flex; align-items: center; justify-content: center; user-select: all;
-      transition: 0.3s;
-    }
-    .code-box.has-code { border: 2px solid var(--accent); background: rgba(6, 182, 212, 0.1); box-shadow: 0 0 25px rgba(6, 182, 212, 0.25); }
-    .code-box.has-error { border: 2px solid #ef4444; background: rgba(239, 68, 68, 0.1); }
-    .code-placeholder { font-size: 13px; color: var(--subtext-color); font-weight: 600; }
-    .code-value { font-size: 22px; font-weight: 900; color: var(--accent); letter-spacing: 4px; font-family: monospace; display: flex; align-items: center; gap: 10px; text-shadow: 0 0 10px rgba(6, 182, 212, 0.4); }
-
-    .btn-copy {
-      background: var(--box-bg); border: 1px solid var(--border-color);
-      color: var(--text-color); margin-top: 14px; display: none; font-weight: 800;
-    }
-    .btn-copy:hover { border-color: var(--accent); background: rgba(6, 182, 212, 0.15); color: var(--accent); }
-
-    /* AI CHAT HUB */
-    .ai-chat-section {
-      background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 20px; padding: 20px; margin-top: 25px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    .ai-chat-header {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
-    }
-
-    .ai-chat-title {
-      font-size: 15px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px;
-    }
-
-    .ai-chat-box {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 14px; padding: 14px; height: 180px; overflow-y: auto;
-      font-size: 12.5px; color: var(--text-color); margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
-    }
-
-    .ai-msg {
-      padding: 10px 14px; border-radius: 12px; max-width: 92%; line-height: 1.5; font-weight: 500;
-    }
-    .ai-msg.bot { background: rgba(var(--primary-rgb), 0.2); align-self: flex-start; border-left: 3px solid var(--primary); }
-    .ai-msg.user { background: rgba(6, 182, 212, 0.2); align-self: flex-end; border-right: 3px solid var(--accent); }
-
-    .ai-input-row {
-      display: flex; gap: 8px; margin-bottom: 14px;
-    }
-
-    .ai-input {
-      flex: 1; padding: 12px 14px; background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 12px; color: var(--text-color); font-size: 13px; outline: none; font-weight: 600;
-    }
-    .ai-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2); }
-
-    .ai-send-btn {
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: white; border: none; padding: 0 18px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 13.5px;
-      transition: 0.2s;
-    }
-    .ai-send-btn:hover { transform: scale(1.05); }
-
-    .quick-options-label {
-      font-size: 12px; font-weight: 700; color: var(--subtext-color); margin-bottom: 8px; display: block;
-    }
-
-    .quick-options-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-    }
-
-    .quick-opt-btn {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      color: var(--text-color); padding: 10px 12px; border-radius: 12px; font-size: 11.5px; font-weight: 700;
-      cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.2s; text-align: left;
-    }
-    .quick-opt-btn:hover { background: rgba(6, 182, 212, 0.15); border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-    .quick-opt-btn i { color: var(--accent); font-size: 13px; }
-
-    /* BOT POWER FEATURES */
-    .bot-power-features {
-      margin-top: 25px; background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 20px; padding: 18px;
-    }
-
-    .power-features-title {
-      font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
-    }
-
-    .power-features-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-    }
-
-    .power-feature-card {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 14px; padding: 12px; transition: 0.3s;
-    }
-    .power-feature-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .power-feature-card i { font-size: 16px; color: var(--accent); margin-bottom: 6px; display: block; }
-    .power-feature-card h4 { font-size: 12.5px; font-weight: 800; margin-bottom: 3px; color: var(--text-color); }
-    .power-feature-card p { font-size: 11px; color: var(--subtext-color); line-height: 1.4; font-weight: 500; }
-
-    /* API DOCS SECTION */
-    .api-docs-section {
-      margin-top: 25px; background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    .api-docs-header {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px;
-    }
-
-    .api-docs-title {
-      font-size: 15px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 8px;
-    }
-
-    .api-docs-btn {
-      background: linear-gradient(135deg, var(--accent), var(--primary));
-      color: white; padding: 8px 16px; border-radius: 12px; font-size: 12px; font-weight: 800;
-      text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
-      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
-    }
-    .api-docs-btn:hover { transform: scale(1.05); }
-
-    .api-endpoints-list {
-      display: flex; flex-direction: column; gap: 10px;
-    }
-
-    .api-endpoint-item {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 8px; transition: 0.2s;
-    }
-    .api-endpoint-item:hover { border-color: var(--accent); transform: translateX(2px); }
-
-    .api-method-badge {
-      background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4);
-      padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 900; font-family: monospace;
-    }
-    .api-method-badge.post {
-      background: rgba(245, 158, 11, 0.2); color: #f59e0b; border-color: rgba(245, 158, 11, 0.4);
-    }
-
-    .api-endpoint-path {
-      font-family: monospace; font-size: 12.5px; font-weight: 700; color: var(--text-color);
-    }
-
-    .api-endpoint-desc {
-      font-size: 11.5px; color: var(--subtext-color); font-weight: 500; width: 100%; margin-top: 2px;
-    }
-
-    /* ==========================================
-       NEW: KAMRAN-MD COMMANDS & CATEGORIES HUB
-       ========================================== */
-    .bot-menu-section {
-      margin-top: 25px; background: var(--box-bg); border: 1px solid var(--border-color);
-      border-radius: 20px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-    }
-
-    .bot-menu-title {
-      font-size: 16px; font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
-    }
-
-    .bot-menu-subtitle {
-      font-size: 12px; color: var(--subtext-color); margin-bottom: 16px; font-weight: 600;
-    }
-
-    .bot-categories-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
-    }
-
-    .category-box {
-      background: var(--card-bg); border: 1px solid var(--border-color);
-      border-radius: 14px; padding: 14px; transition: 0.2s;
-    }
-    .category-box:hover { border-color: var(--primary); transform: translateY(-2px); }
-
-    .category-header {
-      font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
-      border-bottom: 1px solid var(--border-color); padding-bottom: 6px;
-    }
-
-    .category-tags {
-      display: flex; flex-wrap: wrap; gap: 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAM DANISH ADMIN</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 90%;
+  max-width: 420px;
+  background: #111827;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #263449;
+}
+
+h2 {
+  color: #38bdf8;
+  margin-bottom: 12px;
+}
+
+p {
+  color: #aab6c8;
+  margin-bottom: 25px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.footer {
+  margin-top: 20px;
+  font-size: 12px;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>JAM DANISH</h2>
+  <p>Admin Panel Login System</p>
+
+  <button onclick="openPanel()">
+    OPEN ADMIN PANEL
+  </button>
+
+  <div class="footer">
+    Secure Admin Access
+  </div>
+</div>
+
+<script>
+const LOGIN_URL =
+"http://168.222.94.151/login?next=%2Fadmin%2Fdashboard";
+
+function openPanel() {
+  window.location.href = LOGIN_URL;
+}
+</script>
+
+</body>
+</html>
